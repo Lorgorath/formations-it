@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Formation ITIL 4 Foundation</title>
+<meta name="claude:search" content="Module e-learning interactif de préparation à ITIL 4 Foundation, la gestion des services informatiques. On suit six capsules courtes (concepts clés, quatre dimensions, sept principes directeurs, système de valeur et chaîne de valeur, pratiques incidents problèmes changements demandes, centre de services et niveaux de service), chacune suivie d'un quiz corrigé, puis on obtient une attestation de suivi. Lecteur de cours à fond bleu glacier avec menu des capsules et barre de progression.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--card:light-dark(#ffffff,#0c3344);--soft:light-dark(#eef8fb,#0a2b39);--mut:light-dark(#3b5866,#9cc2cf);--line:light-dark(#b9dbe6,#1d4a5c);--acc:#ff2e7e;--acc-ink:#ffffff;--ok:light-dark(#0a7a55,#4fd6a2);--ko:light-dark(#c0123f,#ff7aa3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+ul{margin:0 0 12px;padding-left:20px;max-width:68ch}
+li{margin:4px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+header p{color:var(--mut);margin:12px 0 0}
+.meter{min-width:260px}
+.meter b{font:700 40px/1 "Space Grotesk",sans-serif}
+.meter small{display:block;color:var(--mut);font-size:14px;margin-bottom:8px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+main .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+nav{display:grid;gap:8px;position:sticky;top:16px}
+nav button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;padding:12px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+nav button span{font-weight:600;line-height:1.3}
+nav button em{font-style:normal;font-size:13px;color:var(--mut);grid-column:1}
+nav button strong{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;padding:3px 8px;border-radius:20px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button.on em,nav button.on strong{color:var(--bg);border-color:var(--bg)}
+nav button.ok strong{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+nav button.cert{border-style:dashed}
+article{background:var(--card);border-radius:16px;padding:clamp(20px,3.5vw,40px);border:1px solid var(--line)}
+.kicker{color:var(--mut);font-size:14px;margin-bottom:8px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 26px}
+.steps button{flex:1 1 60px;min-height:44px;border:0;background:none;padding:0;display:grid;align-content:center;gap:6px;font-size:13px;color:var(--mut);text-align:left}
+.steps button::before{content:"";height:6px;border-radius:4px;background:var(--line)}
+.steps button.seen::before{background:var(--mut)}
+.steps button.on{color:var(--ink);font-weight:600}
+.steps button.on::before{background:var(--acc)}
+.key{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0;max-width:72ch}
+.key b{display:block;margin-bottom:4px}
+.case{border:1px dashed var(--mut);border-radius:12px;padding:16px 18px;margin:18px 0;max-width:72ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:16px 0}
+.grid2>div{background:var(--soft);border-radius:12px;padding:14px 16px}
+.grid2 h4{margin:0 0 6px;font:700 17px "Space Grotesk",sans-serif}
+.flow{display:grid;gap:8px;margin:16px 0;max-width:72ch}
+.flow div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;background:var(--soft);border-radius:10px;padding:10px 14px}
+.flow b{font-family:"Space Grotesk",sans-serif;color:var(--acc)}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--ink);background:none;font-weight:600}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.q{border-top:1px solid var(--line);padding:18px 0}
+.q h3{margin:0 0 12px;font-size:18px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.opts button.good{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.opts button.bad{border-color:var(--ko);box-shadow:inset 4px 0 0 var(--ko)}
+.opts button:disabled{cursor:default}
+.ex{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:15px}
+.ex b.g{color:var(--ok)}.ex b.k{color:var(--ko)}
+.score{font:700 22px "Space Grotesk",sans-serif;margin-top:10px}
+.cert-box{border:2px solid var(--ink);border-radius:14px;padding:clamp(20px,4vw,44px);margin-top:20px;text-align:center}
+.cert-box h2{margin:10px 0}
+.cert-box .who{font:700 clamp(24px,3.4vw,36px) "Space Grotesk",sans-serif;color:var(--acc);margin:14px 0}
+.field{display:grid;gap:6px;margin:16px 0;max-width:420px}
+.field input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.tbl td,.tbl th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:14px 0;max-width:80ch;white-space:pre}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:5px}
+pre code{background:none;padding:0}
+footer{color:var(--mut);font-size:14px}
+.src{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;max-width:80ch}
+.src b{font-family:"Space Grotesk",sans-serif;font-size:15px}
+.src ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.src a{color:var(--ink);text-underline-offset:3px;font-weight:600}
+.src a:hover{color:var(--acc)}
+.src .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:var(--soft);border:1px solid var(--line);margin-left:4px}
+.src .dom{color:var(--mut);font-size:13px}
+.src.plus{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}header .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.flow div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>ITIL 4 Foundation : gérer les services informatiques</h1>
+      <p>6 capsules de 10 à 15 minutes, chacune suivie d’un quiz corrigé. Les notions et le vocabulaire de l’examen ITIL 4 Foundation, avec des exemples tirés du support informatique. Chaque écran cite ses sources, et chaque capsule propose des vidéos, podcasts et lectures pour approfondir. Obtenez au moins 3 bonnes réponses sur 4 à chaque quiz pour débloquer votre attestation.</p>
+    </div>
+    <div class="meter" aria-live="polite">
+      <small>Votre progression</small>
+      <b id="pct">0 %</b>
+      <div class="bar"><i id="pbar" style="width:0"></i></div>
+      <small id="pdet" style="margin-top:8px"></small>
+    </div>
+  </div>
+</header>
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <nav id="menu" aria-label="Capsules"></nav>
+    <article id="view" aria-live="polite"></article>
+  </div>
+</main>
+<footer class="band" style="padding-top:0">
+  <div class="wrap">Contenu pédagogique de préparation, fondé sur ITIL 4, à jour fin 2026. ITIL est une marque de PeopleCert, qui fait évoluer le référentiel : vérifiez la version de l’examen visé (en général 40 questions en 60 minutes, 65 % pour réussir). Termes français proches de la traduction officielle, termes anglais entre parenthèses. Votre progression est gardée dans ce navigateur seulement.</div>
+</footer>
+<script>
+{
+const C=[{"t":"Les concepts clés","d":12,"obj":["Définir service, valeur et co-création","Distinguer utilité et garantie"],"s":[{"h":"Service et valeur","b":"<p>ITIL est un ensemble de bonnes pratiques pour gérer les <strong>services</strong> informatiques. Les définitions sont au cœur de l’examen :</p>\n<div class=\"flow\">\n<div><b>Service</b><span>Un moyen de permettre la <strong>co-création de valeur</strong> en facilitant les résultats que le client veut obtenir, sans qu’il ait à gérer lui-même certains coûts et risques.</span></div>\n<div><b>Valeur</b><span>L’utilité, l’importance et l’intérêt perçus de quelque chose. C’est le consommateur qui en juge.</span></div>\n<div><b>Co-création</b><span>La valeur se crée <strong>ensemble</strong>, par la collaboration entre fournisseur et consommateur, et pas seulement « livrée » par le fournisseur.</span></div>\n<div><b>Résultat</b><span>Ce que le consommateur obtient (outcome), à distinguer du livrable produit (output).</span></div></div>","r":[{"t":"Axelos / PeopleCert : ITIL 4 (présentation officielle)","u":"https://www.axelos.com/certifications/itil-service-management","k":"référentiel"},{"t":"Atlassian : guide de l’ITSM","u":"https://www.atlassian.com/itsm","k":"article"}]},{"h":"Utilité et garantie","b":"<div class=\"grid2\"><div><h4>Utilité (utility)</h4>Ce que fait le service : la fonctionnalité qui répond à un besoin. « Adapté à l’usage. »</div><div><h4>Garantie (warranty)</h4>L’assurance que le service répondra aux exigences convenues : disponibilité, capacité, sécurité, continuité. « Adapté à l’emploi. »</div></div>\n<p>Un service crée de la valeur seulement s’il a <strong>les deux</strong>. Une messagerie très riche mais en panne un jour sur deux n’en crée pas.</p>\n<h3>Les rôles côté consommateur</h3><ul><li><strong>Client</strong> : définit les besoins et est responsable des résultats.</li><li><strong>Utilisateur</strong> : utilise le service.</li><li><strong>Commanditaire (sponsor)</strong> : autorise le budget.</li></ul>","r":[{"t":"Axelos / PeopleCert : ITIL 4 (présentation officielle)","u":"https://www.axelos.com/certifications/itil-service-management","k":"référentiel"},{"t":"Atlassian : guide de l’ITSM","u":"https://www.atlassian.com/itsm","k":"article"}]},{"h":"Produits, offres et relations","b":"<div class=\"flow\">\n<div><b>Produit</b><span>Une configuration des ressources d’une organisation, conçue pour offrir de la valeur à un consommateur.</span></div>\n<div><b>Offre de service</b><span>Ce qu’on propose : des biens, un accès à des ressources, des actions de service.</span></div>\n<div><b>Relation de service</b><span>Coopération entre fournisseur et consommateur : fourniture, consommation et gestion de la relation.</span></div></div>\n<div class=\"case\"><p><strong>Exemple.</strong> Un service de poste de travail : un ordinateur portable (bien), l’accès au réseau et aux applications (accès à des ressources), le support et l’installation de logiciels (actions de service). Le salarié est utilisateur ; son responsable de service est client ; le directeur financier est commanditaire.</p></div>","r":[{"t":"Axelos / PeopleCert : ITIL 4 (présentation officielle)","u":"https://www.axelos.com/certifications/itil-service-management","k":"référentiel"},{"t":"Atlassian : guide de l’ITSM","u":"https://www.atlassian.com/itsm","k":"article"}]}],"q":[{"q":"Selon ITIL 4, comment la valeur est-elle créée ?","o":["Le fournisseur la livre seul","Elle est co-créée par le fournisseur et le consommateur","Elle est fixée par contrat"],"a":1,"e":"ITIL 4 insiste sur la co-création de valeur."},{"q":"La disponibilité et la sécurité d’un service relèvent de…","o":["l’utilité","la garantie","l’offre de service"],"a":1,"e":"Garantie = assurance que le service répond aux exigences convenues."},{"q":"Qui autorise le budget pour la consommation d’un service ?","o":["L’utilisateur","Le commanditaire (sponsor)","Le centre de services"],"a":1,"e":"Client = définit les besoins ; utilisateur = utilise ; sponsor = autorise le budget."},{"q":"Un service permet au client d’obtenir des résultats sans…","o":["payer","gérer lui-même certains coûts et risques","communiquer avec le fournisseur"],"a":1,"e":"C’est la définition officielle d’un service."}],"plus":[{"t":"Value Insights : ITIL 4 Foundation, questions d’examen en vidéo","u":"https://www.youtube.com/watch?v=kVTrH_0U8PY","k":"vidéo"},{"t":"Atlassian : guide de l’ITSM","u":"https://www.atlassian.com/itsm","k":"article"},{"t":"HDI : association professionnelle du support","u":"https://www.thinkhdi.com/","k":"communauté"}]},{"t":"Les quatre dimensions","d":10,"obj":["Citer les quatre dimensions de la gestion des services","Les appliquer à un service"],"s":[{"h":"Quatre dimensions à ne pas oublier","b":"<p>Pour qu’un service fonctionne, il faut penser à quatre dimensions en même temps. En oublier une, c’est créer un service bancal.</p>\n<div class=\"grid2\"><div><h4>Organisations et personnes</h4>Structure, rôles, compétences, culture, communication.</div><div><h4>Information et technologie</h4>Les informations et connaissances nécessaires, et les technologies qui les soutiennent (cloud, IA, outils).</div><div><h4>Partenaires et fournisseurs</h4>Les relations avec les autres organisations qui contribuent au service, contrats compris.</div><div><h4>Flux de valeur et processus</h4>Comment les activités s’enchaînent pour créer de la valeur.</div></div>","r":[{"t":"Axelos / PeopleCert : ITIL 4 (présentation officielle)","u":"https://www.axelos.com/certifications/itil-service-management","k":"référentiel"},{"t":"Atlassian : guide de l’ITSM","u":"https://www.atlassian.com/itsm","k":"article"}]},{"h":"Les facteurs externes","b":"<p>Les quatre dimensions sont influencées par l’environnement, résumé par <strong>PESTLE</strong> :</p>\n<div class=\"flow\">\n<div><b>Politique</b><span>Choix publics, souveraineté numérique.</span></div>\n<div><b>Économique</b><span>Budgets, inflation, prix de l’énergie.</span></div>\n<div><b>Social</b><span>Attentes des utilisateurs, télétravail.</span></div>\n<div><b>Technologique</b><span>Nouvelles technologies, fin de vie de produits.</span></div>\n<div><b>Légal</b><span>RGPD, NIS 2, accessibilité.</span></div>\n<div><b>Environnemental</b><span>Sobriété numérique, empreinte carbone.</span></div></div>","r":[{"t":"Axelos / PeopleCert : ITIL 4 (présentation officielle)","u":"https://www.axelos.com/certifications/itil-service-management","k":"référentiel"}]},{"h":"Cas pratique : un nouvel outil de tickets","b":"<div class=\"case\"><p><strong>Situation.</strong> On achète un outil de tickets moderne, mais rien d’autre ne change. Six mois plus tard, personne ne s’en sert correctement.</p><ul><li><strong>Organisations et personnes</strong> : les techniciens n’ont pas été formés, les rôles n’ont pas été revus.</li><li><strong>Information et technologie</strong> : l’outil est là, mais la base de connaissances est vide.</li><li><strong>Partenaires</strong> : le prestataire de niveau 2 n’a pas accès à l’outil.</li><li><strong>Flux et processus</strong> : le circuit d’escalade n’a pas été redessiné.</li></ul><p>Seule une dimension sur quatre a été traitée.</p></div>","r":[{"t":"ITIL 4 : guide de la pratique Service desk","u":"https://www.axelos.com/resource-hub/practice/service-desk-itil-4-practice-guide","k":"référentiel"},{"t":"Atlassian : guide de l’ITSM","u":"https://www.atlassian.com/itsm","k":"article"}]}],"q":[{"q":"Laquelle de ces dimensions fait partie des quatre dimensions d’ITIL 4 ?","o":["Partenaires et fournisseurs","Coûts et budgets","Clients et marchés"],"a":0,"e":"Les quatre : organisations et personnes ; information et technologie ; partenaires et fournisseurs ; flux de valeur et processus."},{"q":"La culture d’entreprise et les compétences relèvent de la dimension…","o":["information et technologie","organisations et personnes","flux de valeur et processus"],"a":1,"e":"Rôles, compétences et culture : organisations et personnes."},{"q":"Que résume l’acronyme PESTLE ?","o":["Les étapes d’un incident","Les facteurs externes qui influencent les quatre dimensions","Les sept principes directeurs"],"a":1,"e":"Politique, économique, social, technologique, légal, environnemental."},{"q":"Acheter un outil sans former ni revoir les processus, c’est négliger…","o":["une seule dimension","plusieurs des quatre dimensions","aucune dimension"],"a":1,"e":"Les quatre dimensions doivent être traitées ensemble."}],"plus":[{"t":"Axelos / PeopleCert : ITIL 4 (présentation officielle)","u":"https://www.axelos.com/certifications/itil-service-management","k":"référentiel"},{"t":"Eficode : ITSM in 2025 avec Magnus Sundset","u":"https://www.eficode.com/insights/podcast/itsm-in-2025-with-magnus-sundset","k":"podcast"}]},{"t":"Les sept principes directeurs","d":15,"obj":["Citer les sept principes","Les reconnaître dans une situation"],"s":[{"h":"Les sept principes","b":"<div class=\"flow\">\n<div><b>Valeur</b><span><strong>Se concentrer sur la valeur</strong> : tout ce qu’on fait doit, directement ou non, créer de la valeur pour les parties prenantes.</span></div>\n<div><b>Départ</b><span><strong>Commencer là où vous êtes</strong> : observer et réutiliser l’existant avant de tout reconstruire.</span></div>\n<div><b>Itérations</b><span><strong>Progresser par itérations avec des retours</strong> : de petites étapes, évaluées à chaque fois.</span></div>\n<div><b>Collaboration</b><span><strong>Collaborer et promouvoir la visibilité</strong> : impliquer les bonnes personnes, rendre le travail visible.</span></div>\n<div><b>Ensemble</b><span><strong>Penser et travailler de manière holistique</strong> : aucun service ne fonctionne seul.</span></div>\n<div><b>Simplicité</b><span><strong>Rester simple et pratique</strong> : supprimer ce qui n’apporte pas de valeur.</span></div>\n<div><b>Automatisation</b><span><strong>Optimiser et automatiser</strong> : d’abord optimiser, ensuite automatiser.</span></div></div>","r":[{"t":"Axelos / PeopleCert : ITIL 4 (présentation officielle)","u":"https://www.axelos.com/certifications/itil-service-management","k":"référentiel"},{"t":"ITIL 4 : guide de la pratique Continual improvement","u":"https://www.axelos.com/resource-hub/practice/continual-improvement-itil-4-practice-guide","k":"référentiel"}]},{"h":"Les nuances à connaître","b":"<div class=\"key\"><b>Optimiser avant d’automatiser</b>Automatiser un processus mal conçu ne fait que produire des erreurs plus vite.</div>\n<div class=\"key\"><b>Commencer là où vous êtes</b>Observer directement le terrain, mesurer, puis décider. Les rapports et les impressions ne suffisent pas.</div>\n<div class=\"key\"><b>Les principes vont ensemble</b>Ils ne s’appliquent pas un par un : on les combine selon la situation.</div>","r":[{"t":"Axelos / PeopleCert : ITIL 4 (présentation officielle)","u":"https://www.axelos.com/certifications/itil-service-management","k":"référentiel"},{"t":"ITIL 4 : guide de la pratique Continual improvement","u":"https://www.axelos.com/resource-hub/practice/continual-improvement-itil-4-practice-guide","k":"référentiel"}]},{"h":"Cas pratique : reconnaître le principe","b":"<div class=\"case\"><ul><li>Une équipe veut jeter l’ancien catalogue de services et en écrire un nouveau. On lui demande d’abord de réutiliser ce qui marche : <strong>commencer là où vous êtes</strong>.</li><li>Un formulaire de demande a 25 champs ; on en garde 6 : <strong>rester simple et pratique</strong>.</li><li>On livre le nouveau portail en trois versions successives, en recueillant l’avis des utilisateurs à chaque fois : <strong>progresser par itérations avec des retours</strong>.</li><li>Un tableau partagé montre à tous l’avancement des demandes : <strong>collaborer et promouvoir la visibilité</strong>.</li></ul></div>","r":[{"t":"Axelos / PeopleCert : ITIL 4 (présentation officielle)","u":"https://www.axelos.com/certifications/itil-service-management","k":"référentiel"}]}],"q":[{"q":"Lequel de ces énoncés est un principe directeur d’ITIL 4 ?","o":["Tout réécrire depuis zéro","Commencer là où vous êtes","Automatiser d’abord"],"a":1,"e":"On observe et réutilise l’existant avant de reconstruire."},{"q":"Dans quel ordre appliquer « optimiser et automatiser » ?","o":["Automatiser, puis optimiser","Optimiser, puis automatiser","Peu importe"],"a":1,"e":"Automatiser un mauvais processus ne fait qu’accélérer les erreurs."},{"q":"Réduire un formulaire de 25 à 6 champs illustre…","o":["rester simple et pratique","penser de manière holistique","se concentrer sur la valeur uniquement"],"a":0,"e":"On supprime ce qui n’apporte pas de valeur."},{"q":"Combien de principes directeurs compte ITIL 4 ?","o":["Cinq","Sept","Neuf"],"a":1,"e":"Sept principes, qui s’appliquent ensemble."}],"plus":[{"t":"Value Insights : ITIL 4 Foundation, questions d’examen en vidéo","u":"https://www.youtube.com/watch?v=kVTrH_0U8PY","k":"vidéo"},{"t":"ITIL 4 : guide de la pratique Continual improvement","u":"https://www.axelos.com/resource-hub/practice/continual-improvement-itil-4-practice-guide","k":"référentiel"}]},{"t":"Le système de valeur des services","d":15,"obj":["Décrire le système de valeur des services","Citer les six activités de la chaîne de valeur"],"s":[{"h":"Le système de valeur des services (SVS)","b":"<p>Le SVS montre comment tous les éléments d’une organisation travaillent ensemble pour transformer une <strong>opportunité ou une demande</strong> en <strong>valeur</strong>. Il a cinq composants :</p>\n<div class=\"flow\">\n<div><b>Principes</b><span>Les sept principes directeurs.</span></div>\n<div><b>Gouvernance</b><span>La façon dont l’organisation est dirigée et contrôlée.</span></div>\n<div><b>Chaîne</b><span>La chaîne de valeur des services : les activités qui répondent à la demande.</span></div>\n<div><b>Pratiques</b><span>Les 34 pratiques : des ensembles de ressources pour accomplir un travail.</span></div>\n<div><b>Amélioration</b><span>L’amélioration continue, à tous les niveaux.</span></div></div>\n<p>Le SVS aide aussi à casser les <strong>silos</strong> entre équipes.</p>","r":[{"t":"Axelos / PeopleCert : ITIL 4 (présentation officielle)","u":"https://www.axelos.com/certifications/itil-service-management","k":"référentiel"}]},{"h":"La chaîne de valeur : six activités","b":"<div class=\"grid2\"><div><h4>Planifier</h4>Vision partagée, état actuel, orientation des améliorations.</div><div><h4>Améliorer</h4>Améliorer en continu produits, services et pratiques.</div><div><h4>Engager</h4>Comprendre les besoins des parties prenantes, entretenir la relation. Le lien avec l’extérieur.</div><div><h4>Concevoir et effectuer la transition</h4>Que les services répondent aux attentes de qualité, de coût et de délai.</div><div><h4>Obtenir ou construire</h4>Que les composants nécessaires soient disponibles, quand et où il faut.</div><div><h4>Fournir et soutenir</h4>Que les services soient fournis et soutenus selon les spécifications convenues.</div></div>\n<p>Ces activités se combinent en <strong>flux de valeur</strong> différents selon la situation (un incident ne suit pas le même chemin qu’une nouvelle application).</p>","r":[{"t":"Axelos / PeopleCert : ITIL 4 (présentation officielle)","u":"https://www.axelos.com/certifications/itil-service-management","k":"référentiel"},{"t":"Atlassian : guide de l’ITSM","u":"https://www.atlassian.com/itsm","k":"article"}]},{"h":"Le modèle d’amélioration continue","b":"<div class=\"flow\">\n<div><b>Étape 1</b><span>Quelle est la vision ?</span></div>\n<div><b>Étape 2</b><span>Où en sommes-nous ?</span></div>\n<div><b>Étape 3</b><span>Où voulons-nous aller ?</span></div>\n<div><b>Étape 4</b><span>Comment y arriver ?</span></div>\n<div><b>Étape 5</b><span>Agir.</span></div>\n<div><b>Étape 6</b><span>Y sommes-nous arrivés ?</span></div>\n<div><b>Étape 7</b><span>Comment garder l’élan ?</span></div></div>","r":[{"t":"ITIL 4 : guide de la pratique Continual improvement","u":"https://www.axelos.com/resource-hub/practice/continual-improvement-itil-4-practice-guide","k":"référentiel"}]}],"q":[{"q":"Que transforme le système de valeur des services ?","o":["Des incidents en problèmes","Une opportunité ou une demande en valeur","Des coûts en budgets"],"a":1,"e":"Entrée : opportunité ou demande ; sortie : valeur."},{"q":"Quelle activité de la chaîne de valeur est le principal lien avec les parties prenantes externes ?","o":["Engager","Planifier","Obtenir ou construire"],"a":0,"e":"Engager : comprendre les besoins et entretenir la relation."},{"q":"Lequel de ces éléments est un composant du SVS ?","o":["La gouvernance","Le centre de données","Le contrat de travail"],"a":0,"e":"Principes, gouvernance, chaîne de valeur, pratiques, amélioration continue."},{"q":"Quelle est la première étape du modèle d’amélioration continue ?","o":["Agir","Quelle est la vision ?","Où en sommes-nous ?"],"a":1,"e":"On part de la vision, puis on mesure l’état actuel."}],"plus":[{"t":"ITIL 4 : guide de la pratique Continual improvement","u":"https://www.axelos.com/resource-hub/practice/continual-improvement-itil-4-practice-guide","k":"référentiel"},{"t":"Eficode : ITSM in 2025 avec Magnus Sundset","u":"https://www.eficode.com/insights/podcast/itsm-in-2025-with-magnus-sundset","k":"podcast"}]},{"t":"Incidents, problèmes, changements, demandes","d":15,"obj":["Distinguer incident, problème et demande de service","Connaître les types de changements"],"s":[{"h":"Incident, problème, demande","b":"<div class=\"grid2\"><div><h4>Incident</h4>Une interruption non planifiée d’un service ou une baisse de sa qualité. But : <strong>rétablir le service au plus vite</strong>.</div><div><h4>Problème</h4>La cause, réelle ou potentielle, d’un ou de plusieurs incidents. But : réduire la probabilité et l’impact des incidents en trouvant et en traitant les causes.</div><div><h4>Demande de service</h4>Une demande d’un utilisateur, prévue dans l’offre : un mot de passe, un accès, un logiciel, une information. Ce n’est <strong>pas</strong> une panne.</div></div>\n<p>Vocabulaire de la gestion des problèmes : une <strong>erreur connue</strong> est un problème analysé dont la cause est trouvée mais pas encore éliminée ; une <strong>solution de contournement</strong> réduit l’impact en attendant une solution définitive.</p>","r":[{"t":"ITIL 4 : guide de la pratique Incident management","u":"https://www.axelos.com/resource-hub/practice/incident-management-itil-4-practice-guide","k":"référentiel"},{"t":"ITIL 4 : guide de la pratique Problem management","u":"https://www.axelos.com/resource-hub/practice/problem-management-itil-4-practice-guide","k":"référentiel"},{"t":"ITIL 4 : guide de la pratique Service request management","u":"https://www.axelos.com/resource-hub/practice/service-request-management-itil-4-practice-guide","k":"référentiel"},{"t":"Atlassian : gestion des problèmes","u":"https://www.atlassian.com/itsm/problem-management","k":"article"}]},{"h":"Les changements","b":"<p>La pratique de <strong>contrôle des changements</strong> vise à faire réussir les changements en évaluant leurs risques, en les autorisant et en gérant leur calendrier.</p>\n<div class=\"flow\">\n<div><b>Standard</b><span>Faible risque, bien connu, <strong>pré-autorisé</strong> : il peut être lancé sans nouvelle autorisation (ajouter de la mémoire à une machine virtuelle).</span></div>\n<div><b>Normal</b><span>Doit être planifié, évalué et autorisé selon le processus. L’autorité qui l’approuve dépend du type de changement (pas forcément un comité).</span></div>\n<div><b>Urgent</b><span>Doit être mis en œuvre au plus vite (corriger une faille exploitée). Évalué et autorisé aussi vite que possible, avec moins de documentation.</span></div></div>","r":[{"t":"ITIL 4 : guide de la pratique Change enablement","u":"https://www.axelos.com/resource-hub/practice/change-enablement-itil-4-practice-guide","k":"référentiel"},{"t":"Atlassian : gestion des changements","u":"https://www.atlassian.com/itsm/change-management","k":"article"}]},{"h":"Cas pratique : classer les tickets","b":"<div class=\"case\"><ul><li>« La messagerie ne marche plus pour tout le service » : <strong>incident</strong>, avec un impact fort.</li><li>« La messagerie tombe chaque lundi matin » : les incidents se répètent, on ouvre un <strong>problème</strong> pour en trouver la cause.</li><li>« Il me faut un accès à l’outil de paie » : <strong>demande de service</strong>.</li><li>Redémarrer le serveur chaque lundi en attendant : <strong>solution de contournement</strong>.</li><li>Appliquer le correctif de l’éditeur la semaine prochaine : <strong>changement normal</strong>.</li></ul></div>","r":[{"t":"Atlassian : gestion des incidents","u":"https://www.atlassian.com/incident-management","k":"article"},{"t":"Atlassian : gestion des demandes de service","u":"https://www.atlassian.com/itsm/service-request-management","k":"article"}]}],"q":[{"q":"Quel est le but de la gestion des incidents ?","o":["Trouver la cause de chaque panne","Réduire l’impact négatif des incidents en rétablissant le service au plus vite","Autoriser les changements"],"a":1,"e":"La recherche de cause relève de la gestion des problèmes."},{"q":"Un utilisateur demande l’installation d’un logiciel prévu au catalogue. C’est…","o":["un incident","une demande de service","un problème"],"a":1,"e":"Rien n’est en panne : c’est une demande prévue dans l’offre."},{"q":"Un changement à faible risque, pré-autorisé et réalisé selon une procédure connue est…","o":["standard","normal","urgent"],"a":0,"e":"Le changement standard est pré-autorisé."},{"q":"Une erreur connue est…","o":["un incident résolu","un problème analysé dont la cause est connue mais pas encore éliminée","une fausse alerte"],"a":1,"e":"On peut lui associer une solution de contournement."}],"plus":[{"t":"Atlassian : gestion des incidents","u":"https://www.atlassian.com/incident-management","k":"article"},{"t":"Atlassian : gestion des problèmes","u":"https://www.atlassian.com/itsm/problem-management","k":"article"},{"t":"Unisys Digital Workplace, ép. 53 : AI at the service desk","u":"https://www.unisys.com/podcast/dws/53-ai-at-the-service-desk-what-actually-works/","k":"podcast"}]},{"t":"Centre de services et niveaux de service","d":12,"obj":["Comprendre le rôle du centre de services","Définir un niveau de service utile"],"s":[{"h":"Le centre de services","b":"<p>Le <strong>centre de services</strong> (service desk) capte la demande de résolution d’incidents et les demandes de service. C’est le <strong>point de contact unique</strong> entre le fournisseur et tous ses utilisateurs.</p>\n<ul><li>Canaux : téléphone, portail, chat, e-mail, accès direct.</li><li>Il peut être centralisé ou virtuel (équipes réparties, mêmes outils).</li><li>Il doit comprendre le contexte métier, faire preuve d’<strong>empathie</strong> et d’intelligence émotionnelle, pas seulement de compétences techniques.</li><li>L’automatisation (libre-service, base de connaissances, assistants) libère du temps pour les cas complexes.</li></ul>","r":[{"t":"ITIL 4 : guide de la pratique Service desk","u":"https://www.axelos.com/resource-hub/practice/service-desk-itil-4-practice-guide","k":"référentiel"},{"t":"Atlassian : help desk, service desk et ITSM","u":"https://www.atlassian.com/itsm/service-request-management/help-desk-vs-service-desk-vs-itsm","k":"article"}]},{"h":"La gestion des niveaux de service","b":"<p>Elle fixe des objectifs de niveau de service clairs, fondés sur le métier, et vérifie qu’ils sont atteints. Le <strong>SLA</strong> (accord sur les niveaux de service) est un accord documenté entre un fournisseur et un client.</p>\n<div class=\"key\"><b>L’effet pastèque</b>Tous les indicateurs sont au vert (vert dehors) mais les clients sont mécontents (rouge dedans). Un bon SLA se relie aux <strong>résultats</strong> du client et à son ressenti, pas seulement à des chiffres techniques comme la disponibilité d’un serveur.</div>\n<p>Moyens d’écoute : entretiens avec les clients, enquêtes de satisfaction, mesures métier (ventes perdues pendant une panne), revues régulières.</p>","r":[{"t":"ITIL 4 : guide de la pratique Service level management","u":"https://www.axelos.com/resource-hub/practice/service-level-management-itil-4-practice-guide","k":"référentiel"}]},{"h":"Les autres pratiques à connaître","b":"<p>L’examen demande de connaître le <strong>but</strong> d’autres pratiques :</p>\n<div class=\"grid2\"><div><h4>Sécurité de l’information</h4>Protéger les informations dont l’organisation a besoin.</div><div><h4>Gestion des relations</h4>Établir et entretenir les liens avec les parties prenantes.</div><div><h4>Gestion des fournisseurs</h4>S’assurer que les fournisseurs et leurs prestations sont bien gérés.</div><div><h4>Gestion des actifs informatiques</h4>Planifier et gérer tout le cycle de vie des actifs.</div><div><h4>Surveillance et gestion des évènements</h4>Observer services et composants, et enregistrer les changements d’état significatifs.</div><div><h4>Gestion des mises en production</h4>Rendre disponibles des services et fonctionnalités nouveaux ou modifiés.</div><div><h4>Gestion des configurations</h4>Garder des informations fiables sur la configuration des services et des éléments qui les soutiennent.</div><div><h4>Gestion des déploiements</h4>Déplacer du matériel, des logiciels ou de la documentation vers les environnements de production ou autres.</div></div>","r":[{"t":"Axelos / PeopleCert : ITIL 4 (présentation officielle)","u":"https://www.axelos.com/certifications/itil-service-management","k":"référentiel"},{"t":"Atlassian : guide de l’ITSM","u":"https://www.atlassian.com/itsm","k":"article"}]}],"q":[{"q":"Quel est le rôle du centre de services ?","o":["Corriger les causes profondes des incidents","Être le point de contact unique avec les utilisateurs pour les incidents et les demandes","Approuver les budgets"],"a":1,"e":"Il capte la demande et oriente le travail."},{"q":"Tous les indicateurs du SLA sont verts mais les clients se plaignent. C’est…","o":["l’effet pastèque","un changement urgent","une erreur connue"],"a":0,"e":"Vert dehors, rouge dedans : les indicateurs ne mesurent pas ce qui compte pour le client."},{"q":"Quelle compétence ITIL 4 met-elle en avant pour le centre de services, en plus de la technique ?","o":["L’empathie et la compréhension du métier","La programmation","La comptabilité"],"a":0,"e":"Le centre de services doit comprendre la situation de l’utilisateur."},{"q":"Quelle pratique rend disponibles des services et fonctionnalités nouveaux ou modifiés ?","o":["La gestion des mises en production","La gestion des incidents","La gestion des relations"],"a":0,"e":"Le déploiement, lui, déplace les composants vers les environnements ; la mise en production les rend disponibles."}],"plus":[{"t":"ITIL 4 : guide de la pratique Service desk","u":"https://www.axelos.com/resource-hub/practice/service-desk-itil-4-practice-guide","k":"référentiel"},{"t":"HDI : association professionnelle du support","u":"https://www.thinkhdi.com/","k":"communauté"},{"t":"Unisys Digital Workplace, ép. 53 : AI at the service desk","u":"https://www.unisys.com/podcast/dws/53-ai-at-the-service-desk-what-actually-works/","k":"podcast"}]}];
+const NAME="ITIL 4 Foundation : gérer les services informatiques";
+const KEY="elearning-itil-v1";
+const SHIFT=null;
+let st={cur:0,step:{},ans:{},name:""};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")st={...st,...s}}catch(e){}
+if(SHIFT&&(st.v||1)<SHIFT.v){const mv=o=>{const r={};for(const k in o){const[x,y]=String(k).split("-");const n=+x>=SHIFT.from?+x+SHIFT.by:+x;r[y===undefined?n:n+"-"+y]=o[k]}return r};st.ans=mv(st.ans||{});st.step=mv(st.step||{});if(st.cur>=SHIFT.from)st.cur+=SHIFT.by}
+if(SHIFT)st.v=SHIFT.v;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const score=i=>C[i].q.reduce((n,q,j)=>n+(st.ans[i+"-"+j]===q.a?1:0),0);
+const answered=i=>C[i].q.every((q,j)=>st.ans[i+"-"+j]!==undefined);
+const passed=i=>answered(i)&&score(i)>=3;
+const CERT=C.length;
+const menu=document.getElementById("menu"),view=document.getElementById("view");
+
+function progress(){
+  const n=C.filter((c,i)=>passed(i)).length;
+  const pct=Math.round(n/C.length*100);
+  document.getElementById("pct").textContent=pct+" %";
+  document.getElementById("pbar").style.width=pct+"%";
+  document.getElementById("pdet").textContent=n+(n>1?" capsules validées":" capsule validée")+" sur "+C.length;
+  return n;
+}
+function drawMenu(){
+  menu.innerHTML=C.map((c,i)=>{
+    const lab=passed(i)?"validée":answered(i)?score(i)+"/4":c.d+" min";
+    return `<button id="m${i}" data-i="${i}" class="${st.cur===i?"on":""} ${passed(i)?"ok":""}"><span>${i+1}. ${c.t}</span><em>${c.obj[0]}</em><strong>${lab}</strong></button>`}).join("")
+   +`<button id="m${CERT}" data-i="${CERT}" class="cert ${st.cur===CERT?"on":""} ${progress()===C.length?"ok":""}"><span>Attestation</span><em>Après les ${C.length} quiz</em><strong>${progress()===C.length?"prête":"verrouillée"}</strong></button>`;
+}
+const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}};
+const refs=(l,title,cls)=>l&&l.length?`<div class="${cls}"><b>${title}</b><ul>${l.map(x=>`<li><a href="${x.u}" target="_blank" rel="noopener noreferrer">${x.t}</a> <span class="tag">${x.k}</span> <span class="dom">${dom(x.u)}</span></li>`).join("")}</ul></div>`:"";
+function drawCapsule(i){
+  const c=C[i],n=c.s.length,s=Math.min(st.step[i]||0,n);
+  const tabs=[...c.s.map(x=>x.h),"Quiz"];
+  let body;
+  if(s<n){
+    body=(s===0?`<div class="key"><b>Objectifs de la capsule</b>${c.obj.join(" · ")}</div>`:"")+`<h3 style="font-size:22px;margin-top:0">${c.s[s].h}</h3>`+c.s[s].b+refs(c.s[s].r,"Sources de cet écran","src")+(s===n-1?refs(c.plus,"Pour aller plus loin : vidéos, podcasts, cours","src plus"):"");
+  }else{
+    body=`<h3 style="font-size:22px;margin-top:0">Quiz : ${c.t.toLowerCase()}</h3><p>Une seule réponse par question. La correction s’affiche tout de suite. Il faut 3 bonnes réponses sur 4 pour valider.</p>`+
+    c.q.map((q,j)=>{
+      const a=st.ans[i+"-"+j],done=a!==undefined;
+      return `<div class="q"><h3>${j+1}. ${q.q}</h3><div class="opts">${q.o.map((o,k)=>`<button id="q${i}-${j}-${k}" data-q="${j}" data-k="${k}" ${done?"disabled":""} class="${done&&k===q.a?"good":""} ${done&&k===a&&a!==q.a?"bad":""}">${o}</button>`).join("")}</div>${done?`<div class="ex"><b class="${a===q.a?"g":"k"}">${a===q.a?"Bonne réponse.":"Pas tout à fait."}</b> ${q.e}</div>`:""}</div>`}).join("")+
+    (answered(i)?`<div class="score">${score(i)}/4 · ${passed(i)?"capsule validée":"pas encore validée"}</div>${passed(i)?"":`<button class="btn" id="retry" style="margin-top:10px">Recommencer le quiz</button>`}`:"");
+  }
+  view.innerHTML=`<div class="kicker">Capsule ${i+1} sur ${C.length} · environ ${c.d} minutes</div><h2>${c.t}</h2>
+  <div class="steps" role="tablist">${tabs.map((t,k)=>`<button id="s${k}" data-s="${k}" role="tab" aria-selected="${k===s}" class="${k===s?"on":""} ${k<s?"seen":""}">${t}</button>`).join("")}</div>
+  ${body}
+  <div class="nav2"><button class="btn" id="prev" ${i===0&&s===0?"disabled":""}>Précédent</button>
+  <button class="btn main" id="next">${s<n-1?"Suivant":s===n-1?"Passer au quiz":i<C.length-1?"Capsule suivante":"Voir l’attestation"}</button></div>`;
+}
+function drawCert(){
+  const ok=progress()===C.length;
+  const d=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+  const tot=C.reduce((n,c,i)=>n+score(i),0);
+  view.innerHTML=`<div class="kicker">Fin du parcours</div><h2>Attestation de suivi</h2>`+(ok?
+  `<p>Bravo, les ${C.length} capsules sont validées. Saisissez votre nom pour compléter l’attestation.</p>
+  <div class="field"><label for="nm">Nom et prénom</label><input id="nm" value="${esc(st.name)}" autocomplete="name"></div>
+  <div class="cert-box"><div class="kicker">Attestation de suivi</div><h2>${NAME}</h2><div class="who" id="who">${esc(st.name)||"Votre nom"}</div>
+  <p style="margin:0 auto 8px">a suivi les ${C.length} capsules de la formation et réussi les quiz avec <strong>${tot} bonnes réponses sur ${C.length*4}</strong>.</p><p style="margin:0 auto;color:var(--mut)">Le ${d}</p></div>
+  <div class="nav2"><button class="btn" id="reset">Recommencer le parcours</button><button class="btn main" id="copy">Copier l’attestation</button></div><p id="cmsg" style="margin-top:10px;color:var(--mut)"></p>`
+  :`<p>L’attestation se débloque quand chaque quiz est réussi avec au moins 3 bonnes réponses sur 4.</p><table class="tbl"><thead><tr><th>Capsule</th><th>Résultat</th></tr></thead><tbody>${C.map((c,i)=>`<tr><td>${i+1}. ${c.t}</td><td>${passed(i)?"validée ("+score(i)+"/4)":answered(i)?score(i)+"/4, à refaire":"à faire"}</td></tr>`).join("")}</tbody></table>
+  <div class="nav2"><button class="btn main" id="first">Reprendre là où il reste à faire</button></div>`);
+}
+function draw(){
+  drawMenu();
+  st.cur===CERT?drawCert():drawCapsule(st.cur);
+  const h=st.cur===CERT?"attestation":"capsule-"+(st.cur+1);
+  if(location.hash!=="#"+h)history.replaceState(null,"","#"+h);
+  save();
+}
+function go(i,step){st.cur=i;if(step!==undefined&&i<CERT)st.step[i]=step;draw();view.scrollIntoView({block:"start",behavior:"smooth"})}
+function fromHash(){
+  const h=location.hash.slice(1);
+  if(h==="attestation")st.cur=CERT;
+  else{const m=h.match(/^capsule-(\d)$/);if(m&&+m[1]>=1&&+m[1]<=C.length)st.cur=+m[1]-1}
+}
+menu.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)go(+b.dataset.i)});
+view.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const i=st.cur;
+  if(b.dataset.s!==undefined){st.step[i]=+b.dataset.s;draw();return}
+  if(b.dataset.q!==undefined){st.ans[i+"-"+b.dataset.q]=+b.dataset.k;draw();return}
+  if(b.id==="retry"){C[i].q.forEach((q,j)=>delete st.ans[i+"-"+j]);draw();return}
+  if(b.id==="next"){const n=C[i].s.length,s=st.step[i]||0;s<n?go(i,s+1):go(i+1,0);return}
+  if(b.id==="prev"){const s=st.step[i]||0;s>0?go(i,s-1):i===CERT?go(C.length-1,C[C.length-1].s.length):go(i-1,C[i-1].s.length);return}
+  if(b.id==="first"){const k=C.findIndex((c,j)=>!passed(j));go(k<0?CERT:k);return}
+  if(b.id==="reset"){st={cur:0,step:{},ans:{},name:st.name};draw();return}
+  if(b.id==="copy"){
+    const tot=C.reduce((n,c,j)=>n+score(j),0);
+    const txt=`Attestation de suivi : ${NAME}\n${st.name||"(nom)"} a suivi les ${C.length} capsules et réussi les quiz (${tot}/${C.length*4}).\nLe ${new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}.`;
+    const m=document.getElementById("cmsg");
+    navigator.clipboard.writeText(txt).then(()=>m.textContent="Attestation copiée.",()=>m.textContent="La copie a été refusée par le navigateur.");
+  }
+});
+view.addEventListener("input",e=>{if(e.target.id==="nm"){st.name=e.target.value;document.getElementById("who").textContent=st.name||"Votre nom";save()}});
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input"))return;
+  if(e.key==="ArrowRight")document.getElementById("next")?.click();
+  if(e.key==="ArrowLeft")document.getElementById("prev")?.click();
+});
+window.addEventListener("hashchange",()=>{fromHash();draw()});
+window.claude?.hot?.snapshot?.(()=>st);
+const start=d=>{if(d&&d.ans)st={...st,...d};fromHash();draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Formation fonctionnement du cloud</title>
+<meta name="claude:search" content="Module e-learning interactif sur le fonctionnement du cloud computing. On suit six capsules courtes (définition, IaaS PaaS SaaS, modèles de déploiement, briques techniques, sécurité et résilience, coûts et migration), chacune suivie d'un quiz corrigé, puis on obtient une attestation de suivi. Lecteur de cours à fond bleu glacier avec menu des capsules et barre de progression.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--card:light-dark(#ffffff,#0c3344);--soft:light-dark(#eef8fb,#0a2b39);--mut:light-dark(#3b5866,#9cc2cf);--line:light-dark(#b9dbe6,#1d4a5c);--acc:#ff2e7e;--acc-ink:#ffffff;--ok:light-dark(#0a7a55,#4fd6a2);--ko:light-dark(#c0123f,#ff7aa3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+ul{margin:0 0 12px;padding-left:20px;max-width:68ch}
+li{margin:4px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+header p{color:var(--mut);margin:12px 0 0}
+.meter{min-width:260px}
+.meter b{font:700 40px/1 "Space Grotesk",sans-serif}
+.meter small{display:block;color:var(--mut);font-size:14px;margin-bottom:8px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+main .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+nav{display:grid;gap:8px;position:sticky;top:16px}
+nav button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;padding:12px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+nav button span{font-weight:600;line-height:1.3}
+nav button em{font-style:normal;font-size:13px;color:var(--mut);grid-column:1}
+nav button strong{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;padding:3px 8px;border-radius:20px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button.on em,nav button.on strong{color:var(--bg);border-color:var(--bg)}
+nav button.ok strong{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+nav button.cert{border-style:dashed}
+article{background:var(--card);border-radius:16px;padding:clamp(20px,3.5vw,40px);border:1px solid var(--line)}
+.kicker{color:var(--mut);font-size:14px;margin-bottom:8px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 26px}
+.steps button{flex:1 1 60px;min-height:44px;border:0;background:none;padding:0;display:grid;align-content:center;gap:6px;font-size:13px;color:var(--mut);text-align:left}
+.steps button::before{content:"";height:6px;border-radius:4px;background:var(--line)}
+.steps button.seen::before{background:var(--mut)}
+.steps button.on{color:var(--ink);font-weight:600}
+.steps button.on::before{background:var(--acc)}
+.key{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0;max-width:72ch}
+.key b{display:block;margin-bottom:4px}
+.case{border:1px dashed var(--mut);border-radius:12px;padding:16px 18px;margin:18px 0;max-width:72ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:16px 0}
+.grid2>div{background:var(--soft);border-radius:12px;padding:14px 16px}
+.grid2 h4{margin:0 0 6px;font:700 17px "Space Grotesk",sans-serif}
+.flow{display:grid;gap:8px;margin:16px 0;max-width:72ch}
+.flow div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;background:var(--soft);border-radius:10px;padding:10px 14px}
+.flow b{font-family:"Space Grotesk",sans-serif;color:var(--acc)}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--ink);background:none;font-weight:600}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.q{border-top:1px solid var(--line);padding:18px 0}
+.q h3{margin:0 0 12px;font-size:18px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.opts button.good{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.opts button.bad{border-color:var(--ko);box-shadow:inset 4px 0 0 var(--ko)}
+.opts button:disabled{cursor:default}
+.ex{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:15px}
+.ex b.g{color:var(--ok)}.ex b.k{color:var(--ko)}
+.score{font:700 22px "Space Grotesk",sans-serif;margin-top:10px}
+.cert-box{border:2px solid var(--ink);border-radius:14px;padding:clamp(20px,4vw,44px);margin-top:20px;text-align:center}
+.cert-box h2{margin:10px 0}
+.cert-box .who{font:700 clamp(24px,3.4vw,36px) "Space Grotesk",sans-serif;color:var(--acc);margin:14px 0}
+.field{display:grid;gap:6px;margin:16px 0;max-width:420px}
+.field input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.tbl td,.tbl th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:14px 0;max-width:80ch;white-space:pre}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:5px}
+pre code{background:none;padding:0}
+footer{color:var(--mut);font-size:14px}
+.src{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;max-width:80ch}
+.src b{font-family:"Space Grotesk",sans-serif;font-size:15px}
+.src ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.src a{color:var(--ink);text-underline-offset:3px;font-weight:600}
+.src a:hover{color:var(--acc)}
+.src .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:var(--soft);border:1px solid var(--line);margin-left:4px}
+.src .dom{color:var(--mut);font-size:13px}
+.src.plus{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}header .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.flow div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Comprendre le fonctionnement du cloud</h1>
+      <p>6 capsules de 10 à 15 minutes, chacune suivie d’un quiz corrigé. Pour comprendre ce qu’on achète, ce qu’on gère soi-même et ce qui reste à sa charge quand on passe au cloud. Chaque écran cite ses sources, et chaque capsule propose des vidéos, podcasts et lectures pour approfondir. Obtenez au moins 3 bonnes réponses sur 4 à chaque quiz pour débloquer votre attestation.</p>
+    </div>
+    <div class="meter" aria-live="polite">
+      <small>Votre progression</small>
+      <b id="pct">0 %</b>
+      <div class="bar"><i id="pbar" style="width:0"></i></div>
+      <small id="pdet" style="margin-top:8px"></small>
+    </div>
+  </div>
+</header>
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <nav id="menu" aria-label="Capsules"></nav>
+    <article id="view" aria-live="polite"></article>
+  </div>
+</main>
+<footer class="band" style="padding-top:0">
+  <div class="wrap">Contenu pédagogique de sensibilisation, indépendant des fournisseurs, à jour fin 2026. Les noms de services cités (AWS, Azure, Google Cloud, OVHcloud…) sont des exemples. Votre progression est gardée dans ce navigateur seulement.</div>
+</footer>
+<script>
+{
+const C=[{"t":"Ce qu’est le cloud","d":12,"obj":["Définir le cloud avec les 5 caractéristiques du NIST","Comprendre régions et zones de disponibilité"],"s":[{"h":"Une définition précise","b":"<p>Le cloud n’est pas « l’ordinateur de quelqu’un d’autre ». C’est un <strong>modèle de fourniture</strong> de ressources informatiques (calcul, stockage, réseau, logiciels) accessibles par le réseau, à la demande. La définition de référence est celle du NIST (institut américain des normes), qui retient cinq caractéristiques :</p>\n<div class=\"flow\">\n<div><b>Libre-service</b><span>On obtient une ressource soi-même, en quelques clics ou par une API, sans demander à un humain.</span></div>\n<div><b>Accès réseau</b><span>Les ressources sont accessibles par le réseau, depuis tout type d’appareil.</span></div>\n<div><b>Mutualisation</b><span>Les mêmes machines physiques servent de nombreux clients, isolés les uns des autres.</span></div>\n<div><b>Élasticité</b><span>On augmente ou on réduit les ressources rapidement, parfois automatiquement.</span></div>\n<div><b>Service mesuré</b><span>La consommation est mesurée et facturée à l’usage.</span></div></div>","r":[{"t":"NIST SP 800-145 : la définition du cloud computing","u":"https://csrc.nist.gov/pubs/sp/800/145/final","k":"norme"},{"t":"Microsoft Learn : décrire les concepts du cloud (parcours gratuit)","u":"https://learn.microsoft.com/fr-fr/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/","k":"cours"}]},{"h":"Ce qui le rend possible","b":"<div class=\"grid2\"><div><h4>La virtualisation</h4>Un logiciel, l’hyperviseur, découpe un serveur physique en plusieurs machines virtuelles isolées. Les conteneurs vont plus loin : ils partagent le noyau du système et démarrent en quelques secondes.</div><div><h4>L’automatisation</h4>Tout se pilote par API : créer un serveur, ouvrir un port, prendre une sauvegarde. C’est ce qui permet le libre-service et l’« infrastructure as code ».</div><div><h4>Les centres de données</h4>Des bâtiments très sécurisés, avec alimentation et refroidissement redondants, reliés par des réseaux privés à très haut débit.</div></div>","r":[{"t":"Red Hat : qu’est-ce que la virtualisation ?","u":"https://www.redhat.com/fr/topics/virtualization/what-is-virtualization","k":"article"},{"t":"Docker : qu’est-ce qu’un conteneur ?","u":"https://docs.docker.com/get-started/docker-overview/","k":"doc"}]},{"h":"Régions et zones de disponibilité","b":"<p>Les fournisseurs organisent leurs centres de données en <strong>régions</strong> (une zone géographique : Paris, Francfort…) et, dans chaque région, en <strong>zones de disponibilité</strong> : un ou plusieurs centres de données indépendants (énergie, réseau, refroidissement), assez proches pour se synchroniser vite, assez éloignés pour ne pas tomber ensemble.</p>\n<div class=\"key\"><b>À retenir</b>Choisir la région, c’est choisir où sont les données (latence, droit applicable, RGPD). Répartir une application sur plusieurs zones, c’est la protéger contre la panne d’un centre de données.</div>\n<div class=\"case\"><p><strong>Cas pratique.</strong> Un client veut que ses données restent en France. On choisit une région française et on vérifie aussi où vont les sauvegardes, les journaux et le support, qui peuvent être ailleurs.</p></div>","r":[{"t":"AWS : infrastructure mondiale (régions et zones)","u":"https://aws.amazon.com/fr/about-aws/global-infrastructure/","k":"doc éditeur"},{"t":"Microsoft Azure : régions et zones de disponibilité","u":"https://learn.microsoft.com/fr-fr/azure/reliability/availability-zones-overview","k":"doc éditeur"}]}],"q":[{"q":"Laquelle de ces caractéristiques fait partie de la définition du cloud par le NIST ?","o":["Le paiement annuel forfaitaire","L’élasticité rapide","Un serveur physique dédié par client"],"a":1,"e":"Les cinq caractéristiques : libre-service, accès réseau, mutualisation, élasticité rapide, service mesuré."},{"q":"Quel logiciel permet de faire tourner plusieurs machines virtuelles sur un même serveur ?","o":["Un hyperviseur","Un pare-feu","Un navigateur"],"a":0,"e":"L’hyperviseur (KVM, VMware ESXi, Hyper-V…) partage le matériel entre des machines virtuelles isolées."},{"q":"Une zone de disponibilité, c’est…","o":["un pays","un ou plusieurs centres de données indépendants dans une région","un serveur de secours"],"a":1,"e":"Les zones d’une région ont chacune leur énergie, leur réseau et leur refroidissement."},{"q":"Pourquoi répartir une application sur plusieurs zones de disponibilité ?","o":["Pour payer moins cher","Pour résister à la panne d’un centre de données","C’est obligatoire pour le RGPD"],"a":1,"e":"Si une zone tombe, les autres continuent de servir l’application."}],"plus":[{"t":"Microsoft Learn : décrire les concepts du cloud (parcours gratuit)","u":"https://learn.microsoft.com/fr-fr/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/","k":"cours"},{"t":"Fireship : Docker in 100 Seconds","u":"https://www.youtube.com/watch?v=Gjnup-PuquQ","k":"vidéo"},{"t":"Electro Monkeys (podcast francophone sur le cloud et le cloud native)","u":"https://electro-monkeys.fr/","k":"podcast (FR)"}]},{"t":"IaaS, PaaS, SaaS","d":12,"obj":["Distinguer les modèles de service","Appliquer la responsabilité partagée"],"s":[{"h":"Trois modèles de service","b":"<div class=\"grid2\"><div><h4>IaaS</h4>Infrastructure : on loue des machines virtuelles, du stockage, du réseau. On gère soi-même le système, les mises à jour, les logiciels. Exemples : machines virtuelles chez AWS, Azure, OVHcloud.</div><div><h4>PaaS</h4>Plateforme : on dépose son code ou sa base de données, le fournisseur gère serveurs, système et mises à jour. Exemples : bases de données managées, App Service, Cloud Run.</div><div><h4>SaaS</h4>Logiciel : on utilise une application prête à l’emploi par le navigateur. Exemples : messagerie Microsoft 365, CRM Salesforce.</div></div>\n<p>À côté : le <strong>serverless</strong> ou FaaS (on dépose une fonction exécutée à chaque évènement, facturée à l’appel) et les <strong>conteneurs managés</strong> (Kubernetes géré par le fournisseur).</p>","r":[{"t":"IBM : IaaS, PaaS, SaaS, quelles différences ?","u":"https://www.ibm.com/fr-fr/think/topics/iaas-paas-saas","k":"article"},{"t":"Red Hat : IaaS, PaaS et SaaS","u":"https://www.redhat.com/fr/topics/cloud-computing/iaas-vs-paas-vs-saas","k":"article"},{"t":"NIST SP 800-145 : la définition du cloud computing","u":"https://csrc.nist.gov/pubs/sp/800/145/final","k":"norme"}]},{"h":"La responsabilité partagée","b":"<p>Le fournisseur sécurise toujours le <strong>cloud lui-même</strong> (bâtiments, matériel, hyperviseur). Le client reste responsable de ce qu’il met <strong>dans</strong> le cloud. Plus on monte de IaaS vers SaaS, plus le fournisseur en prend :</p>\n<table class=\"tbl\"><thead><tr><th>Élément</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr></thead><tbody>\n<tr><td>Données, comptes et droits d’accès</td><td>Client</td><td>Client</td><td>Client</td></tr>\n<tr><td>Application</td><td>Client</td><td>Client</td><td>Fournisseur</td></tr>\n<tr><td>Système d’exploitation, correctifs</td><td>Client</td><td>Fournisseur</td><td>Fournisseur</td></tr>\n<tr><td>Matériel, réseau physique, bâtiments</td><td>Fournisseur</td><td>Fournisseur</td><td>Fournisseur</td></tr></tbody></table>\n<div class=\"key\"><b>À retenir</b>Même en SaaS, vos données, vos comptes et leurs droits restent votre affaire : un mot de passe faible ou un partage trop large ne sont jamais la faute du fournisseur.</div>","r":[{"t":"AWS : le modèle de responsabilité partagée","u":"https://aws.amazon.com/fr/compliance/shared-responsibility-model/","k":"doc éditeur"},{"t":"Microsoft Azure : la responsabilité partagée dans le cloud","u":"https://learn.microsoft.com/fr-fr/azure/security/fundamentals/shared-responsibility","k":"doc éditeur"}]},{"h":"Cas pratique : quel modèle choisir ?","b":"<div class=\"case\"><p><strong>Situation.</strong> Une PME veut remplacer son vieux serveur de messagerie, héberger un site e-commerce sur mesure et garder une vieille application métier qui ne tourne que sous un système précis.</p><ul><li><strong>Messagerie</strong> : SaaS, rien à maintenir.</li><li><strong>Site sur mesure</strong> : PaaS (application et base de données managées), pour ne pas gérer les serveurs.</li><li><strong>Vieille application</strong> : IaaS, une machine virtuelle avec le système dont elle a besoin.</li></ul></div>","r":[{"t":"IBM : IaaS, PaaS, SaaS, quelles différences ?","u":"https://www.ibm.com/fr-fr/think/topics/iaas-paas-saas","k":"article"},{"t":"Microsoft Azure : la responsabilité partagée dans le cloud","u":"https://learn.microsoft.com/fr-fr/azure/security/fundamentals/shared-responsibility","k":"doc éditeur"}]}],"q":[{"q":"Une base de données dont le fournisseur gère les mises à jour et les sauvegardes est un service…","o":["IaaS","PaaS","sur site"],"a":1,"e":"On utilise la base sans gérer les serveurs ni le système : c’est une plateforme."},{"q":"En IaaS, qui applique les correctifs du système d’exploitation ?","o":["Le fournisseur","Le client","Personne, c’est automatique"],"a":1,"e":"En IaaS, tout ce qui est au-dessus de l’hyperviseur est à la charge du client."},{"q":"En SaaS, qui est responsable des droits d’accès des utilisateurs ?","o":["Le client","Le fournisseur","L’éditeur du navigateur"],"a":0,"e":"Comptes, droits et données restent toujours de la responsabilité du client."},{"q":"Une fonction exécutée à chaque évènement et facturée à l’appel, c’est…","o":["du serverless (FaaS)","une machine virtuelle","du SaaS"],"a":0,"e":"Il y a bien des serveurs, mais on ne les voit pas et on ne paie que l’exécution."}],"plus":[{"t":"IBM : IaaS expliqué en vidéo","u":"https://www.ibm.com/think/videos/iaas","k":"vidéo"},{"t":"IBM : IaaS, PaaS, SaaS, quelles différences ?","u":"https://www.ibm.com/fr-fr/think/topics/iaas-paas-saas","k":"article"},{"t":"The AWS Podcast","u":"https://aws.amazon.com/podcasts/aws-podcast/","k":"podcast"}]},{"t":"Public, privé, hybride","d":12,"obj":["Connaître les modèles de déploiement","Comprendre les enjeux de souveraineté"],"s":[{"h":"Les modèles de déploiement","b":"<div class=\"grid2\"><div><h4>Cloud public</h4>Ressources mutualisées, ouvertes à tous les clients du fournisseur. Rapide et élastique.</div><div><h4>Cloud privé</h4>Ressources réservées à une seule organisation, dans ses murs ou chez un hébergeur. Plus de contrôle, moins d’élasticité.</div><div><h4>Hybride</h4>Un système d’information qui combine cloud privé ou serveurs sur site et cloud public, reliés entre eux.</div><div><h4>Multicloud</h4>Plusieurs fournisseurs publics à la fois, pour éviter la dépendance ou prendre le meilleur de chacun.</div></div>","r":[{"t":"NIST SP 800-145 : la définition du cloud computing","u":"https://csrc.nist.gov/pubs/sp/800/145/final","k":"norme"},{"t":"Microsoft Learn : décrire les concepts du cloud (parcours gratuit)","u":"https://learn.microsoft.com/fr-fr/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/","k":"cours"}]},{"h":"Souveraineté et droit applicable","b":"<p>Où sont les données, et quelle loi peut obliger le fournisseur à les livrer ? Un fournisseur soumis au droit américain peut être contraint de communiquer des données, même stockées en Europe (<strong>CLOUD Act</strong>).</p>\n<div class=\"flow\">\n<div><b>RGPD</b><span>Un transfert hors UE doit être encadré (décision d’adéquation, clauses types).</span></div>\n<div><b>SecNumCloud</b><span>Qualification de l’ANSSI : exigences de sécurité élevées et protection contre les lois extra-européennes. Demandée pour les données sensibles de l’État et de certaines entreprises.</span></div>\n<div><b>HDS</b><span>Certification obligatoire en France pour héberger des données de santé.</span></div></div>","r":[{"t":"ANSSI : SecNumCloud pour les fournisseurs de services cloud","u":"https://cyber.gouv.fr/secnumcloud-pour-les-fournisseurs-de-services-cloud","k":"référentiel officiel"},{"t":"Département de la Justice des États-Unis : ressources sur le CLOUD Act","u":"https://www.justice.gov/criminal/cloud-act-resources","k":"texte officiel"},{"t":"Numérique.gouv.fr : la doctrine « cloud au centre » de l’État","u":"https://www.numerique.gouv.fr/services/cloud/doctrine/","k":"texte officiel"}]},{"h":"Cas pratique : la clinique","b":"<div class=\"case\"><p><strong>Situation.</strong> Une clinique veut passer son dossier patient dans le cloud et sa messagerie en SaaS.</p><p><strong>Analyse.</strong> Le dossier patient contient des données de santé : il faut un hébergeur <strong>certifié HDS</strong>, en région européenne, avec un contrat RGPD. La messagerie peut aussi contenir des données de santé : à vérifier avant de choisir l’offre.</p><p><strong>Modèle probable.</strong> Hybride : certains équipements restent sur site (imagerie, réseau des soins), le reste chez un hébergeur certifié.</p></div>","r":[{"t":"Agence du numérique en santé : hébergement de données de santé (HDS)","u":"https://esante.gouv.fr/produits-services/hds","k":"référentiel officiel"},{"t":"ANSSI : SecNumCloud pour les fournisseurs de services cloud","u":"https://cyber.gouv.fr/secnumcloud-pour-les-fournisseurs-de-services-cloud","k":"référentiel officiel"}]}],"q":[{"q":"Une entreprise garde ses serveurs sur site et utilise aussi un cloud public relié à eux. C’est…","o":["un cloud privé","un cloud hybride","du multicloud"],"a":1,"e":"Hybride = combinaison sur site ou privé + public, qui fonctionnent ensemble."},{"q":"Utiliser AWS et Azure en même temps, c’est…","o":["du multicloud","un cloud privé","du SaaS"],"a":0,"e":"Plusieurs fournisseurs publics : multicloud."},{"q":"Quelle qualification de l’ANSSI vise un cloud de confiance protégé des lois extra-européennes ?","o":["ISO 9001","SecNumCloud","PCI DSS"],"a":1,"e":"SecNumCloud est la qualification de l’ANSSI pour les offres cloud."},{"q":"En France, héberger des données de santé pour le compte d’autrui exige…","o":["la certification HDS","rien de particulier","un serveur dans les locaux du patient"],"a":0,"e":"La certification Hébergeur de données de santé (HDS) est obligatoire."}],"plus":[{"t":"ANSSI : SecNumCloud pour les fournisseurs de services cloud","u":"https://cyber.gouv.fr/secnumcloud-pour-les-fournisseurs-de-services-cloud","k":"référentiel officiel"},{"t":"Numérique.gouv.fr : la doctrine « cloud au centre » de l’État","u":"https://www.numerique.gouv.fr/services/cloud/doctrine/","k":"texte officiel"},{"t":"Electro Monkeys (podcast francophone sur le cloud et le cloud native)","u":"https://electro-monkeys.fr/","k":"podcast (FR)"}]},{"t":"Les briques techniques","d":15,"obj":["Reconnaître les services de calcul, stockage et réseau","Savoir à quoi sert l’IAM"],"s":[{"h":"Calcul","b":"<div class=\"grid2\"><div><h4>Machines virtuelles</h4>Un serveur complet, choisi par taille (processeurs, mémoire). Le plus proche de l’informatique classique.</div><div><h4>Conteneurs et Kubernetes</h4>Applications empaquetées avec leurs dépendances, orchestrées par Kubernetes : redémarrage automatique, mise à l’échelle, déploiements progressifs.</div><div><h4>Serverless</h4>Des fonctions déclenchées par un évènement (envoi d’un fichier, requête web), sans serveur à gérer.</div></div>\n<p>L’<strong>auto-scaling</strong> ajoute ou retire des instances selon la charge : c’est l’élasticité en pratique.</p>","r":[{"t":"Red Hat : qu’est-ce que la virtualisation ?","u":"https://www.redhat.com/fr/topics/virtualization/what-is-virtualization","k":"article"},{"t":"Docker : qu’est-ce qu’un conteneur ?","u":"https://docs.docker.com/get-started/docker-overview/","k":"doc"},{"t":"Microsoft Learn : décrire les concepts du cloud (parcours gratuit)","u":"https://learn.microsoft.com/fr-fr/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/","k":"cours"}]},{"h":"Stockage et bases de données","b":"<div class=\"grid2\"><div><h4>Bloc</h4>Un disque virtuel attaché à une machine. Rapide, pour les systèmes et les bases de données.</div><div><h4>Fichier</h4>Un partage réseau (NFS, SMB) monté par plusieurs machines.</div><div><h4>Objet</h4>Des fichiers rangés dans des « buckets », accessibles par HTTP (S3 et équivalents). Quasi illimité, très durable, idéal pour les sauvegardes, les images et les archives.</div><div><h4>Bases managées</h4>SQL ou NoSQL, avec sauvegardes, réplication et mises à jour gérées par le fournisseur.</div></div>","r":[{"t":"Microsoft Learn : décrire les concepts du cloud (parcours gratuit)","u":"https://learn.microsoft.com/fr-fr/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/","k":"cours"},{"t":"AWS : options de reprise après sinistre (RPO, RTO)","u":"https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html","k":"livre blanc"}]},{"h":"Réseau et identités","b":"<div class=\"flow\">\n<div><b>VPC</b><span>Un réseau privé virtuel isolé, découpé en sous-réseaux publics et privés.</span></div>\n<div><b>Filtrage</b><span>Groupes de sécurité et listes d’accès : quels ports, depuis où.</span></div>\n<div><b>Répartiteur</b><span>Le load balancer distribue le trafic entre plusieurs serveurs et écarte ceux qui sont en panne.</span></div>\n<div><b>CDN</b><span>Copies des contenus au plus près des utilisateurs, pour la vitesse.</span></div>\n<div><b>IAM</b><span>Gestion des identités et des accès : qui (personne ou application) peut faire quoi sur quelle ressource. C’est la première ligne de défense dans le cloud.</span></div></div>","r":[{"t":"Microsoft Azure : la responsabilité partagée dans le cloud","u":"https://learn.microsoft.com/fr-fr/azure/security/fundamentals/shared-responsibility","k":"doc éditeur"},{"t":"Cloud Security Alliance : principales menaces du cloud","u":"https://cloudsecurityalliance.org/research/topics/top-threats","k":"étude"},{"t":"ANSSI : guide d’hygiène informatique","u":"https://cyber.gouv.fr/publications/guide-dhygiene-informatique","k":"guide officiel"}]}],"q":[{"q":"Pour stocker des millions d’images servies sur le web, le plus adapté est…","o":["le stockage objet","un disque bloc","la mémoire vive"],"a":0,"e":"Le stockage objet est quasi illimité, durable et accessible par HTTP."},{"q":"À quoi sert un répartiteur de charge (load balancer) ?","o":["À chiffrer les disques","À distribuer le trafic entre plusieurs serveurs","À sauvegarder les bases"],"a":1,"e":"Il partage les requêtes et écarte les serveurs en panne."},{"q":"L’IAM sert à…","o":["définir qui peut faire quoi sur quelles ressources","accélérer le réseau","facturer la consommation"],"a":0,"e":"Identités, rôles, permissions : c’est la base de la sécurité dans le cloud."},{"q":"Quel outil orchestre des conteneurs (redémarrage, mise à l’échelle, déploiement) ?","o":["Kubernetes","Un CDN","Un hyperviseur"],"a":0,"e":"Kubernetes est l’orchestrateur de conteneurs de référence."}],"plus":[{"t":"Fireship : Docker in 100 Seconds","u":"https://www.youtube.com/watch?v=Gjnup-PuquQ","k":"vidéo"},{"t":"Microsoft Learn : décrire les concepts du cloud (parcours gratuit)","u":"https://learn.microsoft.com/fr-fr/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/","k":"cours"},{"t":"The AWS Podcast","u":"https://aws.amazon.com/podcasts/aws-podcast/","k":"podcast"}]},{"t":"Sécurité et résilience","d":15,"obj":["Éviter les erreurs de configuration les plus fréquentes","Définir RPO et RTO"],"s":[{"h":"Les erreurs qui coûtent cher","b":"<p>La plupart des incidents dans le cloud viennent d’une <strong>mauvaise configuration</strong> côté client, pas d’une faille du fournisseur.</p>\n<ul><li>Un bucket de stockage ouvert à tout Internet.</li><li>Des clés d’accès écrites dans du code publié sur un dépôt public.</li><li>Un compte administrateur sans authentification multifacteur.</li><li>Une base de données exposée sur Internet au lieu d’un sous-réseau privé.</li><li>Des droits trop larges « pour que ça marche ».</li></ul>\n<div class=\"key\"><b>Réflexes</b>Moindre privilège, MFA partout, secrets dans un coffre (gestionnaire de secrets), chiffrement activé par défaut, journaux d’audit activés et surveillés, outil de contrôle de configuration.</div>","r":[{"t":"Cloud Security Alliance : principales menaces du cloud","u":"https://cloudsecurityalliance.org/research/topics/top-threats","k":"étude"},{"t":"ANSSI : guide d’hygiène informatique","u":"https://cyber.gouv.fr/publications/guide-dhygiene-informatique","k":"guide officiel"}]},{"h":"Sauvegarde, RPO et RTO","b":"<div class=\"grid2\"><div><h4>RPO</h4>Perte de données maximale acceptable, en temps. RPO de 1 h = au plus une heure de données perdues : il faut sauvegarder ou répliquer au moins toutes les heures.</div><div><h4>RTO</h4>Durée maximale acceptable d’interruption. RTO de 4 h = le service doit repartir en moins de 4 heures.</div></div>\n<p>La redondance entre zones protège d’une panne. Elle ne protège <strong>pas</strong> d’une suppression ou d’un rançongiciel : l’erreur est répliquée partout. Il faut aussi des <strong>sauvegardes</strong> isolées, si possible immuables, dans un autre compte ou une autre région, et des restaurations testées.</p>","r":[{"t":"AWS : options de reprise après sinistre (RPO, RTO)","u":"https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html","k":"livre blanc"},{"t":"Cybermalveillance.gouv.fr : les sauvegardes","u":"https://www.cybermalveillance.gouv.fr/tous-nos-contenus/bonnes-pratiques/sauvegardes","k":"guide officiel"}]},{"h":"Cas pratique : la suppression accidentelle","b":"<div class=\"case\"><p><strong>Situation.</strong> Un script supprime par erreur une base de production répliquée sur trois zones.</p><p><strong>Ce qui se passe.</strong> La suppression est répliquée sur les trois zones : la redondance ne sert à rien ici.</p><p><strong>Ce qui sauve.</strong> Des sauvegardes automatiques avec restauration à un instant donné, et une copie dans un autre compte que le script n’a pas le droit de toucher. Le RPO réel est l’écart avec la dernière sauvegarde.</p></div>","r":[{"t":"Cybermalveillance.gouv.fr : les sauvegardes","u":"https://www.cybermalveillance.gouv.fr/tous-nos-contenus/bonnes-pratiques/sauvegardes","k":"guide officiel"},{"t":"AWS : options de reprise après sinistre (RPO, RTO)","u":"https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html","k":"livre blanc"}]}],"q":[{"q":"La cause la plus fréquente des fuites de données dans le cloud est…","o":["une faille de l’hyperviseur","une erreur de configuration du client","une panne de courant"],"a":1,"e":"Buckets publics, clés exposées, droits trop larges : c’est le côté client de la responsabilité partagée."},{"q":"Un RPO de 15 minutes signifie…","o":["que le service repart en 15 minutes","qu’on accepte de perdre au plus 15 minutes de données","qu’on sauvegarde une fois par jour"],"a":1,"e":"RPO = perte de données acceptable ; RTO = durée d’interruption acceptable."},{"q":"La réplication sur plusieurs zones protège-t-elle d’un rançongiciel ?","o":["Oui, totalement","Non, le chiffrement est répliqué aussi ; il faut des sauvegardes isolées","Seulement en SaaS"],"a":1,"e":"La réplication copie aussi les erreurs et les attaques."},{"q":"Où ranger les clés d’accès d’une application ?","o":["Dans le code source","Dans un gestionnaire de secrets","Dans un fichier texte sur le serveur"],"a":1,"e":"Un coffre à secrets les protège, les trace et permet de les renouveler."}],"plus":[{"t":"Cloud Security Alliance : principales menaces du cloud","u":"https://cloudsecurityalliance.org/research/topics/top-threats","k":"étude"},{"t":"Cybermalveillance.gouv.fr : les sauvegardes","u":"https://www.cybermalveillance.gouv.fr/tous-nos-contenus/bonnes-pratiques/sauvegardes","k":"guide officiel"},{"t":"Le Comptoir Sécu (podcast francophone de cybersécurité)","u":"https://www.comptoirsecu.fr/","k":"podcast (FR)"}]},{"t":"Coûts, migration et réversibilité","d":12,"obj":["Maîtriser la facture (FinOps)","Choisir une stratégie de migration"],"s":[{"h":"Comprendre et maîtriser les coûts","b":"<p>Le cloud transforme un investissement (acheter des serveurs) en <strong>dépense de fonctionnement</strong> à l’usage. C’est souple, mais une ressource oubliée coûte tous les mois.</p>\n<div class=\"flow\">\n<div><b>À l’usage</b><span>Payé à la seconde ou à l’heure : souple, le plus cher par heure.</span></div>\n<div><b>Engagement</b><span>Instances réservées ou plans d’économie sur 1 ou 3 ans : nettement moins cher pour une charge stable.</span></div>\n<div><b>Spot</b><span>Capacité inutilisée à prix cassé, reprise à tout moment : pour les traitements interruptibles.</span></div></div>\n<p>Pièges courants : machines surdimensionnées ou allumées la nuit, disques et adresses IP orphelins, <strong>frais de sortie de données</strong> (egress), journaux conservés sans limite. Le <strong>FinOps</strong> réunit finance et technique : étiquettes par projet, budgets avec alertes, revue mensuelle.</p>","r":[{"t":"FinOps Foundation : qu’est-ce que le FinOps ?","u":"https://www.finops.org/introduction/what-is-finops/","k":"méthode"}]},{"h":"Les stratégies de migration","b":"<div class=\"flow\">\n<div><b>Réhéberger</b><span>« Lift and shift » : on déplace la machine telle quelle. Rapide, peu d’économies.</span></div>\n<div><b>Replateformer</b><span>Petits changements : la base passe en service managé, par exemple.</span></div>\n<div><b>Refactoriser</b><span>On réécrit pour tirer parti du cloud (conteneurs, serverless). Long, mais le plus bénéfique.</span></div>\n<div><b>Racheter</b><span>On remplace l’application par un SaaS.</span></div>\n<div><b>Retirer</b><span>On supprime ce qui ne sert plus.</span></div>\n<div><b>Conserver</b><span>On garde sur site ce qui ne doit pas bouger pour l’instant.</span></div></div>","r":[{"t":"AWS : les stratégies de migration (les « 7 R »)","u":"https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html","k":"guide"}]},{"h":"Réversibilité et dépendance","b":"<p>Partir d’un fournisseur doit rester possible. Plus on utilise ses services propres, plus le départ est coûteux : c’est la <strong>dépendance au fournisseur</strong> (« vendor lock-in »).</p>\n<div class=\"key\"><b>Avant de signer</b>Clause de réversibilité (formats d’export, délais, assistance, coût), frais de sortie de données, localisation des données et des sauvegardes, niveaux de service (SLA) et pénalités. Le Data Act européen facilite le changement de fournisseur et prévoit la fin progressive des frais de changement.</div>\n<div class=\"case\"><p><strong>Cas pratique.</strong> Une facture double en trois mois. L’analyse par étiquettes montre un environnement de test allumé en permanence et des sauvegardes jamais supprimées. Arrêt la nuit et durée de conservation : la facture revient au niveau prévu.</p></div>","r":[{"t":"Commission européenne : le Data Act","u":"https://digital-strategy.ec.europa.eu/fr/policies/data-act","k":"texte officiel"}]}],"q":[{"q":"Pour un serveur qui tourne en continu pendant 3 ans, le plus économique est en général…","o":["le paiement à l’usage","un engagement (réservation ou plan d’économie)","des instances spot"],"a":1,"e":"L’engagement donne une forte remise sur une charge stable."},{"q":"Déplacer une machine virtuelle telle quelle dans le cloud, c’est…","o":["refactoriser","réhéberger (lift and shift)","racheter"],"a":1,"e":"Rapide, mais sans profiter des services cloud."},{"q":"Quels frais sont souvent oubliés dans une estimation ?","o":["La sortie de données vers Internet (egress)","L’électricité du bureau","La licence du navigateur"],"a":0,"e":"Les données entrantes sont souvent gratuites, les sortantes facturées."},{"q":"Que doit prévoir une clause de réversibilité ?","o":["Les formats d’export, les délais, l’assistance et le coût du départ","Le logo du fournisseur","Le nombre de centres de données du fournisseur"],"a":0,"e":"Elle garantit qu’on peut récupérer ses données et partir dans de bonnes conditions."}],"plus":[{"t":"FinOps Foundation : qu’est-ce que le FinOps ?","u":"https://www.finops.org/introduction/what-is-finops/","k":"méthode"},{"t":"AWS : les stratégies de migration (les « 7 R »)","u":"https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html","k":"guide"},{"t":"Electro Monkeys (podcast francophone sur le cloud et le cloud native)","u":"https://electro-monkeys.fr/","k":"podcast (FR)"}]}];
+const NAME="Comprendre le fonctionnement du cloud";
+const KEY="elearning-cloud-v1";
+const SHIFT=null;
+let st={cur:0,step:{},ans:{},name:""};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")st={...st,...s}}catch(e){}
+if(SHIFT&&(st.v||1)<SHIFT.v){const mv=o=>{const r={};for(const k in o){const[x,y]=String(k).split("-");const n=+x>=SHIFT.from?+x+SHIFT.by:+x;r[y===undefined?n:n+"-"+y]=o[k]}return r};st.ans=mv(st.ans||{});st.step=mv(st.step||{});if(st.cur>=SHIFT.from)st.cur+=SHIFT.by}
+if(SHIFT)st.v=SHIFT.v;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const score=i=>C[i].q.reduce((n,q,j)=>n+(st.ans[i+"-"+j]===q.a?1:0),0);
+const answered=i=>C[i].q.every((q,j)=>st.ans[i+"-"+j]!==undefined);
+const passed=i=>answered(i)&&score(i)>=3;
+const CERT=C.length;
+const menu=document.getElementById("menu"),view=document.getElementById("view");
+
+function progress(){
+  const n=C.filter((c,i)=>passed(i)).length;
+  const pct=Math.round(n/C.length*100);
+  document.getElementById("pct").textContent=pct+" %";
+  document.getElementById("pbar").style.width=pct+"%";
+  document.getElementById("pdet").textContent=n+(n>1?" capsules validées":" capsule validée")+" sur "+C.length;
+  return n;
+}
+function drawMenu(){
+  menu.innerHTML=C.map((c,i)=>{
+    const lab=passed(i)?"validée":answered(i)?score(i)+"/4":c.d+" min";
+    return `<button id="m${i}" data-i="${i}" class="${st.cur===i?"on":""} ${passed(i)?"ok":""}"><span>${i+1}. ${c.t}</span><em>${c.obj[0]}</em><strong>${lab}</strong></button>`}).join("")
+   +`<button id="m${CERT}" data-i="${CERT}" class="cert ${st.cur===CERT?"on":""} ${progress()===C.length?"ok":""}"><span>Attestation</span><em>Après les ${C.length} quiz</em><strong>${progress()===C.length?"prête":"verrouillée"}</strong></button>`;
+}
+const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}};
+const refs=(l,title,cls)=>l&&l.length?`<div class="${cls}"><b>${title}</b><ul>${l.map(x=>`<li><a href="${x.u}" target="_blank" rel="noopener noreferrer">${x.t}</a> <span class="tag">${x.k}</span> <span class="dom">${dom(x.u)}</span></li>`).join("")}</ul></div>`:"";
+function drawCapsule(i){
+  const c=C[i],n=c.s.length,s=Math.min(st.step[i]||0,n);
+  const tabs=[...c.s.map(x=>x.h),"Quiz"];
+  let body;
+  if(s<n){
+    body=(s===0?`<div class="key"><b>Objectifs de la capsule</b>${c.obj.join(" · ")}</div>`:"")+`<h3 style="font-size:22px;margin-top:0">${c.s[s].h}</h3>`+c.s[s].b+refs(c.s[s].r,"Sources de cet écran","src")+(s===n-1?refs(c.plus,"Pour aller plus loin : vidéos, podcasts, cours","src plus"):"");
+  }else{
+    body=`<h3 style="font-size:22px;margin-top:0">Quiz : ${c.t.toLowerCase()}</h3><p>Une seule réponse par question. La correction s’affiche tout de suite. Il faut 3 bonnes réponses sur 4 pour valider.</p>`+
+    c.q.map((q,j)=>{
+      const a=st.ans[i+"-"+j],done=a!==undefined;
+      return `<div class="q"><h3>${j+1}. ${q.q}</h3><div class="opts">${q.o.map((o,k)=>`<button id="q${i}-${j}-${k}" data-q="${j}" data-k="${k}" ${done?"disabled":""} class="${done&&k===q.a?"good":""} ${done&&k===a&&a!==q.a?"bad":""}">${o}</button>`).join("")}</div>${done?`<div class="ex"><b class="${a===q.a?"g":"k"}">${a===q.a?"Bonne réponse.":"Pas tout à fait."}</b> ${q.e}</div>`:""}</div>`}).join("")+
+    (answered(i)?`<div class="score">${score(i)}/4 · ${passed(i)?"capsule validée":"pas encore validée"}</div>${passed(i)?"":`<button class="btn" id="retry" style="margin-top:10px">Recommencer le quiz</button>`}`:"");
+  }
+  view.innerHTML=`<div class="kicker">Capsule ${i+1} sur ${C.length} · environ ${c.d} minutes</div><h2>${c.t}</h2>
+  <div class="steps" role="tablist">${tabs.map((t,k)=>`<button id="s${k}" data-s="${k}" role="tab" aria-selected="${k===s}" class="${k===s?"on":""} ${k<s?"seen":""}">${t}</button>`).join("")}</div>
+  ${body}
+  <div class="nav2"><button class="btn" id="prev" ${i===0&&s===0?"disabled":""}>Précédent</button>
+  <button class="btn main" id="next">${s<n-1?"Suivant":s===n-1?"Passer au quiz":i<C.length-1?"Capsule suivante":"Voir l’attestation"}</button></div>`;
+}
+function drawCert(){
+  const ok=progress()===C.length;
+  const d=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+  const tot=C.reduce((n,c,i)=>n+score(i),0);
+  view.innerHTML=`<div class="kicker">Fin du parcours</div><h2>Attestation de suivi</h2>`+(ok?
+  `<p>Bravo, les ${C.length} capsules sont validées. Saisissez votre nom pour compléter l’attestation.</p>
+  <div class="field"><label for="nm">Nom et prénom</label><input id="nm" value="${esc(st.name)}" autocomplete="name"></div>
+  <div class="cert-box"><div class="kicker">Attestation de suivi</div><h2>${NAME}</h2><div class="who" id="who">${esc(st.name)||"Votre nom"}</div>
+  <p style="margin:0 auto 8px">a suivi les ${C.length} capsules de la formation et réussi les quiz avec <strong>${tot} bonnes réponses sur ${C.length*4}</strong>.</p><p style="margin:0 auto;color:var(--mut)">Le ${d}</p></div>
+  <div class="nav2"><button class="btn" id="reset">Recommencer le parcours</button><button class="btn main" id="copy">Copier l’attestation</button></div><p id="cmsg" style="margin-top:10px;color:var(--mut)"></p>`
+  :`<p>L’attestation se débloque quand chaque quiz est réussi avec au moins 3 bonnes réponses sur 4.</p><table class="tbl"><thead><tr><th>Capsule</th><th>Résultat</th></tr></thead><tbody>${C.map((c,i)=>`<tr><td>${i+1}. ${c.t}</td><td>${passed(i)?"validée ("+score(i)+"/4)":answered(i)?score(i)+"/4, à refaire":"à faire"}</td></tr>`).join("")}</tbody></table>
+  <div class="nav2"><button class="btn main" id="first">Reprendre là où il reste à faire</button></div>`);
+}
+function draw(){
+  drawMenu();
+  st.cur===CERT?drawCert():drawCapsule(st.cur);
+  const h=st.cur===CERT?"attestation":"capsule-"+(st.cur+1);
+  if(location.hash!=="#"+h)history.replaceState(null,"","#"+h);
+  save();
+}
+function go(i,step){st.cur=i;if(step!==undefined&&i<CERT)st.step[i]=step;draw();view.scrollIntoView({block:"start",behavior:"smooth"})}
+function fromHash(){
+  const h=location.hash.slice(1);
+  if(h==="attestation")st.cur=CERT;
+  else{const m=h.match(/^capsule-(\d)$/);if(m&&+m[1]>=1&&+m[1]<=C.length)st.cur=+m[1]-1}
+}
+menu.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)go(+b.dataset.i)});
+view.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const i=st.cur;
+  if(b.dataset.s!==undefined){st.step[i]=+b.dataset.s;draw();return}
+  if(b.dataset.q!==undefined){st.ans[i+"-"+b.dataset.q]=+b.dataset.k;draw();return}
+  if(b.id==="retry"){C[i].q.forEach((q,j)=>delete st.ans[i+"-"+j]);draw();return}
+  if(b.id==="next"){const n=C[i].s.length,s=st.step[i]||0;s<n?go(i,s+1):go(i+1,0);return}
+  if(b.id==="prev"){const s=st.step[i]||0;s>0?go(i,s-1):i===CERT?go(C.length-1,C[C.length-1].s.length):go(i-1,C[i-1].s.length);return}
+  if(b.id==="first"){const k=C.findIndex((c,j)=>!passed(j));go(k<0?CERT:k);return}
+  if(b.id==="reset"){st={cur:0,step:{},ans:{},name:st.name};draw();return}
+  if(b.id==="copy"){
+    const tot=C.reduce((n,c,j)=>n+score(j),0);
+    const txt=`Attestation de suivi : ${NAME}\n${st.name||"(nom)"} a suivi les ${C.length} capsules et réussi les quiz (${tot}/${C.length*4}).\nLe ${new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}.`;
+    const m=document.getElementById("cmsg");
+    navigator.clipboard.writeText(txt).then(()=>m.textContent="Attestation copiée.",()=>m.textContent="La copie a été refusée par le navigateur.");
+  }
+});
+view.addEventListener("input",e=>{if(e.target.id==="nm"){st.name=e.target.value;document.getElementById("who").textContent=st.name||"Votre nom";save()}});
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input"))return;
+  if(e.key==="ArrowRight")document.getElementById("next")?.click();
+  if(e.key==="ArrowLeft")document.getElementById("prev")?.click();
+});
+window.addEventListener("hashchange",()=>{fromHash();draw()});
+window.claude?.hot?.snapshot?.(()=>st);
+const start=d=>{if(d&&d.ans)st={...st,...d};fromHash();draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

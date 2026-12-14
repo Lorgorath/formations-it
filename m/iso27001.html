@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Formation ISO 27001</title>
+<meta name="claude:search" content="Module e-learning interactif sur la norme ISO/IEC 27001:2022 et le système de management de la sécurité de l'information. On suit six capsules courtes (principes, structure de la norme, risques, annexe A, documentation, audit et certification), chacune suivie d'un quiz corrigé, puis on obtient une attestation de suivi. Lecteur de cours à fond bleu glacier avec menu des capsules et barre de progression.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--card:light-dark(#ffffff,#0c3344);--soft:light-dark(#eef8fb,#0a2b39);--mut:light-dark(#3b5866,#9cc2cf);--line:light-dark(#b9dbe6,#1d4a5c);--acc:#ff2e7e;--acc-ink:#ffffff;--ok:light-dark(#0a7a55,#4fd6a2);--ko:light-dark(#c0123f,#ff7aa3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+ul{margin:0 0 12px;padding-left:20px;max-width:68ch}
+li{margin:4px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+header p{color:var(--mut);margin:12px 0 0}
+.meter{min-width:260px}
+.meter b{font:700 40px/1 "Space Grotesk",sans-serif}
+.meter small{display:block;color:var(--mut);font-size:14px;margin-bottom:8px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+main .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+nav{display:grid;gap:8px;position:sticky;top:16px}
+nav button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;padding:12px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+nav button span{font-weight:600;line-height:1.3}
+nav button em{font-style:normal;font-size:13px;color:var(--mut);grid-column:1}
+nav button strong{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;padding:3px 8px;border-radius:20px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button.on em,nav button.on strong{color:var(--bg);border-color:var(--bg)}
+nav button.ok strong{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+nav button.cert{border-style:dashed}
+article{background:var(--card);border-radius:16px;padding:clamp(20px,3.5vw,40px);border:1px solid var(--line)}
+.kicker{color:var(--mut);font-size:14px;margin-bottom:8px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 26px}
+.steps button{flex:1 1 60px;min-height:44px;border:0;background:none;padding:0;display:grid;align-content:center;gap:6px;font-size:13px;color:var(--mut);text-align:left}
+.steps button::before{content:"";height:6px;border-radius:4px;background:var(--line)}
+.steps button.seen::before{background:var(--mut)}
+.steps button.on{color:var(--ink);font-weight:600}
+.steps button.on::before{background:var(--acc)}
+.key{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0;max-width:72ch}
+.key b{display:block;margin-bottom:4px}
+.case{border:1px dashed var(--mut);border-radius:12px;padding:16px 18px;margin:18px 0;max-width:72ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:16px 0}
+.grid2>div{background:var(--soft);border-radius:12px;padding:14px 16px}
+.grid2 h4{margin:0 0 6px;font:700 17px "Space Grotesk",sans-serif}
+.flow{display:grid;gap:8px;margin:16px 0;max-width:72ch}
+.flow div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;background:var(--soft);border-radius:10px;padding:10px 14px}
+.flow b{font-family:"Space Grotesk",sans-serif;color:var(--acc)}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--ink);background:none;font-weight:600}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.q{border-top:1px solid var(--line);padding:18px 0}
+.q h3{margin:0 0 12px;font-size:18px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.opts button.good{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.opts button.bad{border-color:var(--ko);box-shadow:inset 4px 0 0 var(--ko)}
+.opts button:disabled{cursor:default}
+.ex{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:15px}
+.ex b.g{color:var(--ok)}.ex b.k{color:var(--ko)}
+.score{font:700 22px "Space Grotesk",sans-serif;margin-top:10px}
+.cert-box{border:2px solid var(--ink);border-radius:14px;padding:clamp(20px,4vw,44px);margin-top:20px;text-align:center}
+.cert-box h2{margin:10px 0}
+.cert-box .who{font:700 clamp(24px,3.4vw,36px) "Space Grotesk",sans-serif;color:var(--acc);margin:14px 0}
+.field{display:grid;gap:6px;margin:16px 0;max-width:420px}
+.field input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.tbl td,.tbl th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:14px 0;max-width:80ch;white-space:pre}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:5px}
+pre code{background:none;padding:0}
+footer{color:var(--mut);font-size:14px}
+.src{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;max-width:80ch}
+.src b{font-family:"Space Grotesk",sans-serif;font-size:15px}
+.src ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.src a{color:var(--ink);text-underline-offset:3px;font-weight:600}
+.src a:hover{color:var(--acc)}
+.src .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:var(--soft);border:1px solid var(--line);margin-left:4px}
+.src .dom{color:var(--mut);font-size:13px}
+.src.plus{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}header .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.flow div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>ISO 27001 : construire et faire vivre un SMSI</h1>
+      <p>6 capsules de 10 à 15 minutes, chacune suivie d’un quiz corrigé. Fondée sur la version 2022 de la norme, la seule certifiable depuis la fin de la transition en octobre 2025. Chaque écran cite ses sources, et chaque capsule propose des vidéos, podcasts et lectures pour approfondir. Obtenez au moins 3 bonnes réponses sur 4 à chaque quiz pour débloquer votre attestation.</p>
+    </div>
+    <div class="meter" aria-live="polite">
+      <small>Votre progression</small>
+      <b id="pct">0 %</b>
+      <div class="bar"><i id="pbar" style="width:0"></i></div>
+      <small id="pdet" style="margin-top:8px"></small>
+    </div>
+  </div>
+</header>
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <nav id="menu" aria-label="Capsules"></nav>
+    <article id="view" aria-live="polite"></article>
+  </div>
+</main>
+<footer class="band" style="padding-top:0">
+  <div class="wrap">Contenu pédagogique de sensibilisation sur ISO/IEC 27001:2022, à jour fin 2026. Il ne reproduit pas le texte de la norme, qui s’achète auprès de l’ISO ou de l’AFNOR, et ne remplace pas l’accompagnement d’un auditeur. Votre progression est gardée dans ce navigateur seulement.</div>
+</footer>
+<script>
+{
+const C=[{"t":"Les principes de l’ISO 27001","d":12,"obj":["Savoir ce qu’est un SMSI","Situer la norme dans la famille ISO 27000"],"s":[{"h":"Une norme de management","b":"<p>L’ISO/IEC 27001 décrit les exigences d’un <strong>système de management de la sécurité de l’information</strong> (SMSI) : une façon organisée de gérer les risques qui pèsent sur l’information, de décider des mesures, de vérifier qu’elles marchent et de les améliorer.</p>\n<p>Elle ne dit pas « installez tel pare-feu ». Elle dit : connaissez vos risques, décidez comment les traiter, prouvez-le, et améliorez-vous. C’est pourquoi elle convient à une start-up comme à un grand groupe.</p>\n<div class=\"grid2\"><div><h4>Confidentialité</h4>Seules les personnes autorisées accèdent à l’information.</div><div><h4>Intégrité</h4>L’information est exacte et complète, non modifiée sans autorisation.</div><div><h4>Disponibilité</h4>L’information est accessible quand on en a besoin.</div></div>","r":[{"t":"ISO : ISO/IEC 27001:2022","u":"https://www.iso.org/standard/27001","k":"norme"},{"t":"ISO : normes en accès libre (dont ISO/IEC 27000, le vocabulaire)","u":"https://standards.iso.org/ittf/PubliclyAvailableStandards/","k":"norme"}]},{"h":"La famille ISO 27000","b":"<div class=\"flow\">\n<div><b>27000</b><span>Vocabulaire et vue d’ensemble.</span></div>\n<div><b>27001</b><span>Les exigences du SMSI : la seule norme de la famille contre laquelle on est <strong>certifié</strong>.</span></div>\n<div><b>27002</b><span>Le guide détaillé des mesures de sécurité (les mêmes 93 que l’annexe A de la 27001).</span></div>\n<div><b>27005</b><span>Lignes directrices pour la gestion des risques.</span></div>\n<div><b>27017, 27018</b><span>Mesures pour le cloud et pour les données personnelles dans le cloud public.</span></div>\n<div><b>27701</b><span>Extension pour la protection de la vie privée (RGPD).</span></div></div>","r":[{"t":"ISO : normes en accès libre (dont ISO/IEC 27000, le vocabulaire)","u":"https://standards.iso.org/ittf/PubliclyAvailableStandards/","k":"norme"},{"t":"ISO : ISO/IEC 27002:2022 (les mesures de sécurité)","u":"https://www.iso.org/fr/standard/75652.html","k":"norme"},{"t":"ISO : ISO/IEC 27005:2022 (gestion des risques)","u":"https://www.iso.org/fr/standard/80585.html","k":"norme"}]},{"h":"Pourquoi se certifier ?","b":"<ul><li><strong>Confiance des clients</strong> : beaucoup d’appels d’offres l’exigent, et elle remplace de longs questionnaires de sécurité.</li><li><strong>Conformité</strong> : elle aide à répondre au RGPD (article 32), à NIS 2 ou à DORA, sans s’y substituer.</li><li><strong>Pilotage</strong> : la sécurité devient un sujet de direction, avec des objectifs et des indicateurs.</li></ul>\n<div class=\"key\"><b>À retenir</b>Le certificat porte sur un <strong>périmètre</strong> (une activité, un site, un service). « Certifié ISO 27001 » ne veut rien dire sans lire ce périmètre sur le certificat.</div>","r":[{"t":"ISO : ISO/IEC 27001:2022","u":"https://www.iso.org/standard/27001","k":"norme"},{"t":"Cofrac : l’organisme français d’accréditation","u":"https://www.cofrac.fr/","k":"site officiel"},{"t":"ANSSI : la directive NIS 2","u":"https://cyber.gouv.fr/la-directive-nis-2","k":"guide officiel"}]}],"q":[{"q":"Qu’est-ce qu’un SMSI ?","o":["Un logiciel antivirus","Un système de management de la sécurité de l’information","Un pare-feu de nouvelle génération"],"a":1,"e":"C’est une organisation (politique, processus, rôles, mesures) pour gérer les risques sur l’information."},{"q":"Contre quelle norme une organisation est-elle certifiée ?","o":["ISO 27002","ISO 27001","ISO 27005"],"a":1,"e":"La 27002 est un guide ; seule la 27001 contient des exigences certifiables."},{"q":"Les trois critères de la sécurité de l’information sont…","o":["confidentialité, intégrité, disponibilité","rapidité, coût, qualité","authentification, autorisation, audit"],"a":0,"e":"Le triptyque CID (en anglais CIA)."},{"q":"Un fournisseur se dit « certifié ISO 27001 ». Que faut-il vérifier ?","o":["Rien, c’est suffisant","Le périmètre du certificat et sa validité","Le nombre de salariés"],"a":1,"e":"Le service que vous achetez est-il dans le périmètre ? Le certificat est-il en cours de validité ?"}],"plus":[{"t":"risk3sixty : ISO 27001, a simplified review in plain English","u":"https://www.youtube.com/watch?v=Ou8cFdjMYWw","k":"vidéo"},{"t":"ANSSI : SecNumacadémie, MOOC de sensibilisation (gratuit)","u":"https://secnumacademie.gouv.fr/","k":"cours (FR)"},{"t":"NoLimitSecu (podcast francophone de cybersécurité)","u":"https://www.nolimitsecu.fr/","k":"podcast (FR)"}]},{"t":"La structure de la norme","d":12,"obj":["Connaître les chapitres 4 à 10","Relier la norme à la roue PDCA"],"s":[{"h":"Les chapitres 4 à 10","b":"<p>Comme les autres normes de management (ISO 9001, 14001), l’ISO 27001 suit une structure commune. Les exigences sont dans les chapitres 4 à 10 :</p>\n<div class=\"flow\">\n<div><b>4 Contexte</b><span>Enjeux internes et externes, parties intéressées et leurs attentes, <strong>périmètre</strong> du SMSI.</span></div>\n<div><b>5 Leadership</b><span>Engagement de la direction, politique de sécurité, rôles et responsabilités.</span></div>\n<div><b>6 Planification</b><span>Appréciation et traitement des risques, objectifs de sécurité, planification des changements.</span></div>\n<div><b>7 Support</b><span>Ressources, compétences, sensibilisation, communication, informations documentées.</span></div>\n<div><b>8 Fonctionnement</b><span>Mettre en œuvre les plans, réaliser les appréciations et traitements des risques.</span></div>\n<div><b>9 Évaluation</b><span>Surveillance et mesure, audit interne, revue de direction.</span></div>\n<div><b>10 Amélioration</b><span>Non-conformités, actions correctives, amélioration continue.</span></div></div>","r":[{"t":"ISO : ISO/IEC 27001:2022","u":"https://www.iso.org/standard/27001","k":"norme"},{"t":"Dejan Kosutic : Simple Explanation of ISO 27001 Clauses","u":"https://www.youtube.com/watch?v=TBp0ig0NT2Y","k":"vidéo"}]},{"h":"La roue PDCA","b":"<div class=\"grid2\"><div><h4>Plan</h4>Contexte, leadership, risques, objectifs (chapitres 4 à 6).</div><div><h4>Do</h4>Ressources et fonctionnement (chapitres 7 et 8).</div><div><h4>Check</h4>Mesures, audits, revue de direction (chapitre 9).</div><div><h4>Act</h4>Corrections et améliorations (chapitre 10).</div></div>\n<div class=\"key\"><b>À retenir</b>Les chapitres 4 à 10 sont <strong>tous obligatoires</strong>. Seules les mesures de l’annexe A peuvent être exclues, et chaque exclusion doit être justifiée.</div>","r":[{"t":"ISO : ISO/IEC 27001:2022","u":"https://www.iso.org/standard/27001","k":"norme"},{"t":"NIST Cybersecurity Framework 2.0","u":"https://www.nist.gov/cyberframework","k":"référentiel"}]},{"h":"Cas pratique : définir le périmètre","b":"<div class=\"case\"><p><strong>Situation.</strong> Un éditeur SaaS de 60 personnes veut la certification pour répondre aux appels d’offres. Il a aussi une petite activité de conseil.</p><p><strong>Choix raisonnable.</strong> Périmètre : « conception, développement, hébergement et support de la plateforme X », avec les équipes, sites et fournisseurs concernés (dont l’hébergeur cloud). Le conseil reste hors périmètre au départ.</p><p><strong>Attention.</strong> Les interfaces avec ce qui est hors périmètre (comptes partagés, réseau commun) doivent être décrites et maîtrisées.</p></div>","r":[{"t":"ISO : ISO/IEC 27001:2022","u":"https://www.iso.org/standard/27001","k":"norme"},{"t":"Cofrac : l’organisme français d’accréditation","u":"https://www.cofrac.fr/","k":"site officiel"}]}],"q":[{"q":"Dans quel chapitre définit-on le périmètre du SMSI ?","o":["Chapitre 4, Contexte","Chapitre 9, Évaluation","Annexe A"],"a":0,"e":"Le périmètre découle des enjeux et des parties intéressées (chapitre 4)."},{"q":"L’audit interne et la revue de direction font partie de…","o":["la planification","l’évaluation des performances (chapitre 9)","l’annexe A uniquement"],"a":1,"e":"C’est l’étape « Check » de la roue PDCA."},{"q":"Peut-on exclure un chapitre entre 4 et 10 ?","o":["Oui, si on le justifie","Non, ils sont tous obligatoires","Oui, pour les petites entreprises"],"a":1,"e":"Seules les mesures de l’annexe A peuvent être exclues, avec justification."},{"q":"Quelle étape de la roue PDCA correspond aux actions correctives ?","o":["Plan","Do","Act"],"a":2,"e":"Act : corriger et améliorer (chapitre 10)."}],"plus":[{"t":"Dejan Kosutic : Simple Explanation of ISO 27001 Clauses","u":"https://www.youtube.com/watch?v=TBp0ig0NT2Y","k":"vidéo"},{"t":"ISO : ISO/IEC 27001:2022","u":"https://www.iso.org/standard/27001","k":"norme"}]},{"t":"L’appréciation des risques","d":15,"obj":["Mener une appréciation des risques","Choisir une option de traitement"],"s":[{"h":"Identifier, analyser, évaluer","b":"<p>Le cœur de l’ISO 27001. La méthode est libre (EBIOS RM, ISO 27005, méthode maison), mais elle doit être <strong>définie, répétable</strong> et donner des résultats comparables.</p>\n<div class=\"flow\">\n<div><b>Identifier</b><span>Ce qui peut porter atteinte à la confidentialité, l’intégrité ou la disponibilité, et nommer un <strong>propriétaire</strong> pour chaque risque.</span></div>\n<div><b>Analyser</b><span>Estimer la vraisemblance et les conséquences, donc le niveau de risque.</span></div>\n<div><b>Évaluer</b><span>Comparer aux <strong>critères d’acceptation</strong> définis à l’avance et classer les risques par priorité.</span></div></div>","r":[{"t":"ISO : ISO/IEC 27005:2022 (gestion des risques)","u":"https://www.iso.org/fr/standard/80585.html","k":"norme"},{"t":"ANSSI : la méthode EBIOS Risk Manager","u":"https://cyber.gouv.fr/la-methode-ebios-risk-manager","k":"méthode officielle"}]},{"h":"Les options de traitement","b":"<div class=\"grid2\"><div><h4>Réduire</h4>Mettre en place des mesures (MFA, sauvegardes, formation).</div><div><h4>Éviter</h4>Arrêter l’activité ou changer de façon de faire.</div><div><h4>Partager</h4>Transférer une partie à un tiers : assurance, sous-traitant.</div><div><h4>Accepter</h4>Garder le risque en connaissance de cause, avec l’accord de son propriétaire.</div></div>\n<p>Le résultat est un <strong>plan de traitement des risques</strong>. Les propriétaires des risques <strong>approuvent</strong> ce plan et <strong>acceptent les risques résiduels</strong>, ceux qui restent après traitement.</p>","r":[{"t":"ISO : ISO/IEC 27005:2022 (gestion des risques)","u":"https://www.iso.org/fr/standard/80585.html","k":"norme"},{"t":"ANSSI : EBIOS Risk Manager, le guide","u":"https://cyber.gouv.fr/publications/la-methode-ebios-risk-manager-le-guide","k":"méthode officielle"}]},{"h":"Cas pratique : le portable perdu","b":"<div class=\"case\"><p><strong>Risque.</strong> Un commercial perd son portable contenant le fichier clients.</p><table class=\"tbl\"><tbody>\n<tr><td>Vraisemblance</td><td>Moyenne (déplacements fréquents)</td></tr>\n<tr><td>Conséquence</td><td>Forte (fuite de données clients, RGPD)</td></tr>\n<tr><td>Traitement</td><td>Réduire : chiffrement du disque, effacement à distance, fichier clients dans le CRM et non en local</td></tr>\n<tr><td>Risque résiduel</td><td>Faible, accepté par le directeur commercial, propriétaire du risque</td></tr></tbody></table><p style=\"font-size:14px;color:var(--mut)\">Exemple fictif.</p></div>","r":[{"t":"CNIL : guide de la sécurité des données personnelles","u":"https://www.cnil.fr/fr/guide-de-la-securite-des-donnees-personnelles","k":"guide officiel"},{"t":"ANSSI : guide d’hygiène informatique","u":"https://cyber.gouv.fr/publications/guide-dhygiene-informatique","k":"guide officiel"}]}],"q":[{"q":"La norme impose-t-elle une méthode d’analyse de risques précise ?","o":["Oui, EBIOS RM","Non, mais la méthode doit être définie et donner des résultats cohérents et comparables","Oui, la norme ISO 27005 obligatoirement"],"a":1,"e":"Le choix est libre, à condition d’être cohérent et répétable."},{"q":"Souscrire une assurance cyber est une option de…","o":["réduction","partage","évitement"],"a":1,"e":"On transfère une partie des conséquences à un tiers."},{"q":"Qui accepte les risques résiduels ?","o":["L’auditeur de certification","Les propriétaires des risques","Le service informatique seul"],"a":1,"e":"Chaque risque a un propriétaire qui approuve son traitement et accepte ce qui reste."},{"q":"Les critères d’acceptation des risques sont définis…","o":["avant l’évaluation","après l’audit","seulement si un risque est élevé"],"a":0,"e":"Ils servent de référence pour décider quels risques traiter."}],"plus":[{"t":"ANSSI : EBIOS Risk Manager, le guide","u":"https://cyber.gouv.fr/publications/la-methode-ebios-risk-manager-le-guide","k":"méthode officielle"},{"t":"ANSSI : la méthode EBIOS Risk Manager","u":"https://cyber.gouv.fr/la-methode-ebios-risk-manager","k":"méthode officielle"},{"t":"NoLimitSecu (podcast francophone de cybersécurité)","u":"https://www.nolimitsecu.fr/","k":"podcast (FR)"}]},{"t":"L’annexe A et la déclaration d’applicabilité","d":15,"obj":["Connaître les 4 thèmes des 93 mesures","Rédiger une déclaration d’applicabilité"],"s":[{"h":"93 mesures en 4 thèmes","b":"<p>Depuis la version 2022, l’annexe A compte <strong>93 mesures</strong> (contre 114 en 2013), regroupées en 4 thèmes :</p>\n<div class=\"flow\">\n<div><b>Organisation</b><span>37 mesures : politiques, rôles, fournisseurs, cloud, incidents, continuité, conformité…</span></div>\n<div><b>Personnes</b><span>8 mesures : recrutement, sensibilisation, confidentialité, télétravail…</span></div>\n<div><b>Physique</b><span>14 mesures : zones sécurisées, matériel, bureau propre…</span></div>\n<div><b>Technologie</b><span>34 mesures : accès, chiffrement, sauvegarde, journalisation, développement sécurisé…</span></div></div>","r":[{"t":"ISO : ISO/IEC 27002:2022 (les mesures de sécurité)","u":"https://www.iso.org/fr/standard/75652.html","k":"norme"},{"t":"ISO : ISO/IEC 27001:2022","u":"https://www.iso.org/standard/27001","k":"norme"}]},{"h":"Les nouveautés de 2022","b":"<p>Onze mesures sont nouvelles, dont :</p>\n<ul><li>le renseignement sur les menaces ;</li><li>la sécurité des services cloud ;</li><li>la préparation des TIC pour la continuité d’activité ;</li><li>la gestion des configurations ;</li><li>la suppression des informations et le masquage des données ;</li><li>la prévention des fuites de données ;</li><li>la surveillance des activités, le filtrage web et le codage sécurisé.</li></ul>","r":[{"t":"ISO : ISO/IEC 27002:2022 (les mesures de sécurité)","u":"https://www.iso.org/fr/standard/75652.html","k":"norme"}]},{"h":"La déclaration d’applicabilité","b":"<p>La <strong>déclaration d’applicabilité</strong> (DdA, « Statement of Applicability ») reprend les 93 mesures et indique pour chacune :</p>\n<ul><li>si elle est <strong>retenue ou exclue</strong> ;</li><li>la <strong>justification</strong> (le risque qu’elle traite, une exigence légale ou client, ou la raison de l’exclusion) ;</li><li>si elle est <strong>mise en œuvre</strong>.</li></ul>\n<div class=\"case\"><p><strong>Exemple.</strong> Un éditeur 100 % télétravail sans locaux sensibles peut-il exclure les mesures de périmètre physique ? Seulement pour ses propres locaux, et en le justifiant : les mesures physiques s’appliquent toujours chez son hébergeur, qu’il doit contrôler via la gestion des fournisseurs.</p></div>","r":[{"t":"ISO : ISO/IEC 27001:2022","u":"https://www.iso.org/standard/27001","k":"norme"},{"t":"Dejan Kosutic : Simple Explanation of ISO 27001 Clauses","u":"https://www.youtube.com/watch?v=TBp0ig0NT2Y","k":"vidéo"}]}],"q":[{"q":"Combien de mesures compte l’annexe A de l’ISO 27001:2022 ?","o":["114","93","133"],"a":1,"e":"93 mesures en 4 thèmes (114 dans la version 2013)."},{"q":"Quels sont les 4 thèmes de l’annexe A ?","o":["Organisation, personnes, physique, technologie","Plan, Do, Check, Act","Réseau, système, application, données"],"a":0,"e":"37 mesures organisationnelles, 8 liées aux personnes, 14 physiques, 34 technologiques."},{"q":"Laquelle de ces mesures est apparue en 2022 ?","o":["La sécurité des services cloud","La politique de sécurité","Le contrôle d’accès"],"a":0,"e":"La sécurité des services cloud fait partie des 11 nouvelles mesures."},{"q":"Que contient la déclaration d’applicabilité ?","o":["La liste des salariés formés","Pour chaque mesure : retenue ou exclue, justification, mise en œuvre","Le rapport de l’auditeur"],"a":1,"e":"C’est un document obligatoire, central lors de l’audit."}],"plus":[{"t":"ISO : ISO/IEC 27002:2022 (les mesures de sécurité)","u":"https://www.iso.org/fr/standard/75652.html","k":"norme"},{"t":"risk3sixty : ISO 27001, a simplified review in plain English","u":"https://www.youtube.com/watch?v=Ou8cFdjMYWw","k":"vidéo"}]},{"t":"Documenter et mesurer","d":12,"obj":["Savoir quelles informations documentées sont exigées","Construire des indicateurs utiles"],"s":[{"h":"Les informations documentées exigées","b":"<p>La norme ne demande pas une montagne de procédures, mais certaines <strong>informations documentées</strong> sont obligatoires :</p>\n<div class=\"grid2\"><div><h4>Cadre</h4>Périmètre du SMSI, politique de sécurité, objectifs de sécurité.</div><div><h4>Risques</h4>Processus d’appréciation et de traitement, résultats des appréciations, plan de traitement, déclaration d’applicabilité.</div><div><h4>Preuves</h4>Compétences, résultats de surveillance et de mesure, programme et résultats d’audit interne, revues de direction.</div><div><h4>Amélioration</h4>Non-conformités, actions menées et leurs résultats.</div></div>\n<p>S’y ajoute ce que l’organisation juge nécessaire à l’efficacité du SMSI (procédures d’exploitation, par exemple).</p>","r":[{"t":"ISO : ISO/IEC 27001:2022","u":"https://www.iso.org/standard/27001","k":"norme"}]},{"h":"Mesurer pour piloter","b":"<p>La norme demande de déterminer <strong>quoi</strong> surveiller, <strong>comment</strong>, <strong>quand</strong> et <strong>qui</strong> analyse les résultats. Exemples d’indicateurs :</p>\n<div class=\"flow\">\n<div><b>Accès</b><span>Pourcentage de comptes avec MFA ; délai de retrait des accès au départ d’un salarié.</span></div>\n<div><b>Correctifs</b><span>Délai moyen d’application des correctifs critiques.</span></div>\n<div><b>Sauvegardes</b><span>Taux de tests de restauration réussis.</span></div>\n<div><b>Personnes</b><span>Taux de salariés sensibilisés ; taux de clic aux faux hameçonnages.</span></div>\n<div><b>Incidents</b><span>Nombre d’incidents et délai de traitement.</span></div></div>","r":[{"t":"ISO : ISO/IEC 27001:2022","u":"https://www.iso.org/standard/27001","k":"norme"},{"t":"NIST Cybersecurity Framework 2.0","u":"https://www.nist.gov/cyberframework","k":"référentiel"}]},{"h":"Cas pratique : la preuve","b":"<div class=\"case\"><p><strong>Question de l’auditeur.</strong> « Votre politique dit que les accès sont revus tous les trimestres. Montrez-moi la dernière revue. »</p><p><strong>Mauvaise réponse.</strong> « On le fait, mais on ne garde pas de trace. » Pour l’auditeur, ce qui n’est pas prouvé n’est pas fait.</p><p><strong>Bonne réponse.</strong> L’export des comptes daté, les décisions prises (comptes supprimés, droits réduits) et la validation du responsable.</p></div>","r":[{"t":"ISO : ISO 19011:2018 (lignes directrices pour l’audit)","u":"https://www.iso.org/fr/standard/70017.html","k":"norme"},{"t":"ISO : ISO/IEC 27001:2022","u":"https://www.iso.org/standard/27001","k":"norme"}]}],"q":[{"q":"Lequel de ces documents est obligatoire ?","o":["La déclaration d’applicabilité","Un organigramme en couleur","Un manuel qualité ISO 9001"],"a":0,"e":"La DdA fait partie des informations documentées exigées."},{"q":"Pour l’auditeur, une mesure appliquée mais sans aucune trace est…","o":["conforme","difficile à prouver, donc souvent une non-conformité","hors périmètre"],"a":1,"e":"L’audit repose sur des preuves : enregistrements, journaux, comptes rendus."},{"q":"Quel est un bon indicateur de sécurité ?","o":["Le nombre de pages de la politique","Le délai moyen d’application des correctifs critiques","Le nombre de réunions"],"a":1,"e":"Un indicateur utile mesure l’efficacité d’une mesure de sécurité."},{"q":"Les résultats de la surveillance et de la mesure doivent être…","o":["conservés comme preuves et analysés","détruits après lecture","envoyés à l’ISO"],"a":0,"e":"Ce sont des informations documentées exigées, analysées en revue de direction."}],"plus":[{"t":"ISO : ISO 19011:2018 (lignes directrices pour l’audit)","u":"https://www.iso.org/fr/standard/70017.html","k":"norme"},{"t":"NIST Cybersecurity Framework 2.0","u":"https://www.nist.gov/cyberframework","k":"référentiel"}]},{"t":"Audit, amélioration et certification","d":15,"obj":["Préparer un audit interne et une revue de direction","Connaître le parcours de certification"],"s":[{"h":"Audit interne et revue de direction","b":"<div class=\"grid2\"><div><h4>Audit interne</h4>Programme d’audits planifié couvrant tout le SMSI, mené par des auditeurs <strong>objectifs et impartiaux</strong> (on n’audite pas son propre travail). Résultats remontés à la direction.</div><div><h4>Revue de direction</h4>À intervalles planifiés : état des actions, changements du contexte, résultats des mesures et des audits, risques, opportunités d’amélioration. Elle se conclut par des <strong>décisions</strong>.</div></div>","r":[{"t":"ISO : ISO 19011:2018 (lignes directrices pour l’audit)","u":"https://www.iso.org/fr/standard/70017.html","k":"norme"},{"t":"ISO : ISO/IEC 27001:2022","u":"https://www.iso.org/standard/27001","k":"norme"}]},{"h":"Non-conformités et amélioration","b":"<p>Quand une exigence n’est pas respectée :</p>\n<div class=\"flow\">\n<div><b>Réagir</b><span>Corriger tout de suite et traiter les conséquences.</span></div>\n<div><b>Analyser</b><span>Trouver la <strong>cause</strong>, et vérifier s’il existe des cas similaires.</span></div>\n<div><b>Agir</b><span>Mettre en place une action corrective qui empêche que cela recommence.</span></div>\n<div><b>Vérifier</b><span>Contrôler l’efficacité de l’action, puis mettre à jour le SMSI si besoin.</span></div></div>\n<div class=\"key\"><b>Correction ou action corrective ?</b>Supprimer le compte d’un salarié parti est une correction. Automatiser la suppression des comptes à partir du logiciel RH est une action corrective : elle traite la cause.</div>","r":[{"t":"ISO : ISO/IEC 27001:2022","u":"https://www.iso.org/standard/27001","k":"norme"}]},{"h":"Le parcours de certification","b":"<div class=\"flow\">\n<div><b>Étape 1</b><span>Revue documentaire et état de préparation : le SMSI est-il conçu et prêt à être audité ?</span></div>\n<div><b>Étape 2</b><span>Audit sur le terrain : le SMSI fonctionne-t-il vraiment ? Entretiens, preuves, échantillons.</span></div>\n<div><b>Certificat</b><span>Valable <strong>3 ans</strong>, délivré par un organisme certificateur accrédité (en France, par le COFRAC).</span></div>\n<div><b>Surveillance</b><span>Un audit de surveillance chaque année, puis un audit de renouvellement la 3e année.</span></div></div>\n<p>Une <strong>non-conformité majeure</strong> (exigence absente, ou défaillance qui met en doute le SMSI) bloque la certification tant qu’elle n’est pas traitée. Une <strong>mineure</strong> demande un plan d’action.</p>","r":[{"t":"ISO : ISO/IEC 17021-1 (exigences pour les organismes de certification)","u":"https://www.iso.org/fr/standard/61651.html","k":"norme"},{"t":"Cofrac : l’organisme français d’accréditation","u":"https://www.cofrac.fr/","k":"site officiel"}]}],"q":[{"q":"Un auditeur interne peut-il auditer son propre travail ?","o":["Oui, il le connaît mieux","Non, il doit être objectif et impartial","Oui, si l’entreprise est petite"],"a":1,"e":"L’indépendance est exigée pour l’audit interne."},{"q":"Automatiser la suppression des comptes depuis le logiciel RH après un oubli est…","o":["une correction","une action corrective","une exclusion"],"a":1,"e":"Elle traite la cause pour éviter que l’oubli se reproduise."},{"q":"Combien de temps un certificat ISO 27001 est-il valable ?","o":["1 an","3 ans, avec des audits de surveillance annuels","À vie"],"a":1,"e":"Cycle de 3 ans : certification, deux surveillances, puis renouvellement."},{"q":"Que vérifie l’audit d’étape 2 ?","o":["Que le SMSI fonctionne réellement et est efficace","Seulement la présence des documents","Le prix des mesures"],"a":0,"e":"L’étape 1 regarde la conception, l’étape 2 la mise en œuvre réelle."}],"plus":[{"t":"Cofrac : l’organisme français d’accréditation","u":"https://www.cofrac.fr/","k":"site officiel"},{"t":"risk3sixty : ISO 27001, a simplified review in plain English","u":"https://www.youtube.com/watch?v=Ou8cFdjMYWw","k":"vidéo"},{"t":"Le Comptoir Sécu (podcast francophone de cybersécurité)","u":"https://www.comptoirsecu.fr/","k":"podcast (FR)"}]}];
+const NAME="ISO 27001 : construire et faire vivre un SMSI";
+const KEY="elearning-iso27001-v1";
+const SHIFT=null;
+let st={cur:0,step:{},ans:{},name:""};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")st={...st,...s}}catch(e){}
+if(SHIFT&&(st.v||1)<SHIFT.v){const mv=o=>{const r={};for(const k in o){const[x,y]=String(k).split("-");const n=+x>=SHIFT.from?+x+SHIFT.by:+x;r[y===undefined?n:n+"-"+y]=o[k]}return r};st.ans=mv(st.ans||{});st.step=mv(st.step||{});if(st.cur>=SHIFT.from)st.cur+=SHIFT.by}
+if(SHIFT)st.v=SHIFT.v;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const score=i=>C[i].q.reduce((n,q,j)=>n+(st.ans[i+"-"+j]===q.a?1:0),0);
+const answered=i=>C[i].q.every((q,j)=>st.ans[i+"-"+j]!==undefined);
+const passed=i=>answered(i)&&score(i)>=3;
+const CERT=C.length;
+const menu=document.getElementById("menu"),view=document.getElementById("view");
+
+function progress(){
+  const n=C.filter((c,i)=>passed(i)).length;
+  const pct=Math.round(n/C.length*100);
+  document.getElementById("pct").textContent=pct+" %";
+  document.getElementById("pbar").style.width=pct+"%";
+  document.getElementById("pdet").textContent=n+(n>1?" capsules validées":" capsule validée")+" sur "+C.length;
+  return n;
+}
+function drawMenu(){
+  menu.innerHTML=C.map((c,i)=>{
+    const lab=passed(i)?"validée":answered(i)?score(i)+"/4":c.d+" min";
+    return `<button id="m${i}" data-i="${i}" class="${st.cur===i?"on":""} ${passed(i)?"ok":""}"><span>${i+1}. ${c.t}</span><em>${c.obj[0]}</em><strong>${lab}</strong></button>`}).join("")
+   +`<button id="m${CERT}" data-i="${CERT}" class="cert ${st.cur===CERT?"on":""} ${progress()===C.length?"ok":""}"><span>Attestation</span><em>Après les ${C.length} quiz</em><strong>${progress()===C.length?"prête":"verrouillée"}</strong></button>`;
+}
+const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}};
+const refs=(l,title,cls)=>l&&l.length?`<div class="${cls}"><b>${title}</b><ul>${l.map(x=>`<li><a href="${x.u}" target="_blank" rel="noopener noreferrer">${x.t}</a> <span class="tag">${x.k}</span> <span class="dom">${dom(x.u)}</span></li>`).join("")}</ul></div>`:"";
+function drawCapsule(i){
+  const c=C[i],n=c.s.length,s=Math.min(st.step[i]||0,n);
+  const tabs=[...c.s.map(x=>x.h),"Quiz"];
+  let body;
+  if(s<n){
+    body=(s===0?`<div class="key"><b>Objectifs de la capsule</b>${c.obj.join(" · ")}</div>`:"")+`<h3 style="font-size:22px;margin-top:0">${c.s[s].h}</h3>`+c.s[s].b+refs(c.s[s].r,"Sources de cet écran","src")+(s===n-1?refs(c.plus,"Pour aller plus loin : vidéos, podcasts, cours","src plus"):"");
+  }else{
+    body=`<h3 style="font-size:22px;margin-top:0">Quiz : ${c.t.toLowerCase()}</h3><p>Une seule réponse par question. La correction s’affiche tout de suite. Il faut 3 bonnes réponses sur 4 pour valider.</p>`+
+    c.q.map((q,j)=>{
+      const a=st.ans[i+"-"+j],done=a!==undefined;
+      return `<div class="q"><h3>${j+1}. ${q.q}</h3><div class="opts">${q.o.map((o,k)=>`<button id="q${i}-${j}-${k}" data-q="${j}" data-k="${k}" ${done?"disabled":""} class="${done&&k===q.a?"good":""} ${done&&k===a&&a!==q.a?"bad":""}">${o}</button>`).join("")}</div>${done?`<div class="ex"><b class="${a===q.a?"g":"k"}">${a===q.a?"Bonne réponse.":"Pas tout à fait."}</b> ${q.e}</div>`:""}</div>`}).join("")+
+    (answered(i)?`<div class="score">${score(i)}/4 · ${passed(i)?"capsule validée":"pas encore validée"}</div>${passed(i)?"":`<button class="btn" id="retry" style="margin-top:10px">Recommencer le quiz</button>`}`:"");
+  }
+  view.innerHTML=`<div class="kicker">Capsule ${i+1} sur ${C.length} · environ ${c.d} minutes</div><h2>${c.t}</h2>
+  <div class="steps" role="tablist">${tabs.map((t,k)=>`<button id="s${k}" data-s="${k}" role="tab" aria-selected="${k===s}" class="${k===s?"on":""} ${k<s?"seen":""}">${t}</button>`).join("")}</div>
+  ${body}
+  <div class="nav2"><button class="btn" id="prev" ${i===0&&s===0?"disabled":""}>Précédent</button>
+  <button class="btn main" id="next">${s<n-1?"Suivant":s===n-1?"Passer au quiz":i<C.length-1?"Capsule suivante":"Voir l’attestation"}</button></div>`;
+}
+function drawCert(){
+  const ok=progress()===C.length;
+  const d=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+  const tot=C.reduce((n,c,i)=>n+score(i),0);
+  view.innerHTML=`<div class="kicker">Fin du parcours</div><h2>Attestation de suivi</h2>`+(ok?
+  `<p>Bravo, les ${C.length} capsules sont validées. Saisissez votre nom pour compléter l’attestation.</p>
+  <div class="field"><label for="nm">Nom et prénom</label><input id="nm" value="${esc(st.name)}" autocomplete="name"></div>
+  <div class="cert-box"><div class="kicker">Attestation de suivi</div><h2>${NAME}</h2><div class="who" id="who">${esc(st.name)||"Votre nom"}</div>
+  <p style="margin:0 auto 8px">a suivi les ${C.length} capsules de la formation et réussi les quiz avec <strong>${tot} bonnes réponses sur ${C.length*4}</strong>.</p><p style="margin:0 auto;color:var(--mut)">Le ${d}</p></div>
+  <div class="nav2"><button class="btn" id="reset">Recommencer le parcours</button><button class="btn main" id="copy">Copier l’attestation</button></div><p id="cmsg" style="margin-top:10px;color:var(--mut)"></p>`
+  :`<p>L’attestation se débloque quand chaque quiz est réussi avec au moins 3 bonnes réponses sur 4.</p><table class="tbl"><thead><tr><th>Capsule</th><th>Résultat</th></tr></thead><tbody>${C.map((c,i)=>`<tr><td>${i+1}. ${c.t}</td><td>${passed(i)?"validée ("+score(i)+"/4)":answered(i)?score(i)+"/4, à refaire":"à faire"}</td></tr>`).join("")}</tbody></table>
+  <div class="nav2"><button class="btn main" id="first">Reprendre là où il reste à faire</button></div>`);
+}
+function draw(){
+  drawMenu();
+  st.cur===CERT?drawCert():drawCapsule(st.cur);
+  const h=st.cur===CERT?"attestation":"capsule-"+(st.cur+1);
+  if(location.hash!=="#"+h)history.replaceState(null,"","#"+h);
+  save();
+}
+function go(i,step){st.cur=i;if(step!==undefined&&i<CERT)st.step[i]=step;draw();view.scrollIntoView({block:"start",behavior:"smooth"})}
+function fromHash(){
+  const h=location.hash.slice(1);
+  if(h==="attestation")st.cur=CERT;
+  else{const m=h.match(/^capsule-(\d)$/);if(m&&+m[1]>=1&&+m[1]<=C.length)st.cur=+m[1]-1}
+}
+menu.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)go(+b.dataset.i)});
+view.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const i=st.cur;
+  if(b.dataset.s!==undefined){st.step[i]=+b.dataset.s;draw();return}
+  if(b.dataset.q!==undefined){st.ans[i+"-"+b.dataset.q]=+b.dataset.k;draw();return}
+  if(b.id==="retry"){C[i].q.forEach((q,j)=>delete st.ans[i+"-"+j]);draw();return}
+  if(b.id==="next"){const n=C[i].s.length,s=st.step[i]||0;s<n?go(i,s+1):go(i+1,0);return}
+  if(b.id==="prev"){const s=st.step[i]||0;s>0?go(i,s-1):i===CERT?go(C.length-1,C[C.length-1].s.length):go(i-1,C[i-1].s.length);return}
+  if(b.id==="first"){const k=C.findIndex((c,j)=>!passed(j));go(k<0?CERT:k);return}
+  if(b.id==="reset"){st={cur:0,step:{},ans:{},name:st.name};draw();return}
+  if(b.id==="copy"){
+    const tot=C.reduce((n,c,j)=>n+score(j),0);
+    const txt=`Attestation de suivi : ${NAME}\n${st.name||"(nom)"} a suivi les ${C.length} capsules et réussi les quiz (${tot}/${C.length*4}).\nLe ${new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}.`;
+    const m=document.getElementById("cmsg");
+    navigator.clipboard.writeText(txt).then(()=>m.textContent="Attestation copiée.",()=>m.textContent="La copie a été refusée par le navigateur.");
+  }
+});
+view.addEventListener("input",e=>{if(e.target.id==="nm"){st.name=e.target.value;document.getElementById("who").textContent=st.name||"Votre nom";save()}});
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input"))return;
+  if(e.key==="ArrowRight")document.getElementById("next")?.click();
+  if(e.key==="ArrowLeft")document.getElementById("prev")?.click();
+});
+window.addEventListener("hashchange",()=>{fromHash();draw()});
+window.claude?.hot?.snapshot?.(()=>st);
+const start=d=>{if(d&&d.ans)st={...st,...d};fromHash();draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

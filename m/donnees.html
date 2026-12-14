@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Formation Bases de données et données</title>
+<meta name="claude:search" content="E-learning sur les bases de données et les données : SGBD, tables, clés primaires et étrangères, modélisation et normalisation, requêtes SQL (SELECT, WHERE, JOIN, GROUP BY), transactions et index, NoSQL, bases vectorielles, entrepôt de données, data lake, ETL, Power BI, indicateurs, qualité et gouvernance des données, RGPD, données pour l’IA et RAG. Six capsules sourcées avec quiz et attestation.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--card:light-dark(#ffffff,#0c3344);--soft:light-dark(#eef8fb,#0a2b39);--mut:light-dark(#3b5866,#9cc2cf);--line:light-dark(#b9dbe6,#1d4a5c);--acc:#ff2e7e;--acc-ink:#ffffff;--ok:light-dark(#0a7a55,#4fd6a2);--ko:light-dark(#c0123f,#ff7aa3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+ul{margin:0 0 12px;padding-left:20px;max-width:68ch}
+li{margin:4px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+header p{color:var(--mut);margin:12px 0 0}
+.meter{min-width:260px}
+.meter b{font:700 40px/1 "Space Grotesk",sans-serif}
+.meter small{display:block;color:var(--mut);font-size:14px;margin-bottom:8px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+main .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+nav{display:grid;gap:8px;position:sticky;top:16px}
+nav button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;padding:12px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+nav button span{font-weight:600;line-height:1.3}
+nav button em{font-style:normal;font-size:13px;color:var(--mut);grid-column:1}
+nav button strong{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;padding:3px 8px;border-radius:20px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button.on em,nav button.on strong{color:var(--bg);border-color:var(--bg)}
+nav button.ok strong{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+nav button.cert{border-style:dashed}
+article{background:var(--card);border-radius:16px;padding:clamp(20px,3.5vw,40px);border:1px solid var(--line)}
+.kicker{color:var(--mut);font-size:14px;margin-bottom:8px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 26px}
+.steps button{flex:1 1 60px;min-height:44px;border:0;background:none;padding:0;display:grid;align-content:center;gap:6px;font-size:13px;color:var(--mut);text-align:left}
+.steps button::before{content:"";height:6px;border-radius:4px;background:var(--line)}
+.steps button.seen::before{background:var(--mut)}
+.steps button.on{color:var(--ink);font-weight:600}
+.steps button.on::before{background:var(--acc)}
+.key{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0;max-width:72ch}
+.key b{display:block;margin-bottom:4px}
+.case{border:1px dashed var(--mut);border-radius:12px;padding:16px 18px;margin:18px 0;max-width:72ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:16px 0}
+.grid2>div{background:var(--soft);border-radius:12px;padding:14px 16px}
+.grid2 h4{margin:0 0 6px;font:700 17px "Space Grotesk",sans-serif}
+.flow{display:grid;gap:8px;margin:16px 0;max-width:72ch}
+.flow div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;background:var(--soft);border-radius:10px;padding:10px 14px}
+.flow b{font-family:"Space Grotesk",sans-serif;color:var(--acc)}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--ink);background:none;font-weight:600}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.q{border-top:1px solid var(--line);padding:18px 0}
+.q h3{margin:0 0 12px;font-size:18px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.opts button.good{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.opts button.bad{border-color:var(--ko);box-shadow:inset 4px 0 0 var(--ko)}
+.opts button:disabled{cursor:default}
+.ex{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:15px}
+.ex b.g{color:var(--ok)}.ex b.k{color:var(--ko)}
+.score{font:700 22px "Space Grotesk",sans-serif;margin-top:10px}
+.cert-box{border:2px solid var(--ink);border-radius:14px;padding:clamp(20px,4vw,44px);margin-top:20px;text-align:center}
+.cert-box h2{margin:10px 0}
+.cert-box .who{font:700 clamp(24px,3.4vw,36px) "Space Grotesk",sans-serif;color:var(--acc);margin:14px 0}
+.field{display:grid;gap:6px;margin:16px 0;max-width:420px}
+.field input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.tbl td,.tbl th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:14px 0;max-width:80ch;white-space:pre}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:5px}
+pre code{background:none;padding:0}
+footer{color:var(--mut);font-size:14px}
+.src{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;max-width:80ch}
+.src b{font-family:"Space Grotesk",sans-serif;font-size:15px}
+.src ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.src a{color:var(--ink);text-underline-offset:3px;font-weight:600}
+.src a:hover{color:var(--acc)}
+.src .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:var(--soft);border:1px solid var(--line);margin-left:4px}
+.src .dom{color:var(--mut);font-size:13px}
+.src.plus{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}header .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.flow div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Bases de données et données</h1>
+      <p>6 capsules de 15 à 20 minutes, chacune suivie d’un quiz corrigé. L’objectif : comprendre comment les données sont rangées, interrogées et exploitées, pour dialoguer avec les équipes data, lire une requête SQL et préparer des données fiables, y compris pour l’IA. Chaque écran cite ses sources ; chaque capsule propose vidéos, podcasts et cours. Obtenez au moins 3 bonnes réponses sur 4 à chaque quiz pour débloquer votre attestation.</p>
+    </div>
+    <div class="meter" aria-live="polite">
+      <small>Votre progression</small>
+      <b id="pct">0 %</b>
+      <div class="bar"><i id="pbar" style="width:0"></i></div>
+      <small id="pdet" style="margin-top:8px"></small>
+    </div>
+  </div>
+</header>
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <nav id="menu" aria-label="Capsules"></nav>
+    <article id="view" aria-live="polite"></article>
+  </div>
+</main>
+<footer class="band" style="padding-top:0">
+  <div class="wrap">Formation à visée pédagogique ; les définitions et exemples s’appuient sur les sources indiquées sous chaque écran. Votre progression est gardée dans ce navigateur seulement.</div>
+</footer>
+<script>
+{
+const C=[{"t":"Pourquoi des bases de données","d":15,"obj":["Distinguer un tableur d’une base de données","Comprendre le rôle d’un SGBD","Connaître tables, lignes et colonnes"],"s":[{"h":"Du tableur à la base de données","b":"<p>Un tableur suffit pour une liste de 200 contacts. Il atteint vite ses limites : plusieurs personnes qui modifient en même temps, des millions de lignes, des doublons, des informations recopiées dans dix onglets qui finissent par se contredire.</p>\n<div class=\"grid2\"><div><h4>Le tableur</h4>Souple, visuel, mais sans règles : on peut écrire « bientôt » dans une colonne de dates.</div><div><h4>La base de données</h4>Des règles (types, obligations, liens entre tables), l’accès simultané de nombreux utilisateurs et applications, des sauvegardes et des droits fins.</div></div>","r":[{"t":"Microsoft Learn : explorer les concepts fondamentaux des données (parcours gratuit)","u":"https://learn.microsoft.com/fr-fr/training/paths/azure-data-fundamentals-explore-core-data-concepts/","k":"cours"},{"t":"Microsoft : principes de base de la conception d’une base de données","u":"https://support.microsoft.com/fr-fr/office/principes-de-base-de-la-conception-d-une-base-de-donn%C3%A9es-eb2159cf-1e30-401a-8084-bd4f9c9ca1f5","k":"guide"}]},{"h":"Le SGBD","b":"<p>Un <strong>SGBD</strong> (système de gestion de base de données) est le logiciel qui stocke les données et répond aux demandes : PostgreSQL, MySQL / MariaDB, Microsoft SQL Server, Oracle, SQLite… Les applications ne lisent pas les fichiers directement : elles envoient des requêtes au SGBD.</p>\n<div class=\"flow\">\n<div><b>Garantir</b><span>Les règles (un client a toujours un nom, une facture pointe vers un client existant).</span></div>\n<div><b>Partager</b><span>Des centaines d’utilisateurs en même temps, sans s’écraser.</span></div>\n<div><b>Protéger</b><span>Droits d’accès, journaux, sauvegardes, reprise après panne.</span></div>\n<div><b>Retrouver vite</b><span>Des index pour trouver une ligne parmi des millions.</span></div></div>","r":[{"t":"PostgreSQL : tutoriel officiel","u":"https://www.postgresql.org/docs/current/tutorial.html","k":"doc"},{"t":"Microsoft Learn : explorer les bases de données relationnelles","u":"https://learn.microsoft.com/fr-fr/training/modules/explore-relational-data-offerings/","k":"cours"}]},{"h":"Tables, lignes, colonnes","b":"<p>Dans une base <strong>relationnelle</strong>, les données sont rangées en <strong>tables</strong>. Chaque <strong>colonne</strong> a un type (texte, nombre, date) ; chaque <strong>ligne</strong> est un enregistrement.</p>\n<table class=\"tbl\"><thead><tr><th>id</th><th>nom</th><th>ville</th><th>client_depuis</th></tr></thead><tbody>\n<tr><td>1</td><td>Boulangerie Martin</td><td>Lyon</td><td>2019-03-01</td></tr>\n<tr><td>2</td><td>Cabinet Durand</td><td>Nantes</td><td>2022-11-15</td></tr></tbody></table>\n<div class=\"key\"><b>À retenir</b>Une table = un type de chose (clients, factures, tickets). Une ligne = une chose. Une colonne = une caractéristique.</div>","r":[{"t":"PostgreSQL : tutoriel officiel","u":"https://www.postgresql.org/docs/current/tutorial.html","k":"doc"},{"t":"Microsoft Learn : explorer les concepts fondamentaux des données (parcours gratuit)","u":"https://learn.microsoft.com/fr-fr/training/paths/azure-data-fundamentals-explore-core-data-concepts/","k":"cours"}]}],"plus":[{"t":"Microsoft Learn : explorer les concepts fondamentaux des données (parcours gratuit)","u":"https://learn.microsoft.com/fr-fr/training/paths/azure-data-fundamentals-explore-core-data-concepts/","k":"cours"},{"t":"Fireship : 7 Database Paradigms","u":"https://www.youtube.com/watch?v=W2Z7fbCLSTw","k":"vidéo"},{"t":"Les Cast Codeurs (podcast francophone)","u":"https://lescastcodeurs.com/","k":"podcast (FR)"}],"q":[{"q":"Quel est l’avantage principal d’une base de données sur un tableur ?","o":["Elle est plus colorée","Elle impose des règles et gère de nombreux utilisateurs simultanés","Elle ne nécessite aucune sauvegarde"],"a":1,"e":"Types, contraintes, accès concurrent, droits."},{"q":"Qu’est-ce qu’un SGBD ?","o":["Un tableur","Le logiciel qui stocke les données et répond aux requêtes","Un câble réseau"],"a":1,"e":"PostgreSQL, MySQL, SQL Server…"},{"q":"Dans une table « factures », que représente une ligne ?","o":["Une facture","Toutes les factures d’un mois","Le montant total"],"a":0,"e":"Une ligne = un enregistrement."},{"q":"Lequel est un SGBD ?","o":["PostgreSQL","Photoshop","Chrome"],"a":0,"e":"Un SGBD relationnel libre très répandu."}]},{"t":"Modéliser les données","d":20,"obj":["Utiliser clés primaires et étrangères","Comprendre les relations entre tables","Éviter les doublons par la normalisation"],"s":[{"h":"Clés primaires et étrangères","b":"<div class=\"grid2\"><div><h4>Clé primaire</h4>Identifiant unique de chaque ligne (souvent un numéro <code>id</code>). Deux clients peuvent s’appeler « Martin », ils n’auront jamais le même id.</div><div><h4>Clé étrangère</h4>Colonne qui pointe vers la clé primaire d’une autre table : <code>factures.client_id</code> → <code>clients.id</code>. Le SGBD refuse une facture vers un client inexistant.</div></div>\n<pre><code>CREATE TABLE factures (\n  id        SERIAL PRIMARY KEY,\n  client_id INTEGER NOT NULL REFERENCES clients(id),\n  montant   NUMERIC(10,2) NOT NULL CHECK (montant >= 0),\n  emise_le  DATE NOT NULL\n);</code></pre>","r":[{"t":"PostgreSQL : les contraintes (clés primaires et étrangères)","u":"https://www.postgresql.org/docs/current/ddl-constraints.html","k":"doc"},{"t":"Microsoft : contraintes de clé primaire et de clé étrangère","u":"https://learn.microsoft.com/fr-fr/sql/relational-databases/tables/primary-and-foreign-key-constraints","k":"doc éditeur"}]},{"h":"Les relations","b":"<table class=\"tbl\"><thead><tr><th>Relation</th><th>Exemple</th><th>Comment</th></tr></thead><tbody>\n<tr><td>Un à plusieurs</td><td>Un client a plusieurs factures</td><td>Clé étrangère dans la table « plusieurs » (factures.client_id)</td></tr>\n<tr><td>Plusieurs à plusieurs</td><td>Un technicien intervient sur plusieurs tickets, un ticket mobilise plusieurs techniciens</td><td>Une table de liaison (ticket_id, technicien_id)</td></tr>\n<tr><td>Un à un</td><td>Un salarié a un badge</td><td>Clé étrangère unique</td></tr></tbody></table>\n<div class=\"key\"><b>Bon réflexe</b>Dessiner les tables et leurs liens (un schéma entité-relation) avant d’écrire la moindre ligne de code, ou avant de demander à une IA de le faire.</div>","r":[{"t":"Microsoft : principes de base de la conception d’une base de données","u":"https://support.microsoft.com/fr-fr/office/principes-de-base-de-la-conception-d-une-base-de-donn%C3%A9es-eb2159cf-1e30-401a-8084-bd4f9c9ca1f5","k":"guide"},{"t":"PostgreSQL : les contraintes (clés primaires et étrangères)","u":"https://www.postgresql.org/docs/current/ddl-constraints.html","k":"doc"}]},{"h":"La normalisation : une information, un seul endroit","b":"<div class=\"case\"><p><strong>Le problème.</strong> Une table « commandes » répète l’adresse du client à chaque commande. Le client déménage : il faut modifier 340 lignes, on en oublie 12, et la base contient désormais deux adresses pour le même client.</p></div>\n<p>La <strong>normalisation</strong> range chaque information à un seul endroit : l’adresse dans la table clients, et les commandes pointent vers le client. Ses règles (formes normales 1NF, 2NF, 3NF…) se résument ainsi :</p>\n<div class=\"flow\">\n<div><b>1NF</b><span>Une seule valeur par case (pas « 06…, 07… » dans une colonne téléphone).</span></div>\n<div><b>2NF / 3NF</b><span>Chaque colonne décrit la clé de sa table, et rien d’autre.</span></div></div>\n<div class=\"key\"><b>Nuance</b>Les bases d’analyse dénormalisent parfois volontairement pour aller plus vite en lecture (capsule 5). Ce doit être un choix, pas un accident.</div>","r":[{"t":"Microsoft : principes de base de la conception d’une base de données","u":"https://support.microsoft.com/fr-fr/office/principes-de-base-de-la-conception-d-une-base-de-donn%C3%A9es-eb2159cf-1e30-401a-8084-bd4f9c9ca1f5","k":"guide"},{"t":"Microsoft Learn : explorer les bases de données relationnelles","u":"https://learn.microsoft.com/fr-fr/training/modules/explore-relational-data-offerings/","k":"cours"}]}],"plus":[{"t":"Decomplexify : la normalisation (1NF, 2NF, 3NF…) expliquée","u":"https://www.youtube.com/watch?v=GFQaEYEc8_8","k":"vidéo"},{"t":"Microsoft : principes de base de la conception d’une base de données","u":"https://support.microsoft.com/fr-fr/office/principes-de-base-de-la-conception-d-une-base-de-donn%C3%A9es-eb2159cf-1e30-401a-8084-bd4f9c9ca1f5","k":"guide"},{"t":"SQL.sh : cours et référence SQL en français","u":"https://sql.sh/","k":"cours (FR)"}],"q":[{"q":"À quoi sert une clé primaire ?","o":["À chiffrer la table","À identifier chaque ligne de façon unique","À trier par ordre alphabétique"],"a":1,"e":"Souvent un identifiant numérique."},{"q":"Comment représenter « un ticket mobilise plusieurs techniciens, un technicien traite plusieurs tickets » ?","o":["Une colonne avec tous les noms séparés par des virgules","Une table de liaison ticket / technicien","Deux bases différentes"],"a":1,"e":"C’est une relation plusieurs à plusieurs."},{"q":"Que garantit une clé étrangère ?","o":["Qu’une facture pointe vers un client qui existe","Que le montant est positif","Que la table est chiffrée"],"a":0,"e":"Le SGBD refuse une référence vers une ligne inexistante."},{"q":"Quel problème la normalisation évite-t-elle ?","o":["Les pannes de courant","Les informations répétées qui finissent par se contredire","Les mots de passe faibles"],"a":1,"e":"Une information, un seul endroit."}]},{"t":"Le SQL essentiel","d":20,"obj":["Lire une requête SELECT","Comprendre les jointures et les regroupements","Connaître transactions, index et injection SQL"],"s":[{"h":"Lire une requête","b":"<p>Le <strong>SQL</strong> est le langage commun des bases relationnelles. Il se lit presque comme une phrase :</p>\n<pre><code>SELECT nom, ville            -- quelles colonnes\nFROM clients                  -- dans quelle table\nWHERE ville = 'Lyon'          -- quelles lignes\nORDER BY nom;                 -- dans quel ordre</code></pre>\n<table class=\"tbl\"><thead><tr><th>Ordre</th><th>Effet</th></tr></thead><tbody>\n<tr><td><code>SELECT</code></td><td>Lire des données</td></tr>\n<tr><td><code>INSERT</code></td><td>Ajouter des lignes</td></tr>\n<tr><td><code>UPDATE</code></td><td>Modifier des lignes (attention au <code>WHERE</code> oublié : toutes les lignes changent)</td></tr>\n<tr><td><code>DELETE</code></td><td>Supprimer des lignes (même piège)</td></tr></tbody></table>","r":[{"t":"PostgreSQL : tutoriel officiel","u":"https://www.postgresql.org/docs/current/tutorial.html","k":"doc"},{"t":"SQL.sh : cours et référence SQL en français","u":"https://sql.sh/","k":"cours (FR)"}]},{"h":"Jointures et regroupements","b":"<p>Une <strong>jointure</strong> relie deux tables par leurs clés ; un <strong>regroupement</strong> calcule des totaux.</p>\n<pre><code>SELECT c.nom, COUNT(f.id) AS nb_factures, SUM(f.montant) AS total\nFROM clients c\nJOIN factures f ON f.client_id = c.id\nWHERE f.emise_le >= '2026-01-01'\nGROUP BY c.nom\nORDER BY total DESC;</code></pre>\n<p>Lecture : pour chaque client, le nombre de factures et le total depuis le 1er janvier 2026, du plus gros au plus petit.</p>\n<div class=\"key\"><b>Variantes</b><code>JOIN</code> (ou <code>INNER JOIN</code>) ne garde que les clients qui ont des factures ; <code>LEFT JOIN</code> garde aussi les clients sans facture.</div>","r":[{"t":"PostgreSQL : les jointures entre tables","u":"https://www.postgresql.org/docs/current/tutorial-join.html","k":"doc"},{"t":"PostgreSQL : les fonctions d’agrégat (GROUP BY)","u":"https://www.postgresql.org/docs/current/tutorial-agg.html","k":"doc"},{"t":"SQLBolt : exercices SQL interactifs","u":"https://sqlbolt.com/","k":"cours"}]},{"h":"Transactions, index et sécurité","b":"<div class=\"flow\">\n<div><b>Transaction</b><span>Un groupe d’opérations qui réussissent toutes ou aucune. Un virement retire d’un compte et crédite l’autre : jamais l’un sans l’autre (<code>BEGIN</code> … <code>COMMIT</code>).</span></div>\n<div><b>Index</b><span>Comme l’index d’un livre : il évite de lire toute la table pour trouver une ligne. Il accélère la lecture mais ralentit un peu l’écriture.</span></div>\n<div><b>Injection SQL</b><span>Coller la saisie d’un utilisateur dans une requête permet à un attaquant de la réécrire. Toujours utiliser des requêtes paramétrées.</span></div></div>\n<div class=\"key\"><b>Pour le vibe coding</b>Vérifiez que le code généré par une IA n’assemble jamais une requête avec du texte saisi (<code>\"... WHERE nom = '\" + saisie + \"'\"</code>) : c’est la porte ouverte à l’injection.</div>","r":[{"t":"PostgreSQL : les transactions","u":"https://www.postgresql.org/docs/current/tutorial-transactions.html","k":"doc"},{"t":"PostgreSQL : introduction aux index","u":"https://www.postgresql.org/docs/current/indexes-intro.html","k":"doc"},{"t":"OWASP : prévenir l’injection SQL","u":"https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html","k":"référentiel"}]}],"plus":[{"t":"Fireship : SQL Explained in 100 Seconds","u":"https://www.youtube.com/watch?v=zsjvFFKOm3c","k":"vidéo"},{"t":"SQLBolt : exercices SQL interactifs","u":"https://sqlbolt.com/","k":"cours"},{"t":"SQL.sh : cours et référence SQL en français","u":"https://sql.sh/","k":"cours (FR)"},{"t":"Software Engineering Daily","u":"https://softwareengineeringdaily.com/","k":"podcast"}],"q":[{"q":"Que fait SELECT nom FROM clients WHERE ville = 'Lyon' ?","o":["Supprime les clients de Lyon","Affiche le nom des clients de Lyon","Ajoute un client à Lyon"],"a":1,"e":"SELECT lit, WHERE filtre."},{"q":"Quel est le danger d’un UPDATE sans WHERE ?","o":["Aucun","Il modifie toutes les lignes de la table","Il est refusé"],"a":1,"e":"Toujours relire le WHERE, et tester d’abord par un SELECT."},{"q":"À quoi sert une transaction ?","o":["À garantir qu’un groupe d’opérations réussit entièrement ou pas du tout","À accélérer les lectures","À chiffrer la base"],"a":0,"e":"Exemple : un virement entre deux comptes."},{"q":"Comment se protéger de l’injection SQL ?","o":["Avec des requêtes paramétrées","En cachant le nom des tables","En utilisant des majuscules"],"a":0,"e":"La saisie n’est alors jamais interprétée comme du SQL."}]},{"t":"Au-delà du relationnel","d":15,"obj":["Connaître les familles NoSQL","Comprendre les bases vectorielles","Choisir selon le besoin"],"s":[{"h":"Les familles NoSQL","b":"<p>Les bases <strong>NoSQL</strong> (« pas seulement SQL ») rangent les données autrement que dans des tables reliées :</p>\n<table class=\"tbl\"><thead><tr><th>Famille</th><th>Principe</th><th>Usage typique</th><th>Exemple</th></tr></thead><tbody>\n<tr><td>Document</td><td>Des fiches JSON souples</td><td>Catalogues produits, contenus</td><td>MongoDB</td></tr>\n<tr><td>Clé-valeur</td><td>Une clé, une valeur, très vite</td><td>Cache, sessions</td><td>Redis</td></tr>\n<tr><td>Colonnes larges</td><td>Énormes volumes répartis</td><td>Capteurs, journaux</td><td>Cassandra</td></tr>\n<tr><td>Graphe</td><td>Des nœuds et des liens</td><td>Réseaux sociaux, fraude, relations</td><td>Neo4j</td></tr></tbody></table>","r":[{"t":"AWS : qu’est-ce qu’une base NoSQL ?","u":"https://aws.amazon.com/fr/nosql/","k":"article"},{"t":"MongoDB : les bases NoSQL expliquées","u":"https://www.mongodb.com/resources/basics/databases/nosql-explained","k":"article"},{"t":"Redis : premiers pas","u":"https://redis.io/docs/latest/develop/get-started/","k":"doc"}]},{"h":"Les bases vectorielles","b":"<p>Une IA peut transformer un texte en <strong>vecteur</strong> (« embedding ») : une liste de nombres qui résume son sens. Deux textes proches par le sens ont des vecteurs proches, même sans mots communs.</p>\n<p>Une <strong>base vectorielle</strong> stocke ces vecteurs et retrouve vite les plus proches d’une question. C’est le cœur du <strong>RAG</strong> : on cherche les passages utiles de la documentation, puis on les donne au modèle pour qu’il réponde à partir d’eux.</p>\n<div class=\"key\"><b>Pas toujours un nouvel outil</b>Une extension comme pgvector ajoute la recherche vectorielle à PostgreSQL : souvent suffisant, sans nouvelle base à administrer.</div>","r":[{"t":"IBM : qu’est-ce qu’une base de données vectorielle ?","u":"https://www.ibm.com/fr-fr/think/topics/vector-database","k":"article"},{"t":"pgvector : la recherche vectorielle dans PostgreSQL","u":"https://github.com/pgvector/pgvector","k":"code"},{"t":"IBM : qu’est-ce que la génération augmentée de récupération (RAG) ?","u":"https://www.ibm.com/fr-fr/think/topics/retrieval-augmented-generation","k":"article"}]},{"h":"Choisir sa base","b":"<div class=\"grid2\"><div><h4>Relationnel par défaut</h4>Données structurées, liens entre elles, besoin de cohérence (factures, stocks, contrats) : une base relationnelle reste le choix le plus sûr.</div><div><h4>NoSQL pour un besoin précis</h4>Cache ultra-rapide, documents très variables, volumes énormes, relations complexes à parcourir.</div></div>\n<div class=\"case\"><p><strong>Cas pratique.</strong> Une IA propose MongoDB pour la facturation d’un client « parce que c’est plus souple ». Or la facturation exige des montants cohérents et des liens stricts client–facture–règlement : une base relationnelle est plus adaptée.</p></div>","r":[{"t":"AWS : qu’est-ce qu’une base NoSQL ?","u":"https://aws.amazon.com/fr/nosql/","k":"article"},{"t":"Microsoft Learn : explorer les bases de données relationnelles","u":"https://learn.microsoft.com/fr-fr/training/modules/explore-relational-data-offerings/","k":"cours"}]}],"plus":[{"t":"Fireship : 7 Database Paradigms","u":"https://www.youtube.com/watch?v=W2Z7fbCLSTw","k":"vidéo"},{"t":"IBM Technology : qu’est-ce que le RAG ?","u":"https://www.youtube.com/watch?v=T-D1OfcDW1M","k":"vidéo"},{"t":"MongoDB : les bases NoSQL expliquées","u":"https://www.mongodb.com/resources/basics/databases/nosql-explained","k":"article"},{"t":"Data Engineering Podcast","u":"https://www.dataengineeringpodcast.com/","k":"podcast"}],"q":[{"q":"Quelle base pour un cache de sessions très rapide ?","o":["Une base clé-valeur comme Redis","Un tableur","Une base graphe"],"a":0,"e":"Une clé, une valeur, en mémoire."},{"q":"Qu’est-ce qu’un embedding ?","o":["Un mot de passe","Une liste de nombres qui représente le sens d’un texte","Une table de liaison"],"a":1,"e":"Des sens proches donnent des vecteurs proches."},{"q":"À quoi sert une base vectorielle dans un RAG ?","o":["À retrouver les passages les plus proches d’une question","À stocker les factures","À remplacer le modèle"],"a":0,"e":"Les passages trouvés sont donnés au modèle."},{"q":"Pour une facturation, quel choix par défaut ?","o":["Une base relationnelle","Un fichier texte","Une base graphe"],"a":0,"e":"Cohérence et liens stricts."}]},{"t":"Analyser : BI et indicateurs","d":15,"obj":["Distinguer base de production et entrepôt de données","Comprendre ETL et data lake","Bien construire un indicateur"],"s":[{"h":"Production et analyse","b":"<div class=\"grid2\"><div><h4>Base de production</h4>Celle de l’application : beaucoup de petites écritures rapides (une commande, un ticket). On évite d’y lancer de lourdes analyses qui la ralentiraient.</div><div><h4>Entrepôt de données</h4>Une copie organisée pour l’analyse, alimentée depuis plusieurs sources (ERP, CRM, outil de tickets), historisée, optimisée pour de grosses lectures.</div></div>\n<p>Le <strong>data lake</strong> (lac de données) stocke en plus des données brutes de tous formats (fichiers, journaux, images), à bas coût, pour des usages futurs.</p>","r":[{"t":"AWS : qu’est-ce qu’un entrepôt de données ?","u":"https://aws.amazon.com/fr/what-is/data-warehouse/","k":"article"},{"t":"Google Cloud : qu’est-ce qu’un data lake ?","u":"https://cloud.google.com/learn/what-is-a-data-lake?hl=fr","k":"article"}]},{"h":"ETL : extraire, transformer, charger","b":"<div class=\"flow\">\n<div><b>Extraire</b><span>Récupérer les données des applications sources.</span></div>\n<div><b>Transformer</b><span>Nettoyer, harmoniser (formats de dates, codes clients), dédoublonner, calculer.</span></div>\n<div><b>Charger</b><span>Ranger le résultat dans l’entrepôt.</span></div></div>\n<p>Avec la puissance des entrepôts cloud, on charge souvent d’abord puis on transforme sur place : c’est l’<strong>ELT</strong>. Les outils de BI comme <strong>Power BI</strong> se branchent ensuite dessus pour les tableaux de bord.</p>","r":[{"t":"AWS : qu’est-ce que l’ETL ?","u":"https://aws.amazon.com/fr/what-is/etl/","k":"article"},{"t":"Google Cloud : qu’est-ce que l’ETL ?","u":"https://cloud.google.com/learn/what-is-etl?hl=fr","k":"article"},{"t":"Microsoft : présentation de Power BI","u":"https://learn.microsoft.com/fr-fr/power-bi/fundamentals/power-bi-overview","k":"doc éditeur"}]},{"h":"Un bon indicateur","b":"<div class=\"case\"><p><strong>Cas pratique.</strong> Le tableau de bord du support affiche « délai moyen de résolution : 2 jours ». Mais la moyenne mélange 90 % de tickets résolus en une heure et quelques tickets bloqués trois semaines. La médiane et le pourcentage de tickets hors délai disent bien plus.</p></div>\n<div class=\"flow\">\n<div><b>Définition écrite</b><span>Ce qu’on compte exactement, sur quelle période, depuis quelle source.</span></div>\n<div><b>Lien avec une décision</b><span>Un indicateur que personne n’utilise pour décider est du bruit.</span></div>\n<div><b>Effets pervers</b><span>Mesurer seulement la vitesse de clôture pousse à clôturer trop tôt.</span></div></div>","r":[{"t":"Microsoft : présentation de Power BI","u":"https://learn.microsoft.com/fr-fr/power-bi/fundamentals/power-bi-overview","k":"doc éditeur"},{"t":"IBM : qu’est-ce que la qualité des données ?","u":"https://www.ibm.com/fr-fr/think/topics/data-quality","k":"article"}]}],"plus":[{"t":"Microsoft Learn : explorer les concepts fondamentaux des données (parcours gratuit)","u":"https://learn.microsoft.com/fr-fr/training/paths/azure-data-fundamentals-explore-core-data-concepts/","k":"cours"},{"t":"Microsoft : présentation de Power BI","u":"https://learn.microsoft.com/fr-fr/power-bi/fundamentals/power-bi-overview","k":"doc éditeur"},{"t":"Data Engineering Podcast","u":"https://www.dataengineeringpodcast.com/","k":"podcast"}],"q":[{"q":"Pourquoi ne pas lancer de grosses analyses sur la base de production ?","o":["Elles risquent de ralentir l’application utilisée par les clients","C’est interdit par la loi","La base ne sait pas compter"],"a":0,"e":"D’où l’entrepôt de données."},{"q":"Que signifie ETL ?","o":["Extraire, transformer, charger","Envoyer, tester, livrer","Écrire, trier, lire"],"a":0,"e":"En ELT, on charge avant de transformer."},{"q":"Qu’est-ce qu’un data lake ?","o":["Un stockage de données brutes de tous formats","Une base de production","Un tableau de bord"],"a":0,"e":"Il complète souvent l’entrepôt."},{"q":"Pourquoi la moyenne peut-elle tromper sur un délai de résolution ?","o":["Elle est toujours fausse","Quelques valeurs extrêmes la déforment ; la médiane est plus parlante","Elle ne se calcule pas en SQL"],"a":1,"e":"Compléter par la médiane et le taux hors délai."}]},{"t":"Qualité, gouvernance et données pour l’IA","d":15,"obj":["Mesurer la qualité des données","Organiser la gouvernance","Préparer des données pour l’IA en respectant le RGPD"],"s":[{"h":"La qualité des données","b":"<table class=\"tbl\"><thead><tr><th>Dimension</th><th>Question</th><th>Exemple de défaut</th></tr></thead><tbody>\n<tr><td>Exactitude</td><td>La valeur est-elle juste ?</td><td>Mauvais numéro de SIRET</td></tr>\n<tr><td>Complétude</td><td>Manque-t-il des valeurs ?</td><td>40 % des contacts sans e-mail</td></tr>\n<tr><td>Cohérence</td><td>Les sources concordent-elles ?</td><td>Un client actif dans le CRM, clos dans la facturation</td></tr>\n<tr><td>Unicité</td><td>Y a-t-il des doublons ?</td><td>« SARL Durand » et « Durand SARL »</td></tr>\n<tr><td>Fraîcheur</td><td>Est-ce à jour ?</td><td>Adresse jamais mise à jour depuis 2018</td></tr></tbody></table>","r":[{"t":"IBM : qu’est-ce que la qualité des données ?","u":"https://www.ibm.com/fr-fr/think/topics/data-quality","k":"article"},{"t":"DAMA : le référentiel DMBOK de la gestion des données","u":"https://www.dama.org/cpages/body-of-knowledge","k":"référentiel"}]},{"h":"La gouvernance des données","b":"<p>La <strong>gouvernance</strong> répond à « qui est responsable de quelle donnée, et selon quelles règles ? ».</p>\n<div class=\"flow\">\n<div><b>Propriétaire</b><span>Un responsable métier par domaine (clients, produits, RH).</span></div>\n<div><b>Dictionnaire</b><span>Chaque donnée documentée : définition, source, format, sensibilité.</span></div>\n<div><b>Règles</b><span>Qui peut lire, modifier, combien de temps on conserve, comment on supprime.</span></div>\n<div><b>Contrôles</b><span>Des indicateurs de qualité suivis et corrigés à la source.</span></div></div>\n<p>Le référentiel <strong>DMBOK</strong> de DAMA décrit l’ensemble de la gestion des données ; les guides de data.gouv.fr montrent comment documenter un jeu de données.</p>","r":[{"t":"IBM : qu’est-ce que la gouvernance des données ?","u":"https://www.ibm.com/fr-fr/think/topics/data-governance","k":"article"},{"t":"DAMA : le référentiel DMBOK de la gestion des données","u":"https://www.dama.org/cpages/body-of-knowledge","k":"référentiel"},{"t":"data.gouv.fr : guides pour bien publier et documenter des données","u":"https://guides.data.gouv.fr/","k":"guide officiel"}]},{"h":"Des données prêtes pour l’IA","b":"<p>Un assistant IA ou un RAG ne vaut que par ses données : une documentation obsolète produit des réponses obsolètes, avec assurance.</p>\n<div class=\"grid2\"><div><h4>Préparer</h4>Retirer les doublons et les versions périmées, dater et attribuer un propriétaire à chaque document, découper en passages clairs.</div><div><h4>Protéger</h4>RGPD : minimiser, ne pas envoyer de données personnelles inutiles à un service externe, anonymiser ou pseudonymiser quand c’est possible, respecter les droits d’accès d’origine.</div></div>\n<div class=\"key\"><b>À retenir</b>Une donnée pseudonymisée (nom remplacé par un code) reste une donnée personnelle ; une donnée réellement anonymisée ne l’est plus, mais l’anonymisation est difficile à réussir.</div>\n<div class=\"key\"><b>Sauvegardes</b>Une base sans sauvegarde testée (restauration réellement essayée) n’est pas protégée.</div>","r":[{"t":"CNIL : guide RGPD du développeur","u":"https://www.cnil.fr/fr/guide-rgpd-du-developpeur","k":"guide officiel"},{"t":"CNIL : l’anonymisation des données personnelles","u":"https://www.cnil.fr/fr/technologies/lanonymisation-de-donnees-personnelles","k":"guide officiel"},{"t":"IBM : qu’est-ce que la génération augmentée de récupération (RAG) ?","u":"https://www.ibm.com/fr-fr/think/topics/retrieval-augmented-generation","k":"article"},{"t":"Cybermalveillance.gouv.fr : les sauvegardes","u":"https://www.cybermalveillance.gouv.fr/tous-nos-contenus/bonnes-pratiques/sauvegardes","k":"guide officiel"}]}],"plus":[{"t":"DAMA : le référentiel DMBOK de la gestion des données","u":"https://www.dama.org/cpages/body-of-knowledge","k":"référentiel"},{"t":"data.gouv.fr : guides pour bien publier et documenter des données","u":"https://guides.data.gouv.fr/","k":"guide officiel"},{"t":"CNIL : guide RGPD du développeur","u":"https://www.cnil.fr/fr/guide-rgpd-du-developpeur","k":"guide officiel"},{"t":"Data Engineering Podcast","u":"https://www.dataengineeringpodcast.com/","k":"podcast"}],"q":[{"q":"« SARL Durand » et « Durand SARL » dans la même base relèvent d’un défaut de…","o":["fraîcheur","unicité (doublon)","complétude"],"a":1,"e":"Le même client existe deux fois."},{"q":"Qu’est-ce qu’un dictionnaire de données ?","o":["Un traducteur automatique","La documentation de chaque donnée : définition, source, format, sensibilité","Un index SQL"],"a":1,"e":"Outil de base de la gouvernance."},{"q":"Une donnée pseudonymisée est-elle encore une donnée personnelle ?","o":["Non, jamais","Oui","Seulement le dimanche"],"a":1,"e":"On peut retrouver la personne avec la table de correspondance ; le RGPD s’applique."},{"q":"Pourquoi nettoyer la documentation avant un RAG ?","o":["Pour économiser du papier","Parce que l’IA répondra avec assurance à partir de documents obsolètes","Ce n’est pas utile"],"a":1,"e":"La qualité des réponses dépend de celle des sources."}]}];
+const NAME="Bases de données et données";
+const KEY="elearning-donnees-v1";
+const SHIFT=null;
+let st={cur:0,step:{},ans:{},name:""};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")st={...st,...s}}catch(e){}
+if(SHIFT&&(st.v||1)<SHIFT.v){const mv=o=>{const r={};for(const k in o){const[x,y]=String(k).split("-");const n=+x>=SHIFT.from?+x+SHIFT.by:+x;r[y===undefined?n:n+"-"+y]=o[k]}return r};st.ans=mv(st.ans||{});st.step=mv(st.step||{});if(st.cur>=SHIFT.from)st.cur+=SHIFT.by}
+if(SHIFT)st.v=SHIFT.v;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const score=i=>C[i].q.reduce((n,q,j)=>n+(st.ans[i+"-"+j]===q.a?1:0),0);
+const answered=i=>C[i].q.every((q,j)=>st.ans[i+"-"+j]!==undefined);
+const passed=i=>answered(i)&&score(i)>=3;
+const CERT=C.length;
+const menu=document.getElementById("menu"),view=document.getElementById("view");
+
+function progress(){
+  const n=C.filter((c,i)=>passed(i)).length;
+  const pct=Math.round(n/C.length*100);
+  document.getElementById("pct").textContent=pct+" %";
+  document.getElementById("pbar").style.width=pct+"%";
+  document.getElementById("pdet").textContent=n+(n>1?" capsules validées":" capsule validée")+" sur "+C.length;
+  return n;
+}
+function drawMenu(){
+  menu.innerHTML=C.map((c,i)=>{
+    const lab=passed(i)?"validée":answered(i)?score(i)+"/4":c.d+" min";
+    return `<button id="m${i}" data-i="${i}" class="${st.cur===i?"on":""} ${passed(i)?"ok":""}"><span>${i+1}. ${c.t}</span><em>${c.obj[0]}</em><strong>${lab}</strong></button>`}).join("")
+   +`<button id="m${CERT}" data-i="${CERT}" class="cert ${st.cur===CERT?"on":""} ${progress()===C.length?"ok":""}"><span>Attestation</span><em>Après les ${C.length} quiz</em><strong>${progress()===C.length?"prête":"verrouillée"}</strong></button>`;
+}
+const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}};
+const refs=(l,title,cls)=>l&&l.length?`<div class="${cls}"><b>${title}</b><ul>${l.map(x=>`<li><a href="${x.u}" target="_blank" rel="noopener noreferrer">${x.t}</a> <span class="tag">${x.k}</span> <span class="dom">${dom(x.u)}</span></li>`).join("")}</ul></div>`:"";
+function drawCapsule(i){
+  const c=C[i],n=c.s.length,s=Math.min(st.step[i]||0,n);
+  const tabs=[...c.s.map(x=>x.h),"Quiz"];
+  let body;
+  if(s<n){
+    body=(s===0?`<div class="key"><b>Objectifs de la capsule</b>${c.obj.join(" · ")}</div>`:"")+`<h3 style="font-size:22px;margin-top:0">${c.s[s].h}</h3>`+c.s[s].b+refs(c.s[s].r,"Sources de cet écran","src")+(s===n-1?refs(c.plus,"Pour aller plus loin : vidéos, podcasts, cours","src plus"):"");
+  }else{
+    body=`<h3 style="font-size:22px;margin-top:0">Quiz : ${c.t.toLowerCase()}</h3><p>Une seule réponse par question. La correction s’affiche tout de suite. Il faut 3 bonnes réponses sur 4 pour valider.</p>`+
+    c.q.map((q,j)=>{
+      const a=st.ans[i+"-"+j],done=a!==undefined;
+      return `<div class="q"><h3>${j+1}. ${q.q}</h3><div class="opts">${q.o.map((o,k)=>`<button id="q${i}-${j}-${k}" data-q="${j}" data-k="${k}" ${done?"disabled":""} class="${done&&k===q.a?"good":""} ${done&&k===a&&a!==q.a?"bad":""}">${o}</button>`).join("")}</div>${done?`<div class="ex"><b class="${a===q.a?"g":"k"}">${a===q.a?"Bonne réponse.":"Pas tout à fait."}</b> ${q.e}</div>`:""}</div>`}).join("")+
+    (answered(i)?`<div class="score">${score(i)}/4 · ${passed(i)?"capsule validée":"pas encore validée"}</div>${passed(i)?"":`<button class="btn" id="retry" style="margin-top:10px">Recommencer le quiz</button>`}`:"");
+  }
+  view.innerHTML=`<div class="kicker">Capsule ${i+1} sur ${C.length} · environ ${c.d} minutes</div><h2>${c.t}</h2>
+  <div class="steps" role="tablist">${tabs.map((t,k)=>`<button id="s${k}" data-s="${k}" role="tab" aria-selected="${k===s}" class="${k===s?"on":""} ${k<s?"seen":""}">${t}</button>`).join("")}</div>
+  ${body}
+  <div class="nav2"><button class="btn" id="prev" ${i===0&&s===0?"disabled":""}>Précédent</button>
+  <button class="btn main" id="next">${s<n-1?"Suivant":s===n-1?"Passer au quiz":i<C.length-1?"Capsule suivante":"Voir l’attestation"}</button></div>`;
+}
+function drawCert(){
+  const ok=progress()===C.length;
+  const d=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+  const tot=C.reduce((n,c,i)=>n+score(i),0);
+  view.innerHTML=`<div class="kicker">Fin du parcours</div><h2>Attestation de suivi</h2>`+(ok?
+  `<p>Bravo, les ${C.length} capsules sont validées. Saisissez votre nom pour compléter l’attestation.</p>
+  <div class="field"><label for="nm">Nom et prénom</label><input id="nm" value="${esc(st.name)}" autocomplete="name"></div>
+  <div class="cert-box"><div class="kicker">Attestation de suivi</div><h2>${NAME}</h2><div class="who" id="who">${esc(st.name)||"Votre nom"}</div>
+  <p style="margin:0 auto 8px">a suivi les ${C.length} capsules de la formation et réussi les quiz avec <strong>${tot} bonnes réponses sur ${C.length*4}</strong>.</p><p style="margin:0 auto;color:var(--mut)">Le ${d}</p></div>
+  <div class="nav2"><button class="btn" id="reset">Recommencer le parcours</button><button class="btn main" id="copy">Copier l’attestation</button></div><p id="cmsg" style="margin-top:10px;color:var(--mut)"></p>`
+  :`<p>L’attestation se débloque quand chaque quiz est réussi avec au moins 3 bonnes réponses sur 4.</p><table class="tbl"><thead><tr><th>Capsule</th><th>Résultat</th></tr></thead><tbody>${C.map((c,i)=>`<tr><td>${i+1}. ${c.t}</td><td>${passed(i)?"validée ("+score(i)+"/4)":answered(i)?score(i)+"/4, à refaire":"à faire"}</td></tr>`).join("")}</tbody></table>
+  <div class="nav2"><button class="btn main" id="first">Reprendre là où il reste à faire</button></div>`);
+}
+function draw(){
+  drawMenu();
+  st.cur===CERT?drawCert():drawCapsule(st.cur);
+  const h=st.cur===CERT?"attestation":"capsule-"+(st.cur+1);
+  if(location.hash!=="#"+h)history.replaceState(null,"","#"+h);
+  save();
+}
+function go(i,step){st.cur=i;if(step!==undefined&&i<CERT)st.step[i]=step;draw();view.scrollIntoView({block:"start",behavior:"smooth"})}
+function fromHash(){
+  const h=location.hash.slice(1);
+  if(h==="attestation")st.cur=CERT;
+  else{const m=h.match(/^capsule-(\d)$/);if(m&&+m[1]>=1&&+m[1]<=C.length)st.cur=+m[1]-1}
+}
+menu.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)go(+b.dataset.i)});
+view.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const i=st.cur;
+  if(b.dataset.s!==undefined){st.step[i]=+b.dataset.s;draw();return}
+  if(b.dataset.q!==undefined){st.ans[i+"-"+b.dataset.q]=+b.dataset.k;draw();return}
+  if(b.id==="retry"){C[i].q.forEach((q,j)=>delete st.ans[i+"-"+j]);draw();return}
+  if(b.id==="next"){const n=C[i].s.length,s=st.step[i]||0;s<n?go(i,s+1):go(i+1,0);return}
+  if(b.id==="prev"){const s=st.step[i]||0;s>0?go(i,s-1):i===CERT?go(C.length-1,C[C.length-1].s.length):go(i-1,C[i-1].s.length);return}
+  if(b.id==="first"){const k=C.findIndex((c,j)=>!passed(j));go(k<0?CERT:k);return}
+  if(b.id==="reset"){st={cur:0,step:{},ans:{},name:st.name};draw();return}
+  if(b.id==="copy"){
+    const tot=C.reduce((n,c,j)=>n+score(j),0);
+    const txt=`Attestation de suivi : ${NAME}\n${st.name||"(nom)"} a suivi les ${C.length} capsules et réussi les quiz (${tot}/${C.length*4}).\nLe ${new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}.`;
+    const m=document.getElementById("cmsg");
+    navigator.clipboard.writeText(txt).then(()=>m.textContent="Attestation copiée.",()=>m.textContent="La copie a été refusée par le navigateur.");
+  }
+});
+view.addEventListener("input",e=>{if(e.target.id==="nm"){st.name=e.target.value;document.getElementById("who").textContent=st.name||"Votre nom";save()}});
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input"))return;
+  if(e.key==="ArrowRight")document.getElementById("next")?.click();
+  if(e.key==="ArrowLeft")document.getElementById("prev")?.click();
+});
+window.addEventListener("hashchange",()=>{fromHash();draw()});
+window.claude?.hot?.snapshot?.(()=>st);
+const start=d=>{if(d&&d.ans)st={...st,...d};fromHash();draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
