@@ -50,6 +50,15 @@ jobs:
           gradle --no-daemon --quiet assembleRelease
           cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/formations-it.apk"
           ls -l "$GITHUB_WORKSPACE/formations-it.apk"
+      - name: Vérifier l'APK (signature, contenu)
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --print-certs formations-it.apk | head -3
+          "$BT/aapt2" dump badging formations-it.apk | grep -E "^(package|sdkVersion|targetSdkVersion|application-label|uses-permission)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: formations-it.apk
       - name: Publier l'APK
         env:
           GH_TOKEN: ${{ github.token }}
@@ -58,3 +67,38 @@ jobs:
           gh release create android formations-it.apk --latest \
             --title "Application Android Formations IT (version 1.${{ github.run_number }})" \
             --notes "Téléchargez formations-it.apk depuis votre téléphone Android, ouvrez-le, autorisez l'installation depuis votre navigateur si Android le demande, puis « Installer ». Mode d'emploi détaillé dans l'appli : onglet Accueil → « Installer sur mon téléphone »."
+
+  # Starts the app on a virtual Android phone and takes screenshots (downloadable in the run's artifacts).
+  essai:
+    needs: apk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+      - name: Activer la virtualisation
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Lancer l'application sur un téléphone virtuel
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: |
+            adb install -r formations-it.apk
+            adb shell pm grant io.github.lorgorath.formationsit android.permission.POST_NOTIFICATIONS
+            adb shell am start -n io.github.lorgorath.formationsit/.MainActivity
+            sleep 25
+            adb exec-out screencap -p > ecran-accueil.png
+            adb shell am start -n io.github.lorgorath.formationsit/.MainActivity --es hash actus
+            sleep 12
+            adb exec-out screencap -p > ecran-veille.png
+            adb shell dumpsys jobscheduler | grep -A3 "io.github.lorgorath.formationsit" | head -8 || true
+            adb logcat -d | grep -iE "AndroidRuntime|FATAL|formationsit" | tail -20 || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: captures
+          path: ecran-*.png
