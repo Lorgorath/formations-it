@@ -1,7 +1,6 @@
 {
   "name": "formations-it-robots",
   "private": true,
-  "type": "module",
   "description": "Robots de la veille IA (lecture des revues, tri des articles, notifications)",
   "dependencies": {
     "@huggingface/transformers": "^3.8.1",
