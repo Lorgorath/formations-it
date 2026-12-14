@@ -17,7 +17,6 @@ on:
         default: false
 permissions:
   contents: write
-  models: read      # free GitHub Models AI, used to sort the articles into categories
   pages: write
   id-token: write
 concurrency:
@@ -41,14 +40,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Lire les flux des revues scientifiques
+      # Small AI model that sorts the articles into categories (≈ 33 MB, downloaded once then kept in the cache).
+      - name: Garder le modèle de tri
+        uses: actions/cache@v4
+        with:
+          path: modele-tri
+          key: modele-tri-bge-small-v1
+      - name: Installer les outils des robots
+        run: npm install --no-save --no-package-lock --no-audit --no-fund
+      - name: Lire les flux des revues et trier les articles
         run: node scripts/actus.mjs
         env:
           FORCER: ${{ inputs.forcer }}
-          GITHUB_TOKEN: ${{ github.token }}
+          DOSSIER_MODELE: modele-tri
       - name: Envoyer les notifications push
         if: env.PUSH_ON == 'true'
-        run: npm install --no-save --no-package-lock web-push@3.6.7 && node scripts/push.mjs
+        run: node scripts/push.mjs
         env:
           ABONNEMENT_PUSH: ${{ secrets.ABONNEMENT_PUSH }}
           VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
