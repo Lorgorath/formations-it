@@ -1,0 +1,24 @@
+// Android shell of the "Formations IT" web app (built by .github/workflows/apk.yml).
+plugins { id "com.android.application" }
+android {
+    namespace "io.github.lorgorath.formationsit"
+    compileSdk 35
+    defaultConfig {
+        applicationId "io.github.lorgorath.formationsit"
+        minSdk 26
+        targetSdk 35
+        versionCode((System.getenv("VERSION_CODE") ?: "1") as int)
+        versionName System.getenv("VERSION_NAME") ?: "1.0"
+    }
+    signingConfigs {
+        release {
+            storeFile file(System.getenv("KEYSTORE") ?: "absent.jks")
+            storePassword System.getenv("KEYSTORE_PASS")
+            keyAlias "formations-it"
+            keyPassword System.getenv("KEYSTORE_PASS")
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
+    buildFeatures { buildConfig true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

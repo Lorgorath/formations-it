@@ -31,6 +31,12 @@ jobs:
       PUSH_ON: ${{ secrets.ABONNEMENT_PUSH != '' && secrets.VAPID_PRIVATE != '' }}
     steps:
       - uses: actions/checkout@v4
+      # Touching the Android signing key keeps it in the Actions cache (unused entries are deleted after 7 days).
+      - name: Garder la clé de l'application Android
+        uses: actions/cache/restore@v4
+        with:
+          path: android-cle
+          key: apk-cle-v1
       - uses: actions/setup-node@v4
         with:
           node-version: 20
