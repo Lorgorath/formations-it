@@ -44,6 +44,7 @@ main{padding-top:20px}
 .src{color:var(--mut);margin-left:auto}
 .empty{color:var(--mut);padding:30px 0}
 footer{color:var(--mut);font-size:14px}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#dff1f7;--ink:#06222e;--card:#ffffff;--soft:#eef8fb;--mut:#3b5866;--line:#b9dbe6;--accink:#c8105a}@media (prefers-color-scheme:dark){:root{--bg:#06222e;--ink:#dff1f7;--card:#0c3344;--soft:#0a2b39;--mut:#9cc2cf;--line:#1d4a5c;--accink:#ff6ea4}}:root[data-theme=light]{--bg:#dff1f7;--ink:#06222e;--card:#ffffff;--soft:#eef8fb;--mut:#3b5866;--line:#b9dbe6;--accink:#c8105a}:root[data-theme=dark]{--bg:#06222e;--ink:#dff1f7;--card:#0c3344;--soft:#0a2b39;--mut:#9cc2cf;--line:#1d4a5c;--accink:#ff6ea4}}
 </style>
 </head>
 <body>

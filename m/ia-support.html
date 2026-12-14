@@ -108,6 +108,7 @@ footer{color:var(--mut);font-size:14px}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:49}
 @media(prefers-reduced-motion:reduce){.pop,.q.nope,.q.yes .opts button.good,.win{animation:none}.pop{opacity:0}
 *{transition:none!important;scroll-behavior:auto!important}}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#dff1f7;--ink:#06222e;--card:#ffffff;--soft:#eef8fb;--mut:#3b5866;--line:#b9dbe6;--ok:#0a7a55;--ko:#c0123f}@media (prefers-color-scheme:dark){:root{--bg:#06222e;--ink:#dff1f7;--card:#0c3344;--soft:#0a2b39;--mut:#9cc2cf;--line:#1d4a5c;--ok:#4fd6a2;--ko:#ff7aa3}}:root[data-theme=light]{--bg:#dff1f7;--ink:#06222e;--card:#ffffff;--soft:#eef8fb;--mut:#3b5866;--line:#b9dbe6;--ok:#0a7a55;--ko:#c0123f}:root[data-theme=dark]{--bg:#06222e;--ink:#dff1f7;--card:#0c3344;--soft:#0a2b39;--mut:#9cc2cf;--line:#1d4a5c;--ok:#4fd6a2;--ko:#ff7aa3}}
 </style>
 </head>
 <body>

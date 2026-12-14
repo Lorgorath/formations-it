@@ -20,3 +20,15 @@ Un robot (`.github/workflows/veille.yml`, GitHub Actions) tourne toutes les heur
 Notifications push : secrets du dépôt `VAPID_PUBLIC`, `VAPID_PRIVATE` (clés du serveur) et `ABONNEMENT_PUSH`
 (le code copié depuis l'appli, onglet Veille → Notifications → « Par le robot GitHub »).
 Relancer le robot à la main : onglet Actions → « Veille IA et site » → Run workflow.
+
+## Application Android (.apk)
+
+`android/` = petite application Android qui affiche le site en plein écran (hors ligne après le premier lancement,
+liens externes dans le navigateur) et envoie les notifications de la veille IA toute seule (`VeilleJob`, toutes les heures,
+mêmes règles que `veille-regles.js`). Fabriquée par `.github/workflows/apk.yml` (à chaque changement de `android/`, ou à la main),
+essayée sur un téléphone virtuel (captures dans les « artifacts » du robot), publiée ici :
+https://github.com/Lorgorath/formations-it/releases/latest/download/formations-it.apk
+
+La clé de signature est créée par le robot et gardée dans le cache des Actions (jamais dans le dépôt) ; le robot horaire
+de la veille la garde active. Si elle disparaissait, la nouvelle APK ne pourrait pas remplacer l'ancienne : il faudrait
+désinstaller puis réinstaller (copier sa progression avant, page « Installer sur mon téléphone »).

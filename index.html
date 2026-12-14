@@ -111,9 +111,9 @@ body.inmod .tabs{display:none}body.inmod .view{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:20px;background:var(--soft);border:1px solid var(--line);font-size:14px;font-weight:600;text-decoration:none;color:inherit}
 .chip svg,.bi{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.chip.hot{border-color:#ff8a3d;color:light-dark(#b34700,#ffb27a)}
+.chip.hot{border-color:#ff8a3d;color:var(--ld0)}
 .goal{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:14px}
-.goal.ok{background:light-dark(#dff7ec,#0d3b2c)}
+.goal.ok{background:var(--ld1)}
 .cele{position:fixed;inset:0;background:rgba(6,34,46,.6);display:grid;place-items:center;z-index:20;padding:16px}
 .cbox{background:var(--card);border:2px solid var(--acc);border-radius:18px;padding:22px;max-width:420px;width:100%;animation:cin .35s ease-out}
 @keyframes cin{from{transform:scale(.9);opacity:0}}
@@ -150,6 +150,8 @@ body.inmod .tabs{display:none}body.inmod .view{display:none}
 .ranks li.on{opacity:1;border-color:var(--acc)}
 @media(prefers-reduced-motion:reduce){.cbox{animation:none}}
 @media(prefers-reduced-motion:reduce){.ring .fg{transition:none}}
+:root{--ld0:light-dark(#b34700,#ffb27a);--ld1:light-dark(#dff7ec,#0d3b2c)}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#dff1f7;--ink:#06222e;--card:#ffffff;--soft:#eef8fb;--mut:#3b5866;--line:#b9dbe6;--ok:#00875a;--ld0:#b34700;--ld1:#dff7ec}@media (prefers-color-scheme:dark){:root{--bg:#06222e;--ink:#dff1f7;--card:#0c3344;--soft:#0a2b39;--mut:#9cc2cf;--line:#1d4a5c;--ok:#3ddc97;--ld0:#ffb27a;--ld1:#0d3b2c}}:root[data-theme=light]{--bg:#dff1f7;--ink:#06222e;--card:#ffffff;--soft:#eef8fb;--mut:#3b5866;--line:#b9dbe6;--ok:#00875a;--ld0:#b34700;--ld1:#dff7ec}:root[data-theme=dark]{--bg:#06222e;--ink:#dff1f7;--card:#0c3344;--soft:#0a2b39;--mut:#9cc2cf;--line:#1d4a5c;--ok:#3ddc97;--ld0:#ffb27a;--ld1:#0d3b2c}}
 </style>
 </head>
 <body>

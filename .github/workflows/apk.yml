@@ -91,7 +91,7 @@ jobs:
             adb install -r formations-it.apk
             adb shell pm grant io.github.lorgorath.formationsit android.permission.POST_NOTIFICATIONS
             adb shell am start -n io.github.lorgorath.formationsit/.MainActivity
-            sleep 25
+            sleep 45
             adb exec-out screencap -p > ecran-accueil.png
             adb shell am start -n io.github.lorgorath.formationsit/.MainActivity --es hash actus
             sleep 12
