@@ -87,6 +87,12 @@ body.inmod .frame{padding-bottom:0}
 .ameta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:12px;color:var(--mut)}
 .ameta .src{font-weight:700;color:var(--ink)}.ameta .src.ia::before{content:"IA · ";color:var(--acc)}
 .ameta .nw{background:var(--acc);color:#fff;border-radius:6px;padding:1px 6px;font-weight:700}
+.vcats .chip{white-space:nowrap}
+.vcats .chip small{opacity:.75;font-weight:600;margin-left:2px}
+.acats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.acat{font:inherit;font-size:12px;font-weight:700;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 9px;cursor:pointer}
+.acat.sec2{font-weight:500;color:var(--mut)}
+.ncats{margin:6px 0 10px}.ncats>b{display:block}.ncats>small{display:block;color:var(--mut);font-size:12px;margin-bottom:4px}
 .art h3{font-size:16px;line-height:1.35;margin:6px 0}.art h3 a{color:var(--ink);text-decoration:none}
 .art .sum{margin:0;color:var(--mut);font-size:14px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .aact{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -279,12 +285,14 @@ const SITE="https://lorgorath.github.io/formations-it/";
 const PWA=true;
 const AND=window.AndroidApp||null;
 const VK="formations-it-veille";
-const V0={off:[],kw:"",only:false,freq:"quotidien",heure:"08:00",jour:1,calme:true,de:"22:00",a:"07:00",mode:"appli",saved:[],seen:[],push:false,pushCode:""};
+const V0={off:[],cats:[],vcat:"tout",kw:"",only:false,freq:"quotidien",heure:"08:00",jour:1,calme:true,de:"22:00",a:"07:00",mode:"appli",saved:[],seen:[],push:false,pushCode:""};
 const loadV=()=>{try{return Object.assign({},V0,JSON.parse(localStorage.getItem(VK)||"{}"))}catch(e){return Object.assign({},V0)}};
 const saveV=v=>{try{localStorage.setItem(VK,JSON.stringify(v))}catch(e){}tellSW(v)};
-const serverPrefs=v=>({off:v.off,kw:v.kw,only:v.only,freq:v.freq,heure:v.heure,jour:+v.jour,calme:v.calme,de:v.de,a:v.a,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Paris"});
+const serverPrefs=v=>({off:v.off,cats:v.cats,kw:v.kw,only:v.only,freq:v.freq,heure:v.heure,jour:+v.jour,calme:v.calme,de:v.de,a:v.a,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Paris"});
 function tellSW(v){if(AND){try{AND.setVeille(JSON.stringify(Object.assign(serverPrefs(v),{seen:v.seen.slice(-800)})))}catch(e){}return}if(!PWA||!("serviceWorker" in navigator))return;navigator.serviceWorker.ready.then(r=>{if(r.active)r.active.postMessage({veille:Object.assign(serverPrefs(v),{mode:v.mode,seen:v.seen.slice(-800)})})}).catch(()=>{})}
 let VD=null,vErr="",vNew=new Set(),vFilter="tout",vShow=40,vLoading=null;
+const vCatOf=id=>VR.CATS.find(c=>c.id===id)||VR.CATS[VR.CATS.length-1];
+const vCats=x=>x.c&&x.c.length?x.c:["autres"];
 const vSrc=id=>(VD&&VD.sources.find(s=>s.id===id))||{nom:id};
 const frDay=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}catch(e){return d}};
 function vLoad(){if(vLoading)return vLoading;
@@ -303,7 +311,8 @@ if(g.luDay!==today()){g.luDay=today();g.luN=0}
 let got=0;if((g.luN||0)<6){g.luN=(g.luN||0)+1;g.bonus+=5;got=5}
 if(!g.days.includes(today()))g.days.push(today());saveG(g);
 vToast(got?"+5 XP · bonne lecture !":"Bonne lecture ! (XP de lecture du jour déjà gagnés)");setTimeout(()=>celebrate(snapshot()),400)}
-function vList(){if(!VD)return[];const v=loadV(),p=VR.prefs(serverPrefs(v));const q=VR.fold(document.getElementById("vq")?.value||"").trim();
+function vList(){const v=loadV();return vBase().filter(x=>v.vcat==="tout"||vCats(x).includes(v.vcat))}
+function vBase(){if(!VD)return[];const v=loadV(),p=VR.prefs(serverPrefs(v));const q=VR.fold(document.getElementById("vq")?.value||"").trim();
 const sel=document.getElementById("vsrc")?.value||"suivies";
 return VD.items.filter(x=>{const s=vSrc(x.s);
 if(sel==="suivies"&&v.off.includes(x.s))return false;if(sel==="ia"&&!s.ia)return false;if(sel==="gen"&&s.ia)return false;if(sel.startsWith("s:")&&x.s!==sel.slice(2))return false;
@@ -311,14 +320,18 @@ if(vFilter==="nouveaux"&&!vNew.has(x.id))return false;if(vFilter==="favoris"&&!v
 if(vFilter==="mots"&&!VR.match(x,Object.assign({},p,{off:[],only:true})))return false;
 return !q||VR.fold(x.t+" "+x.r+" "+s.nom).includes(q)})}
 function vCard(x){const v=loadV(),s=vSrc(x.s),sv=v.saved.includes(x.id);
-return '<article class="art'+(vNew.has(x.id)?' new':'')+'"><div class="ameta"><span class="src'+(s.ia?' ia':'')+'">'+esc(s.nom)+'</span><span>publié le '+esc(frDay(x.d))+'</span>'+(vNew.has(x.id)?'<span class="nw">Nouveau</span>':'')+'</div>'
+return '<article class="art'+(vNew.has(x.id)?' new':'')+'"><div class="acats">'+vCats(x).map((c,i)=>{const k=vCatOf(c);return '<button type="button" class="acat'+(i?' sec2':'')+'" data-vc="'+k.id+'" title="'+esc(k.d)+'">'+k.ico+' '+esc(k.nom)+'</button>'}).join("")+'</div><div class="ameta"><span class="src'+(s.ia?' ia':'')+'">'+esc(s.nom)+'</span><span>publié le '+esc(frDay(x.d))+'</span>'+(vNew.has(x.id)?'<span class="nw">Nouveau</span>':'')+'</div>'
 +'<h3><a href="'+esc(x.u)+'" target="_blank" rel="noopener" data-read="'+x.id+'">'+esc(x.t)+'</a></h3>'+(x.r?'<p class="sum">'+esc(x.r)+'</p>':'')
 +'<div class="aact"><button type="button" data-save="'+x.id+'" aria-pressed="'+sv+'">'+(sv?'★ À lire plus tard':'☆ À lire plus tard')+'</button>'+(navigator.share||AND?'<button type="button" data-share="'+x.id+'">Partager</button>':'')+'<a href="'+esc(x.u)+'" target="_blank" rel="noopener" data-read="'+x.id+'">Lire l’article ↗</a></div></article>'}
-function vRenderList(){const el=document.getElementById("vlist");if(!el)return;
+function vRenderCats(){const el=document.getElementById("vcats");if(!el||!VD)return;const v=loadV(),base=vBase(),n={};
+for(const x of base)for(const c of vCats(x))n[c]=(n[c]||0)+1;
+el.innerHTML=[{id:"tout",ico:"🗂️",nom:"Toutes",d:"Toutes les catégories"}].concat(VR.CATS).filter(c=>c.id==="tout"||n[c.id]||v.vcat===c.id)
+.map(c=>'<button type="button" class="chip" data-vc="'+c.id+'" aria-pressed="'+(v.vcat===c.id)+'" title="'+esc(c.d)+'">'+c.ico+' '+esc(c.nom)+' <small>'+(c.id==="tout"?base.length:n[c.id]||0)+'</small></button>').join("")}
+function vRenderList(){vRenderCats();const el=document.getElementById("vlist");if(!el)return;
 if(!VD){el.innerHTML='<p class="note">'+(vErr?'Impossible de charger la veille ('+esc(vErr)+'). Réessayez avec une connexion.':'Chargement de la veille…')+'</p>';return}
 const all=vList(),shown=all.slice(0,vShow);let html="",grp="";
 for(const x of shown){const g=x.vu===today()?"Relevés aujourd’hui":x.vu===new Date(Date.now()-864e5).toISOString().slice(0,10)?"Relevés hier":"Relevés le "+frDay(x.vu);if(g!==grp){html+='<h2 class="vday">'+esc(g)+'</h2>';grp=g}html+=vCard(x)}
-el.innerHTML=(all.length?html:'<p class="note">Aucun article ne correspond'+(vFilter==="favoris"?' : touchez « ☆ À lire plus tard » sur un article pour le garder ici.':vFilter==="mots"?' à vos mots-clés (réglez-les dans 🔔 Notifications).':'.')+'</p>')
+el.innerHTML=(all.length?html:'<p class="note">Aucun article ne correspond'+(loadV().vcat!=="tout"?' dans la catégorie « '+esc(vCatOf(loadV().vcat).nom)+' »':'')+(vFilter==="favoris"?' : touchez « ☆ À lire plus tard » sur un article pour le garder ici.':vFilter==="mots"?' à vos mots-clés (réglez-les dans 🔔 Notifications).':'.')+'</p>')
 +(all.length>vShow?'<p><button type="button" class="go" id="vmore">Afficher plus ('+(all.length-vShow)+')</button></p>':'')}
 const FREQS=[["chaque","À chaque nouveauté","dès que le robot trouve des articles (3 h d’écart au moins)"],["quotidien","Résumé quotidien","une notification par jour, à l’heure choisie"],["hebdo","Résumé hebdomadaire","une fois par semaine"],["jamais","Jamais","aucune notification"]];
 const DAYS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
@@ -332,6 +345,7 @@ return '<p class="nstate" id="nstate">'+vNotifState()+'</p>'+(perm?'<p><button t
 +'<fieldset><legend>Quand me prévenir</legend>'+FREQS.map(f=>rad("nfreq",f[0],v.freq,f[1],f[2])).join("")
 +'<div class="nrow"><label>Heure <input type="time" id="nheure" value="'+esc(v.heure)+'"></label><label'+(v.freq==="hebdo"?'':' hidden')+' id="njourl">Jour <select id="njour">'+DAYS.map((d,i)=>'<option value="'+i+'"'+(+v.jour===i?' selected':'')+'>'+d+'</option>').join("")+'</select></label></div></fieldset>'
 +'<fieldset><legend>Pour quels articles</legend>'+rad("nonly","0",v.only?1:0,"Tous les articles des revues suivies","choisissez les revues dans « Revues suivies » plus bas")+rad("nonly","1",v.only?1:0,"Seulement ceux qui parlent de mes sujets","mots-clés ci-dessous, en anglais de préférence (langue des revues)")
++'<div class="ncats"><b>Catégories</b><small>aucune cochée = toutes</small>'+VR.CATS.map(c=>'<label class="opt"><input type="checkbox" data-ncat="'+c.id+'"'+(v.cats.includes(c.id)?' checked':'')+'><span><b>'+c.ico+' '+esc(c.nom)+'</b><small>'+esc(c.d)+'</small></span></label>').join("")+'</div>'
 +'<label class="kw">Mes mots-clés (séparés par des virgules)<input type="text" id="nkw" value="'+esc(v.kw)+'" placeholder="ex. language model, agent, security, health"></label></fieldset>'
 +'<fieldset><legend>Heures calmes</legend><label class="opt"><input type="checkbox" id="ncalme"'+(v.calme?' checked':'')+'><span><b>Ne jamais me déranger la nuit</b></span></label><div class="nrow"><label>de <input type="time" id="nde" value="'+esc(v.de)+'"></label><label>à <input type="time" id="na" value="'+esc(v.a)+'"></label></div></fieldset>'
 +(AND?'<p class="nbtns"><button type="button" class="go" id="ntest">Tester une notification</button></p>':PWA?'<fieldset><legend>Comment les recevoir</legend>'+rad("nmode","appli",v.mode,"Par l’appli, en arrière-plan",'<span id="nbg">vérification…</span>')+rad("nmode","push",v.mode,"Par le robot GitHub (push)","fonctionne aussi téléphone en veille et sur iPhone ; une étape à faire une fois sur GitHub")
@@ -362,7 +376,7 @@ function vRenderSettings(){const box=document.getElementById("vsetbody");if(!box
 window.addEventListener("androidperm",()=>vRenderSettings());
 function vSave(){const v=loadV(),g=id=>document.getElementById(id);const r=n=>(document.querySelector('input[name="'+n+'"]:checked')||{}).value;
 if(r("nfreq"))v.freq=r("nfreq");if(g("nheure"))v.heure=g("nheure").value||"08:00";if(g("njour"))v.jour=+g("njour").value;
-v.only=r("nonly")==="1";if(g("nkw"))v.kw=g("nkw").value;if(g("ncalme"))v.calme=g("ncalme").checked;if(g("nde"))v.de=g("nde").value||"22:00";if(g("na"))v.a=g("na").value||"07:00";
+v.only=r("nonly")==="1";v.cats=[...document.querySelectorAll("[data-ncat]:checked")].map(i=>i.dataset.ncat);if(g("nkw"))v.kw=g("nkw").value;if(g("ncalme"))v.calme=g("ncalme").checked;if(g("nde"))v.de=g("nde").value||"22:00";if(g("na"))v.a=g("na").value||"07:00";
 if(r("nmode"))v.mode=r("nmode");saveV(v);
 const jl=g("njourl");if(jl)jl.hidden=v.freq!=="hebdo";const np=g("npush");if(np)np.hidden=v.mode!=="push";
 if(PWA&&!AND){vBackground();vPushCode();const w=document.querySelector("#npush .warn");if(v.push&&!w&&v.pushCode&&v.pushCode!==JSON.stringify(serverPrefs(v))){const box=g("npush");if(box)box.innerHTML=vPushBlock(v);vPushCode()}}}
@@ -376,12 +390,14 @@ const prevQ=document.getElementById("vq")?.value||"",prevS=document.getElementBy
 actus.innerHTML='<div class="wrap"><h2 class="sec" style="margin-top:20px">Veille IA</h2><p class="note" style="margin-top:0">Les derniers articles de '+(VD?VD.sources.length:15)+' revues scientifiques internationales à comité de lecture, relevés chaque matin par un robot.'+(VD?' Dernier passage : <b>'+esc(new Date(VD.maj).toLocaleString("fr-FR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}))+'</b> · '+VD.items.length+' articles sur 45 jours.':'')+'</p>'
 +'<div class="vtools"><input type="search" id="vq" placeholder="Rechercher un sujet, une revue…" aria-label="Rechercher"><select id="vsrc" aria-label="Revues">'+opts+'</select></div>'
 +'<div class="chips vfil" role="group" aria-label="Filtre">'+[["tout","Tout"],["nouveaux","Nouveaux ("+n+")"],["favoris","★ À lire ("+nf+")"],["mots","Mes mots-clés"]].map(f=>'<button type="button" class="chip" data-vf="'+f[0]+'" aria-pressed="'+(vFilter===f[0])+'">'+f[1]+'</button>').join("")+'</div>'
++'<div class="chips vcats" id="vcats" role="group" aria-label="Catégories"></div>'
 +'<details class="vbox" id="vset"><summary>🔔 Notifications</summary><div id="vsetbody"></div></details>'
 +'<div id="vlist"></div>'
 +'<details class="vbox"><summary>📚 Revues suivies ('+(VD?VD.sources.length-v.off.length:15)+')</summary><ul class="vsrcs">'+vSources()+'</ul></details>'
-+'<p class="note">Comment ça marche : un robot (GitHub Actions) lit chaque matin les flux RSS officiels de ces revues. Il garde tous les articles des revues consacrées à l’IA, et seulement ceux qui parlent d’IA dans les revues généralistes (Science, PNAS, The Lancet Digital Health…). Titres et résumés sont dans la langue des revues (l’anglais) ; chaque article ouvert rapporte 5 XP (6 par jour au plus). Certains articles sont payants sur le site de la revue.</p></div>';
++'<p class="note">Comment ça marche : un robot (GitHub Actions) lit chaque matin les flux RSS officiels de ces revues. Il garde tous les articles des revues consacrées à l’IA, et seulement ceux qui parlent d’IA dans les revues généralistes (Science, PNAS, The Lancet Digital Health…). Une petite IA qui tourne dans le robot range ensuite chaque article dans une ou deux catégories, d’après le sens du titre et du résumé (un article qui applique l’IA à la médecine va dans « Santé », pas dans « Modèles ») : le classement peut parfois se tromper. Titres et résumés sont dans la langue des revues (l’anglais) ; chaque article ouvert rapporte 5 XP (6 par jour au plus). Certains articles sont payants sur le site de la revue.</p></div>';
 document.getElementById("vq").value=prevQ;document.getElementById("vsrc").value=prevS;vRenderSettings();vRenderList()}
-actus.addEventListener("click",async e=>{const t=e.target.closest("[data-vf],[data-save],[data-share],[data-read],#vmore,#nperm,#ntest,#npushon,#npushoff,#ncopy");if(!t)return;
+actus.addEventListener("click",async e=>{const t=e.target.closest("[data-vc],[data-vf],[data-save],[data-share],[data-read],#vmore,#nperm,#ntest,#npushon,#npushoff,#ncopy");if(!t)return;
+if(t.dataset.vc){const v=loadV();v.vcat=v.vcat===t.dataset.vc&&t.classList.contains("acat")?"tout":t.dataset.vc;saveV(v);vShow=40;vRenderList();if(t.classList.contains("acat"))document.getElementById("vcats")?.scrollIntoView({behavior:"smooth",block:"center"});return}
 if(t.dataset.vf){vFilter=t.dataset.vf;vShow=40;actus.querySelectorAll("[data-vf]").forEach(b=>b.setAttribute("aria-pressed",b===t));vRenderList();return}
 if(t.dataset.save){const v=loadV(),i=v.saved.indexOf(t.dataset.save);if(i<0)v.saved.push(t.dataset.save);else v.saved.splice(i,1);saveV(v);const on=i<0;t.setAttribute("aria-pressed",on);t.textContent=on?"★ À lire plus tard":"☆ À lire plus tard";const c=actus.querySelector('[data-vf="favoris"]');if(c)c.textContent="★ À lire ("+v.saved.length+")";if(vFilter==="favoris")vRenderList();return}
 if(t.dataset.share){const x=VD.items.find(i=>i.id===t.dataset.share);if(AND&&!navigator.share){AND.share(x.t+" ("+vSrc(x.s).nom+")",x.u);return}try{await navigator.share({title:x.t,text:x.t+" ("+vSrc(x.s).nom+")",url:x.u})}catch(err){}return}

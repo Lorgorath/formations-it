@@ -112,6 +112,14 @@ public class VeilleJob extends JobService {
     static boolean match(JSONObject item, JSONObject p) {
         JSONArray off = p.optJSONArray("off");
         if (off != null) for (int i = 0; i < off.length(); i++) if (off.optString(i).equals(item.optString("s"))) return false;
+        // Categories (empty = all); an article without category (older data) is never filtered out.
+        JSONArray cats = p.optJSONArray("cats"), ic = item.optJSONArray("c");
+        if (cats != null && cats.length() > 0 && ic != null && ic.length() > 0) {
+            boolean any = false;
+            for (int i = 0; i < ic.length() && !any; i++)
+                for (int j = 0; j < cats.length(); j++) if (cats.optString(j).equals(ic.optString(i))) { any = true; break; }
+            if (!any) return false;
+        }
         List<String> ks = new ArrayList<>();
         for (String k : p.optString("kw", "").split("[,;\n]")) {
             String f = fold(k).trim();

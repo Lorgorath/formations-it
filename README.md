@@ -21,6 +21,15 @@ Notifications push : secrets du dépôt `VAPID_PUBLIC`, `VAPID_PRIVATE` (clés d
 (le code copié depuis l'appli, onglet Veille → Notifications → « Par le robot GitHub »).
 Relancer le robot à la main : onglet Actions → « Veille IA et site » → Run workflow.
 
+### Catégories des articles
+
+Chaque article reçoit 1 ou 2 catégories (liste dans `veille-regles.js`, `CATS`) : 🔬 IA et sciences, 🧠 Modèles et algorithmes,
+🏥 Santé et médecine, 🤖 Robotique, 🛡️ Cybersécurité et confiance, 🏭 Industrie et économie, ⚖️ Société et éthique, 📄 Autres.
+Le tri est fait par `scripts/categories.mjs`, dans le robot : une petite IA (bge-small-en-v1.5, ≈ 33 Mo, gardée dans le cache des
+Actions, sans clé ni service extérieur) compare le sens du titre et du résumé à des phrases d'exemple de chaque catégorie, et des
+mots-clés confirment ou écartent un domaine. Si le modèle ne se charge pas, les mots-clés seuls servent (champ `cm: "mots"`),
+et l'IA retente au passage suivant. Dans `actus.json` : `c` = catégories (principale d'abord), `cm` = méthode (`ia` ou `mots`).
+
 ## Application Android (.apk)
 
 `android/` = petite application Android qui affiche le site en plein écran (hors ligne après le premier lancement,
