@@ -56,7 +56,10 @@ async function ask(model, token, batch) {
   });
   const text = await res.text();
   if (!res.ok) { const e = new Error("HTTP " + res.status + " " + text.slice(0, 160)); e.status = res.status; throw e; }
-  const out = JSON.parse(JSON.parse(text).choices[0].message.content);
+  let content;
+  try { content = JSON.parse(text).choices[0].message.content; }
+  catch { throw new Error("réponse inattendue (" + res.status + ", " + res.headers.get("content-type") + ", " + res.url + ") : " + text.slice(0, 200).replace(/\s+/g, " ")); }
+  const out = JSON.parse(content.replace(/^```(json)?|```$/g, "").trim());
   const map = {};
   for (const r of out.results || []) {
     const c = (Array.isArray(r.c) ? r.c : [r.c]).filter((x) => IDS.includes(x)).slice(0, 2);
