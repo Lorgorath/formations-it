@@ -1,0 +1,77 @@
+# Daily AI news watch + notifications + site deployment.
+name: Veille IA et site
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *"   # every hour: articles read once a day (from 6 a.m. Paris), notifications at the chosen time
+  workflow_dispatch:
+    inputs:
+      forcer:
+        description: "Relire les revues tout de suite (même si c'est déjà fait aujourd'hui)"
+        type: boolean
+        default: false
+      essai_push:
+        description: "Envoyer une notification push de test"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: veille
+  cancel-in-progress: false
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    outputs:
+      change: ${{ steps.save.outputs.change }}
+    env:
+      PUSH_ON: ${{ secrets.ABONNEMENT_PUSH != '' && secrets.VAPID_PRIVATE != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Lire les flux des revues scientifiques
+        run: node scripts/actus.mjs
+        env:
+          FORCER: ${{ inputs.forcer }}
+      - name: Envoyer les notifications push
+        if: env.PUSH_ON == 'true'
+        run: npm install --no-save --no-package-lock web-push@3.6.7 && node scripts/push.mjs
+        env:
+          ABONNEMENT_PUSH: ${{ secrets.ABONNEMENT_PUSH }}
+          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          ESSAI_PUSH: ${{ inputs.essai_push }}
+      - name: Enregistrer les nouveautés
+        id: save
+        run: |
+          git config user.name "robot-veille"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add actus.json
+          [ -f push-etat.json ] && git add push-etat.json
+          if git diff --cached --quiet; then echo "change=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -q -m "Veille IA du $(date -u +%F)"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          if git diff --quiet HEAD~1 HEAD -- actus.json; then echo "change=false" >> "$GITHUB_OUTPUT"; else echo "change=true" >> "$GITHUB_OUTPUT"; fi
+  site:
+    needs: veille
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || needs.veille.outputs.change == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4
