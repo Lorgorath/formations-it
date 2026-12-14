@@ -11,7 +11,9 @@ export const SOURCES = [
   { id: "tpami", nom: "IEEE Trans. on Pattern Analysis and Machine Intelligence", editeur: "IEEE", site: "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=34", flux: "https://ieeexplore.ieee.org/rss/TOC34.XML", ia: true },
   { id: "jair", nom: "Journal of Artificial Intelligence Research", editeur: "AI Access Foundation", site: "https://jair.org/", flux: "https://jair.org/index.php/jair/gateway/plugin/WebFeedGatewayPlugin/rss2", ia: true },
   { id: "jmlr", nom: "Journal of Machine Learning Research", editeur: "JMLR", site: "https://jmlr.org/", flux: "https://jmlr.org/jmlr.xml", ia: true },
-  { id: "mlj", nom: "Machine Learning", editeur: "Springer", site: "https://link.springer.com/journal/10994", flux: "https://link.springer.com/search.rss?facet-journal-id=10994", ia: true },
+  { id: "mlj", nom: "Machine Learning", editeur: "Springer", site: "https://link.springer.com/journal/10994", flux: "https://link.springer.com/search.rss?facet-journal-id=10994", ia: true,
+    // Springer refuses GitHub's servers: Crossref (open registry of scholarly articles) as a fallback.
+    crossref: { issn: "1573-0565", lien: "https://link.springer.com/article/" } },
   { id: "frontiers-ai", nom: "Frontiers in Artificial Intelligence", editeur: "Frontiers", site: "https://www.frontiersin.org/journals/artificial-intelligence", flux: "https://www.frontiersin.org/journals/artificial-intelligence/rss", ia: true },
   { id: "science", nom: "Science", editeur: "AAAS", site: "https://www.science.org/journal/science", flux: "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=science", ia: false },
   { id: "scirobotics", nom: "Science Robotics", editeur: "AAAS", site: "https://www.science.org/journal/scirobotics", flux: "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=scirobotics", ia: false },
@@ -86,6 +88,24 @@ function fetchFeed(src) {
   });
 }
 
+// Fallback: latest articles of a journal from the Crossref API (title, DOI, date, abstract when given).
+function fetchCrossref(src) {
+  const url = "https://api.crossref.org/journals/" + src.crossref.issn + "/works?sort=published&order=desc&rows=25&select=title,DOI,abstract,published,created";
+  return new Promise((resolve, reject) => {
+    execFile("curl", ["-sSL", "-m", "30", "-A", "FormationsIT-veille/1.0 (+https://lorgorath.github.io/formations-it/)", url], { maxBuffer: 30 * 1024 * 1024 }, (err, out) => {
+      if (err) return reject(new Error("Crossref : " + String(err.message).split("\n")[0]));
+      try {
+        const items = JSON.parse(out).message.items.map((x) => {
+          const p = (x.published && x.published["date-parts"] && x.published["date-parts"][0]) || [];
+          const d = p.length === 3 ? p.map((n, i) => (i ? String(n).padStart(2, "0") : n)).join("-") : (x.created && x.created["date-time"] || "").slice(0, 10);
+          return { t: decode((x.title || [""])[0]), r: decode(x.abstract || ""), u: src.crossref.lien + x.DOI, d };
+        }).filter((x) => x.t);
+        resolve(items);
+      } catch (e) { reject(new Error("Crossref : réponse illisible")); }
+    });
+  });
+}
+
 export async function run({ file = "actus.json", force = false, now = new Date() } = {}) {
   const old = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { items: [] };
   // Once a day, from 6 a.m. Paris time (the workflow runs every hour).
@@ -98,7 +118,9 @@ export async function run({ file = "actus.json", force = false, now = new Date()
   let added = 0;
   for (const src of SOURCES) {
     try {
-      let list = await fetchFeed(src);
+      let list, via = "";
+      try { list = await fetchFeed(src); }
+      catch (e) { if (!src.crossref) throw e; list = await fetchCrossref(src); via = " (via Crossref, flux refusé : " + e.message + ")"; }
       const found = list.length;
       if (!src.ia) list = list.filter((x) => AI.test(x.t + " " + x.r));
       const firstTime = !old.items.some((x) => x.s === src.id);
@@ -111,8 +133,8 @@ export async function run({ file = "actus.json", force = false, now = new Date()
         n++;
       }
       added += n;
-      etat[src.id] = { ok: true, lus: found, surIA: list.length, nouveaux: n };
-      console.log(`${src.nom} : ${found} dans le flux, ${list.length} sur l'IA, ${n} nouveaux`);
+      etat[src.id] = { ok: true, lus: found, surIA: list.length, nouveaux: n, ...(via ? { via: "crossref" } : {}) };
+      console.log(`${src.nom} : ${found} dans le flux, ${list.length} sur l'IA, ${n} nouveaux${via}`);
     } catch (e) {
       etat[src.id] = { ok: false, erreur: String(e.message || e) };
       console.log(`${src.nom} : ÉCHEC ${e.message || e}`);
@@ -121,7 +143,7 @@ export async function run({ file = "actus.json", force = false, now = new Date()
   const limit = new Date(now - KEEP_DAYS * 864e5).toISOString().slice(0, 10);
   const items = [...known.values()].filter((x) => x.vu >= limit)
     .sort((a, b) => (b.vu + b.d).localeCompare(a.vu + a.d)).slice(0, MAX_ITEMS);
-  const out = { maj: now.toISOString(), sources: SOURCES.map(({ flux, ...s }) => ({ ...s, ...(etat[s.id] || {}) })), items };
+  const out = { maj: now.toISOString(), sources: SOURCES.map(({ flux, crossref, ...s }) => ({ ...s, ...(etat[s.id] || {}) })), items };
   writeFileSync(file, JSON.stringify(out));
   console.log(`${added} nouveaux articles, ${items.length} gardés.`);
   return true;
