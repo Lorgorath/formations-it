@@ -17,6 +17,7 @@ on:
         default: false
 permissions:
   contents: write
+  models: read      # free GitHub Models AI, used to sort the articles into categories
   pages: write
   id-token: write
 concurrency:
@@ -44,6 +45,7 @@ jobs:
         run: node scripts/actus.mjs
         env:
           FORCER: ${{ inputs.forcer }}
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Envoyer les notifications push
         if: env.PUSH_ON == 'true'
         run: npm install --no-save --no-package-lock web-push@3.6.7 && node scripts/push.mjs

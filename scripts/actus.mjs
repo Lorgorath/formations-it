@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { execFile } from "node:child_process";
+import { categorize } from "./categories.mjs";
 
 // ia = journal devoted to AI (every article kept); otherwise only articles that talk about AI.
 export const SOURCES = [
@@ -111,7 +112,15 @@ export async function run({ file = "actus.json", force = false, now = new Date()
   // Once a day, from 6 a.m. Paris time (the workflow runs every hour).
   const paris = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hour12: false }).format(d);
   const [nowDay, nowHour] = paris(now).split(", ");
-  if (!force && old.maj && (paris(new Date(old.maj)).split(", ")[0] === nowDay || +nowHour % 24 < 6)) { console.log("Déjà lu aujourd'hui (", old.maj, ") ou trop tôt : rien à faire."); return false; }
+  if (!force && old.maj && (paris(new Date(old.maj)).split(", ")[0] === nowDay || +nowHour % 24 < 6)) {
+    console.log("Déjà lu aujourd'hui (", old.maj, ") ou trop tôt : pas de nouvelle lecture des revues.");
+    // Still finish sorting the articles the AI has not classified yet (limit reached, AI unavailable…).
+    if (!old.items.some((x) => x.cm !== "ia")) return false;
+    const n = await categorize(old.items, old.sources || SOURCES);
+    if (!n && old.items.every((x) => x.c)) return false;
+    writeFileSync(file, JSON.stringify(old));
+    return true;
+  }
   const today = now.toISOString().slice(0, 10);
   const known = new Map(old.items.map((x) => [x.id, x]));
   const etat = {};
@@ -143,6 +152,7 @@ export async function run({ file = "actus.json", force = false, now = new Date()
   const limit = new Date(now - KEEP_DAYS * 864e5).toISOString().slice(0, 10);
   const items = [...known.values()].filter((x) => x.vu >= limit)
     .sort((a, b) => (b.vu + b.d).localeCompare(a.vu + a.d)).slice(0, MAX_ITEMS);
+  await categorize(items, SOURCES);
   const out = { maj: now.toISOString(), sources: SOURCES.map(({ flux, crossref, ...s }) => ({ ...s, ...(etat[s.id] || {}) })), items };
   writeFileSync(file, JSON.stringify(out));
   console.log(`${added} nouveaux articles, ${items.length} gardés.`);

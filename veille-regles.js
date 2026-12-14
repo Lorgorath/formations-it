@@ -1,13 +1,26 @@
 // Notification rules shared by the app page, its service worker and the GitHub robot (scripts/push.mjs).
 // Plain script: defines VR (window / service worker) and module.exports (Node).
 var VR = (function () {
-  var DEFAULTS = { off: [], kw: "", only: false, freq: "quotidien", heure: "08:00", jour: 1, calme: true, de: "22:00", a: "07:00", tz: "Europe/Paris" };
+  // Article categories (chosen by AI in the robot, keywords as a fallback). Order = display order.
+  var CATS = [
+    { id: "sciences", nom: "IA et sciences", ico: "🔬", d: "Découvertes en biologie, chimie, physique, climat, matériaux, astronomie… obtenues grâce à l’IA" },
+    { id: "modeles", nom: "Modèles et algorithmes", ico: "🧠", d: "Les progrès de l’IA elle-même : grands modèles de langage, architectures, apprentissage, efficacité, agents, théorie" },
+    { id: "sante", nom: "Santé et médecine", ico: "🏥", d: "Diagnostic, imagerie, essais cliniques, IA déployée à l’hôpital" },
+    { id: "robotique", nom: "Robotique", ico: "🤖", d: "Robots, drones, véhicules autonomes, IA incarnée" },
+    { id: "cyber", nom: "Cybersécurité et confiance", ico: "🛡️", d: "Attaques et défenses, vie privée, robustesse, explicabilité, sûreté de l’IA" },
+    { id: "industrie", nom: "Industrie et économie", ico: "🏭", d: "Énergie, finance, logistique, agriculture, transports, industrie" },
+    { id: "societe", nom: "Société et éthique", ico: "⚖️", d: "Biais, droit, éducation, travail, désinformation, gouvernance" },
+    { id: "autres", nom: "Autres", ico: "📄", d: "Articles qui n’entrent dans aucune catégorie" },
+  ];
+  var DEFAULTS = { off: [], cats: [], kw: "", only: false, freq: "quotidien", heure: "08:00", jour: 1, calme: true, de: "22:00", a: "07:00", tz: "Europe/Paris" };
   var fold = function (s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
   function prefs(p) { var o = {}, k; for (k in DEFAULTS) o[k] = DEFAULTS[k]; for (k in p || {}) if (p[k] !== undefined) o[k] = p[k]; return o; }
   function keywords(p) { return String(p.kw || "").split(/[,;\n]/).map(function (w) { return fold(w).trim(); }).filter(Boolean); }
   // Does an article interest this person?
   function match(item, p) {
     if ((p.off || []).indexOf(item.s) >= 0) return false;
+    var cats = p.cats || [];
+    if (cats.length && item.c && item.c.length && !item.c.some(function (c) { return cats.indexOf(c) >= 0; })) return false;
     var ks = keywords(p);
     if (!p.only || !ks.length) return true;
     var text = " " + fold(item.t + " " + item.r).replace(/[^a-z0-9]+/g, " ") + " ";
@@ -51,6 +64,6 @@ var VR = (function () {
       n: n,
     };
   }
-  return { DEFAULTS: DEFAULTS, prefs: prefs, match: match, keywords: keywords, clock: clock, quiet: quiet, due: due, pick: pick, message: message, fold: fold };
+  return { CATS: CATS, DEFAULTS: DEFAULTS, prefs: prefs, match: match, keywords: keywords, clock: clock, quiet: quiet, due: due, pick: pick, message: message, fold: fold };
 })();
 if (typeof module !== "undefined") module.exports = VR;
