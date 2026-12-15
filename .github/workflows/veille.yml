@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 * * * *"   # every hour: articles read once a day (from 6 a.m. Paris), notifications at the chosen time
+    - cron: "11,41 * * * *"   # twice an hour (GitHub sometimes skips runs): articles read once a day (from 6 a.m. Paris), notifications at the chosen time
   workflow_dispatch:
     inputs:
       forcer:
