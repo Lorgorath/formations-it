@@ -104,6 +104,10 @@ footer{color:var(--mut);font-size:14px}
 .fig svg .bx{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
 .fig svg .bxa{fill:var(--soft);stroke:var(--acc);stroke-width:2}
 .fig svg .ok{fill:var(--ok)}
+.fig svg .mua{fill:var(--mut)}
+.fig svg .okb{fill:color-mix(in srgb,var(--ok) 30%,var(--soft));stroke:var(--ok);stroke-width:1.5}
+.fig svg .acb{fill:color-mix(in srgb,var(--acc) 25%,var(--soft));stroke:var(--acc);stroke-width:1.5}
+.fig svg .nob{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
 .fig svg .li{fill:none;stroke:var(--mut);stroke-width:2}
 .fig svg .la{fill:none;stroke:var(--acc);stroke-width:2.5}
 .fig svg .lo{fill:none;stroke:var(--ok);stroke-width:2.5}
@@ -225,7 +229,7 @@ const pv=f.querySelector("[data-f='-1']"),nx=f.querySelector("[data-f='1']"),sp=
 if(pv)pv.disabled=k===0;if(nx)nx.disabled=k===n-1;if(sp)sp.textContent=(k+1)+" / "+n}
 function figs(){view.querySelectorAll(".fig[data-n]").forEach(f=>{if(!f.querySelector(".fnav"))f.insertAdjacentHTML("beforeend",'<div class="fnav"><button type="button" data-f="-1">◀ Retour</button><span></span><button type="button" class="main" data-f="1">Suite ▶</button></div>');figSet(f,0)});
 view.querySelectorAll(".fig .hot").forEach(h=>{h.setAttribute("tabindex","0");h.setAttribute("role","button");if(h.dataset.h)h.setAttribute("aria-label",h.dataset.h)})}
-function hot(h){const f=h.closest(".fig");f.querySelectorAll(".hot.on").forEach(x=>x.classList.remove("on"));h.classList.add("on");const o=f.querySelector(".out");if(o)o.innerHTML="<b>"+esc(h.dataset.h||"")+"</b> "+esc(h.dataset.t||"")}
+function hot(h){const f=h.closest(".fig");f.querySelectorAll(".hot.on").forEach(x=>x.classList.remove("on"));h.classList.add("on");const o=f.querySelector(".out"),hh=h.dataset.h||"",tt=h.dataset.t||"";if(o)o.innerHTML=tt.toLowerCase().startsWith(hh.toLowerCase().slice(0,8))?esc(tt):"<b>"+esc(hh)+"</b> "+esc(tt)}
 let PLAY=null;
 function casDraw(){const box=document.getElementById("cas");if(!box||!C[st.cur])return;const i=st.cur,s=Math.min(st.step[i]||0,C[i].s.length),x=C[i].s[s]&&C[i].s[s].x;if(!x)return;const key=i+"-"+s,N=x.e.length;
 if(!PLAY||PLAY.key!==key)PLAY={key,k:0,p:[]};
