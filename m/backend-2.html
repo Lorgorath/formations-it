@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Formation Backend, niveau 2</title>
+<meta name="claude:search" content="E-learning backend niveau 2 : cache HTTP, Cache-Control, ETag, cache-aside et Redis, invalidation, files de messages, consommateurs idempotents, modèle outbox, délais, nouvelles tentatives avec gigue, disjoncteur, pannes en cascade, processus sans état, pool de connexions, tests de charge, centiles et flame graphs, OAuth 2.0, PKCE, validation des JWT, autorisation par objet et rotation des secrets. Cinq capsules sourcées avec quiz et attestation.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--card:light-dark(#ffffff,#0c3344);--soft:light-dark(#eef8fb,#0a2b39);--mut:light-dark(#3b5866,#9cc2cf);--line:light-dark(#b9dbe6,#1d4a5c);--acc:#ff2e7e;--acc-ink:#ffffff;--ok:light-dark(#0a7a55,#4fd6a2);--ko:light-dark(#c0123f,#ff7aa3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+ul{margin:0 0 12px;padding-left:20px;max-width:68ch}
+li{margin:4px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+header p{color:var(--mut);margin:12px 0 0}
+.meter{min-width:260px}
+.meter b{font:700 40px/1 "Space Grotesk",sans-serif}
+.meter small{display:block;color:var(--mut);font-size:14px;margin-bottom:8px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+main .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+nav{display:grid;gap:8px;position:sticky;top:16px}
+nav button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;padding:12px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+nav button span{font-weight:600;line-height:1.3}
+nav button em{font-style:normal;font-size:13px;color:var(--mut);grid-column:1}
+nav button strong{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;padding:3px 8px;border-radius:20px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button.on em,nav button.on strong{color:var(--bg);border-color:var(--bg)}
+nav button.ok strong{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+nav button.cert{border-style:dashed}
+article{background:var(--card);border-radius:16px;padding:clamp(20px,3.5vw,40px);border:1px solid var(--line)}
+.kicker{color:var(--mut);font-size:14px;margin-bottom:8px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 26px}
+.steps button{flex:1 1 60px;min-height:44px;border:0;background:none;padding:0;display:grid;align-content:center;gap:6px;font-size:13px;color:var(--mut);text-align:left}
+.steps button::before{content:"";height:6px;border-radius:4px;background:var(--line)}
+.steps button.seen::before{background:var(--mut)}
+.steps button.on{color:var(--ink);font-weight:600}
+.steps button.on::before{background:var(--acc)}
+.key{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0;max-width:72ch}
+.key b{display:block;margin-bottom:4px}
+.case{border:1px dashed var(--mut);border-radius:12px;padding:16px 18px;margin:18px 0;max-width:72ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:16px 0}
+.grid2>div{background:var(--soft);border-radius:12px;padding:14px 16px}
+.grid2 h4{margin:0 0 6px;font:700 17px "Space Grotesk",sans-serif}
+.flow{display:grid;gap:8px;margin:16px 0;max-width:72ch}
+.flow div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;background:var(--soft);border-radius:10px;padding:10px 14px}
+.flow b{font-family:"Space Grotesk",sans-serif;color:var(--acc)}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--ink);background:none;font-weight:600}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.q{border-top:1px solid var(--line);padding:18px 0}
+.q h3{margin:0 0 12px;font-size:18px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.opts button.good{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.opts button.bad{border-color:var(--ko);box-shadow:inset 4px 0 0 var(--ko)}
+.opts button:disabled{cursor:default}
+.ex{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:15px}
+.ex b.g{color:var(--ok)}.ex b.k{color:var(--ko)}
+.score{font:700 22px "Space Grotesk",sans-serif;margin-top:10px}
+.cert-box{border:2px solid var(--ink);border-radius:14px;padding:clamp(20px,4vw,44px);margin-top:20px;text-align:center}
+.cert-box h2{margin:10px 0}
+.cert-box .who{font:700 clamp(24px,3.4vw,36px) "Space Grotesk",sans-serif;color:var(--acc);margin:14px 0}
+.field{display:grid;gap:6px;margin:16px 0;max-width:420px}
+.field input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.tbl td,.tbl th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:14px 0;max-width:80ch;white-space:pre}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:5px}
+pre code{background:none;padding:0}
+footer{color:var(--mut);font-size:14px}
+.src{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;max-width:80ch}
+.src b{font-family:"Space Grotesk",sans-serif;font-size:15px}
+.src ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.src a{color:var(--ink);text-underline-offset:3px;font-weight:600}
+.src a:hover{color:var(--acc)}
+.src .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:var(--soft);border:1px solid var(--line);margin-left:4px}
+.src .dom{color:var(--mut);font-size:13px}
+.src.plus{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}header .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.flow div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.fig{margin:20px 0;max-width:72ch;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px}
+.fig>b{display:block;font:700 15px "Space Grotesk",sans-serif;margin:0 0 8px}
+.fig svg{display:block;width:100%;max-width:520px;margin:0 auto;height:auto;font-family:Inter,system-ui,sans-serif}
+.fig svg text{fill:var(--ink);font-size:16px}
+.fig svg .mu{fill:var(--mut);font-size:14px}
+.fig svg .tt{font-weight:700;font-size:16px}
+.fig svg .ko{fill:var(--ko)}
+.fig svg .ac{fill:var(--acc)}
+.fig svg .bx{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+.fig svg .bxa{fill:var(--soft);stroke:var(--acc);stroke-width:2}
+.fig svg .ok{fill:var(--ok)}
+.fig svg .mua{fill:var(--mut)}
+.fig svg .okb{fill:color-mix(in srgb,var(--ok) 30%,var(--soft));stroke:var(--ok);stroke-width:1.5}
+.fig svg .acb{fill:color-mix(in srgb,var(--acc) 25%,var(--soft));stroke:var(--acc);stroke-width:1.5}
+.fig svg .nob{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+.fig svg .li{fill:none;stroke:var(--mut);stroke-width:2}
+.fig svg .la{fill:none;stroke:var(--acc);stroke-width:2.5}
+.fig svg .lo{fill:none;stroke:var(--ok);stroke-width:2.5}
+.fig svg .dash{stroke-dasharray:6 5}
+.fig svg .go{stroke-dasharray:6 6;animation:go 1.2s linear infinite}
+@keyframes go{to{stroke-dashoffset:-24}}
+.fig svg [data-k],.fig svg [data-x]{transition:opacity .35s}
+.fig svg .off{opacity:0}
+.fig .cap{min-height:3.2em;margin:10px 2px 0;font-size:15px}
+.fig .cap p{margin:0}
+.fig .cap p[data-c]{display:none}
+.fig .cap p.on{display:block}
+.fig .fnav{display:flex;gap:8px;align-items:center;margin-top:10px}
+.fig .fnav span{flex:1;white-space:nowrap;text-align:center;color:var(--mut);font-size:13px}
+.fig .fnav button{font:600 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.fig .fnav button.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.fig .fnav button:disabled{opacity:.4;cursor:default}
+.fig svg .hot{cursor:pointer;outline:none}
+.fig svg .hot:hover rect,.fig svg .hot:focus-visible rect{stroke:var(--acc);stroke-width:2.5}
+.fig svg .hot.on rect{stroke:var(--acc);stroke-width:3;fill:var(--card)}
+.fig .hint{color:var(--mut);font-size:13px;margin:6px 2px 0}
+.fig .out{margin:8px 2px 0;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px;min-height:2.6em}
+.cas{margin:22px 0;max-width:72ch;border:2px solid var(--acc);border-radius:16px;padding:16px 18px;background:var(--card)}
+.cas .ck{font:700 13px "Space Grotesk",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--acc)}
+.cas h4{margin:4px 0 8px;font:700 19px "Space Grotesk",sans-serif}
+.cas .ctx{color:var(--mut);margin:0 0 12px}
+.cas .cq{font-weight:600;margin:12px 0 8px}
+.cas .co{display:grid;gap:8px}
+.cas .co button{text-align:left;font:15px/1.4 Inter,system-ui,sans-serif;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.cas .co button:disabled{cursor:default}
+.cas .co button.good{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.cas .co button.bad{border-color:var(--ko);box-shadow:inset 4px 0 0 var(--ko)}
+.cas .fb{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft)}
+.cas .fb b.g{color:var(--ok)}.cas .fb b.k{color:var(--ko)}
+.cas .cdots{display:flex;gap:6px;margin:8px 0 0}
+.cas .cdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.cas .cdots i.g{background:var(--ok)}.cas .cdots i.k{background:var(--ko)}.cas .cdots i.c{outline:2px solid var(--acc);outline-offset:1px}
+.cas .cbtn{margin-top:12px;font:600 15px Inter,system-ui,sans-serif;padding:9px 16px;border-radius:10px;border:0;background:var(--acc);color:var(--acc-ink);cursor:pointer}
+.cas .cend{font:700 20px "Space Grotesk",sans-serif;margin:6px 0}
+@media(prefers-reduced-motion:reduce){.fig svg .go{animation:none}}
+.xp{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:20px;background:var(--acc);color:#fff;font:700 13px "Space Grotesk",sans-serif;vertical-align:middle}
+.pop{position:fixed;z-index:50;pointer-events:none;font:700 18px "Space Grotesk",sans-serif;color:var(--ok);text-shadow:0 1px 0 var(--bg);animation:pop 1.1s ease-out forwards}
+.pop.k{color:var(--ko)}
+@keyframes pop{0%{opacity:0;transform:translateY(6px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.1)}100%{opacity:0;transform:translateY(-46px) scale(1)}}
+.q.nope{animation:nope .35s}
+@keyframes nope{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.q.yes .opts button.good{animation:yes .5s}
+@keyframes yes{50%{transform:scale(1.03)}}
+.win{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:51;background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:16px 22px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25);animation:winin .4s ease-out;max-width:90vw}
+.win b{display:block;font:700 22px "Space Grotesk",sans-serif}
+.win span{color:var(--mut)}
+@keyframes winin{from{opacity:0;transform:translate(-50%,-12px) scale(.9)}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:49}
+@media(prefers-reduced-motion:reduce){.pop,.q.nope,.q.yes .opts button.good,.win{animation:none}.pop{opacity:0}
+*{transition:none!important;scroll-behavior:auto!important}}
+.pre{margin:0 0 18px;max-width:72ch;border-left:4px solid var(--acc);background:var(--soft);border-radius:0 12px 12px 0;padding:12px 16px}
+.pre b{display:block;font:700 15px "Space Grotesk",sans-serif;margin-bottom:4px}
+.pre ul{margin:4px 0 0;padding-left:20px}.pre li{margin:3px 0}
+.myth{margin:18px 0;max-width:72ch;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:6px 16px}
+.myth .mi{padding:10px 0;border-bottom:1px dashed var(--line)}.myth .mi:last-child{border-bottom:0}
+.myth p{margin:2px 0}.myth .mf{color:var(--ko);font-weight:700}.myth .mv{color:var(--ok);font-weight:700}
+details.deep{margin:18px 0;max-width:72ch;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+details.deep>summary{cursor:pointer;list-style:none;padding:14px 16px;font:700 16px "Space Grotesk",sans-serif;display:flex;gap:10px;align-items:center}
+details.deep>summary::-webkit-details-marker{display:none}
+details.deep>summary::after{content:"＋";margin-left:auto;color:var(--acc);font-size:20px}
+details.deep[open]>summary::after{content:"−"}
+details.deep>summary small{display:block;font:400 13px Inter,system-ui,sans-serif;color:var(--mut)}
+details.deep>.db{padding:0 16px 14px;border-top:1px solid var(--line)}
+details.deep .src{margin-top:12px}
+.gl{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:help;text-decoration:underline dotted var(--acc) 2px;text-underline-offset:3px}
+#glp{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;width:min(560px,calc(100vw - 24px));background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+#glp h4{margin:0 30px 2px 0;font:700 18px "Space Grotesk",sans-serif}#glp .gx{color:var(--mut);font-size:14px;margin:0 0 6px}
+#glp p{margin:6px 0}#glp .ge{color:var(--mut);font-size:15px}
+#glp .gc{position:absolute;top:8px;right:10px;background:none;border:0;font-size:22px;color:var(--mut);cursor:pointer}
+.fig .wk{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:15px}
+.fig .wk.off{display:none}.fig .wk.now{border-color:var(--acc)}
+.fig .wk code,.fig .wk pre{font:14px/1.45 ui-monospace,Consolas,monospace}.fig .wk pre{margin:6px 0 0;white-space:pre-wrap;word-break:break-word}
+.fig .wk b{font-family:"Space Grotesk",sans-serif}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#dff1f7;--ink:#06222e;--card:#ffffff;--soft:#eef8fb;--mut:#3b5866;--line:#b9dbe6;--ok:#0a7a55;--ko:#c0123f}@media (prefers-color-scheme:dark){:root{--bg:#06222e;--ink:#dff1f7;--card:#0c3344;--soft:#0a2b39;--mut:#9cc2cf;--line:#1d4a5c;--ok:#4fd6a2;--ko:#ff7aa3}}:root[data-theme=light]{--bg:#dff1f7;--ink:#06222e;--card:#ffffff;--soft:#eef8fb;--mut:#3b5866;--line:#b9dbe6;--ok:#0a7a55;--ko:#c0123f}:root[data-theme=dark]{--bg:#06222e;--ink:#dff1f7;--card:#0c3344;--soft:#0a2b39;--mut:#9cc2cf;--line:#1d4a5c;--ok:#4fd6a2;--ko:#ff7aa3}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Le Backend, niveau 2</h1>
+      <p>5 capsules de 15 à 20 minutes, chacune suivie d’un quiz corrigé. Ce parcours prolonge « Les bases du Backend » : il aborde ce qui fait tenir une application en production, sous la charge et face aux pannes. Faites d’abord le premier niveau. Obtenez au moins 3 bonnes réponses sur 4 à chaque quiz pour débloquer votre attestation.</p>
+    </div>
+    <div class="meter" aria-live="polite">
+      <small>Votre progression</small>
+      <b id="pct">0 %</b>
+      <div class="bar"><i id="pbar" style="width:0"></i></div>
+      <small id="pdet" style="margin-top:8px"></small>
+    </div>
+  </div>
+</header>
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <nav id="menu" aria-label="Capsules"></nav>
+    <article id="view" aria-live="polite"></article>
+  </div>
+</main>
+<footer class="band" style="padding-top:0">
+  <div class="wrap">Formation à visée pédagogique ; les définitions et recommandations viennent des sources indiquées sous chaque écran. Votre progression est gardée dans ce navigateur seulement.</div>
+</footer>
+<script>
+{
+const C=[{"t":"Mettre en cache","d":16,"obj":["Piloter le cache HTTP avec Cache-Control et ETag","Mettre en place un cache applicatif (cache-aside)","Choisir une stratégie d’invalidation"],"s":[{"h":"Le cache HTTP","b":"<p>Le moyen le plus efficace d’alléger un serveur est de ne pas lui redemander ce qu’il a déjà donné. Le cache <button type=\"button\" class=\"gl\" data-g=\"116\">HTTP</button> (navigateur, CDN, proxy) est piloté par les en-têtes de réponse :</p>\n<table class=\"tbl\"><thead><tr><th>En-tête</th><th>Effet</th><th>Usage</th></tr></thead><tbody>\n<tr><td><code>Cache-Control: max-age=31536000, immutable</code></td><td>gardé un an sans redemander</td><td>fichiers dont le nom change à chaque version (<code>app.3f9a2c.js</code>)</td></tr>\n<tr><td><code>Cache-Control: no-cache</code></td><td>gardé, mais revérifié à chaque fois</td><td>pages <button type=\"button\" class=\"gl\" data-g=\"100\">HTML</button></td></tr>\n<tr><td><code>Cache-Control: no-store</code></td><td>jamais gardé</td><td>données personnelles, réponses sensibles</td></tr>\n<tr><td><code>Cache-Control: private</code></td><td>navigateur seulement, pas de cache partagé</td><td>contenu propre à un utilisateur</td></tr></tbody></table>\n<div class=\"key\"><b>La revalidation</b>Avec un <code>ETag</code> (empreinte de la version), le navigateur demande « as-tu changé depuis cette version ? ». Si non, le serveur répond <code>304 Not Modified</code>, sans renvoyer le contenu.</div>","r":[{"t":"MDN : le cache HTTP","u":"https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/Caching","k":"doc"},{"t":"MDN : l’en-tête Cache-Control","u":"https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Headers/Cache-Control","k":"doc"},{"t":"MDN : l’en-tête ETag","u":"https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Headers/ETag","k":"doc"},{"t":"RFC 9111 : HTTP Caching (IETF)","u":"https://www.rfc-editor.org/rfc/rfc9111","k":"norme"}]},{"h":"Le cache applicatif","b":"<p>Pour les données coûteuses à calculer ou à lire (catalogue, configuration, résultats de requêtes lourdes), l’application garde des copies dans un cache en mémoire comme <strong>Redis</strong>. Le modèle le plus courant est le <strong>cache-aside</strong> :</p>\n<div class=\"grid2\"><div><h4>Lecture</h4>1. Chercher dans le cache.<br>2. Trouvé : le renvoyer.<br>3. Absent : lire la base, ranger le résultat dans le cache avec une durée de vie, le renvoyer.</div><div><h4>Écriture</h4>Mettre à jour la base, puis <strong>supprimer</strong> l’entrée du cache (plutôt que la réécrire) : la prochaine lecture rechargera la bonne valeur.</div></div>\n<div class=\"key\"><b>À retenir</b>Le cache est une copie : la base reste la source de vérité. L’application doit continuer à fonctionner, plus lentement, si le cache est vide ou indisponible.</div>","r":[{"t":"Microsoft Azure Architecture : le modèle cache-aside","u":"https://learn.microsoft.com/fr-fr/azure/architecture/patterns/cache-aside","k":"guide officiel"},{"t":"Redis : premiers pas","u":"https://redis.io/docs/latest/develop/get-started/","k":"doc"},{"t":"Microsoft Azure Architecture : bonnes pratiques de mise en cache","u":"https://learn.microsoft.com/fr-fr/azure/architecture/best-practices/caching","k":"guide officiel"}]},{"h":"Invalidation et effet de meute","b":"<p>« Il n’y a que deux choses difficiles en informatique : l’invalidation de cache et nommer les choses », dit un adage célèbre attribué à Phil Karlton. Trois stratégies, souvent combinées :</p>\n<table class=\"tbl\"><tbody><tr><td><strong>Durée de vie (<button type=\"button\" class=\"gl\" data-g=\"165\">TTL</button>)</strong></td><td>simple ; on accepte des données vieilles de quelques secondes ou minutes</td></tr>\n<tr><td><strong>Suppression à l’écriture</strong></td><td>données fraîches, mais il faut penser à toutes les écritures</td></tr>\n<tr><td><strong>Clé versionnée</strong></td><td><code>catalogue:v42</code> : changer de version rend l’ancienne inutile, sans rien supprimer</td></tr></tbody></table>\n<div class=\"case\"><p><strong>L’effet de meute.</strong> Une entrée très demandée expire : des centaines de requêtes simultanées la trouvent absente et interrogent toutes la base en même temps. Remèdes : un seul processus recalcule pendant que les autres attendent (verrou), des durées de vie légèrement aléatoires, ou un rafraîchissement avant expiration.</p></div>","r":[{"t":"AWS : bonnes pratiques de mise en cache","u":"https://aws.amazon.com/caching/best-practices/","k":"guide officiel"},{"t":"Microsoft Azure Architecture : bonnes pratiques de mise en cache","u":"https://learn.microsoft.com/fr-fr/azure/architecture/best-practices/caching","k":"guide officiel"},{"t":"Martin Fowler : Two Hard Things","u":"https://martinfowler.com/bliki/TwoHardThings.html","k":"article"}]}],"plus":[{"t":"MDN : le cache HTTP","u":"https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/Caching","k":"doc"},{"t":"Microsoft Azure Architecture : le modèle cache-aside","u":"https://learn.microsoft.com/fr-fr/azure/architecture/patterns/cache-aside","k":"guide officiel"},{"t":"AWS : bonnes pratiques de mise en cache","u":"https://aws.amazon.com/caching/best-practices/","k":"guide officiel"}],"q":[{"q":"Quel en-tête interdit tout stockage d’une réponse sensible ?","o":["Cache-Control: no-cache","Cache-Control: no-store","Cache-Control: public"],"a":1,"e":"no-cache autorise le stockage avec revérification ; no-store l’interdit."},{"q":"Que renvoie le serveur si la version demandée (ETag) n’a pas changé ?","o":["200 avec tout le contenu","304 Not Modified, sans le contenu","404"],"a":1,"e":"Le navigateur réutilise sa copie : on économise la bande passante."},{"q":"Dans le modèle cache-aside, que faire du cache après une écriture en base ?","o":["Rien","Supprimer l’entrée concernée","Vider tout le cache"],"a":1,"e":"La prochaine lecture rechargera la valeur à jour depuis la base."},{"q":"Une entrée très demandée expire et la base est submergée. Comment s’appelle ce phénomène ?","o":["L’effet de meute","Une injection SQL","Une fuite mémoire"],"a":0,"e":"On l’évite avec un verrou de recalcul ou des durées de vie légèrement aléatoires."}]},{"t":"Traitements asynchrones et files de messages","d":15,"obj":["Savoir quand sortir un traitement de la requête","Comprendre les garanties de livraison d’une file","Écrire des consommateurs idempotents et utiliser le modèle outbox"],"s":[{"h":"Sortir le travail lent de la requête","b":"<p>Envoyer un e-mail, générer un PDF, redimensionner une image, appeler une IA : ces tâches prennent des secondes. Les faire pendant la requête fait attendre l’utilisateur et bloque des ressources du serveur.</p>\n<div class=\"grid2\"><div><h4>Le principe</h4>La requête dépose un <strong>message</strong> dans une file (« commande 5531 à facturer ») et répond tout de suite. Des <strong>travailleurs</strong> (workers) lisent la file et font le travail.</div><div><h4>Les bénéfices</h4>Réponse rapide ; pics absorbés (la file grossit puis se vide) ; travailleurs ajoutés ou retirés selon la charge ; une panne d’un service tiers ne bloque pas les utilisateurs.</div></div>\n<div class=\"key\"><b>Outils courants</b>RabbitMQ, Apache Kafka, les files des fournisseurs cloud, ou une simple table de travaux en base pour les petits volumes.</div>","r":[{"t":"Microsoft Azure Architecture : lissage de charge par file d’attente","u":"https://learn.microsoft.com/fr-fr/azure/architecture/patterns/queue-based-load-leveling","k":"guide officiel"},{"t":"Microsoft Azure Architecture : consommateurs concurrents","u":"https://learn.microsoft.com/fr-fr/azure/architecture/patterns/competing-consumers","k":"guide officiel"},{"t":"RabbitMQ : tutoriels officiels","u":"https://www.rabbitmq.com/tutorials","k":"cours"}]},{"h":"Au moins une fois","b":"<p>Une file fiable garantit en général une livraison <strong>au moins une fois</strong> : le message n’est retiré qu’après l’accusé de réception du travailleur. S’il plante avant, le message est redonné… parfois à un autre travailleur, alors que le premier avait déjà presque tout fait.</p>\n<div class=\"case\"><p><strong>Conséquence.</strong> Un même message peut être traité deux fois. Le consommateur doit donc être <strong>idempotent</strong> : le refaire ne change rien. Par exemple, avant d’envoyer la facture 5531, vérifier dans la base qu’elle n’a pas déjà été envoyée, et enregistrer l’envoi dans la même <button type=\"button\" class=\"gl\" data-g=\"207\">transaction</button> que le traitement.</p></div>\n<div class=\"grid2\"><div><h4>Les messages empoisonnés</h4>Un message qui fait planter le travailleur à chaque essai bloquerait la file : après quelques échecs, on le range dans une file à part (« dead letter queue ») pour l’examiner.</div><div><h4>L’ordre</h4>Avec plusieurs travailleurs, l’ordre de traitement n’est pas garanti. Si l’ordre compte, il faut le prévoir explicitement.</div></div>","r":[{"t":"RabbitMQ : fiabilité et accusés de réception","u":"https://www.rabbitmq.com/docs/reliability","k":"doc"},{"t":"Apache Kafka : documentation","u":"https://kafka.apache.org/documentation/","k":"doc"},{"t":"Microsoft Azure Architecture : consommateurs concurrents","u":"https://learn.microsoft.com/fr-fr/azure/architecture/patterns/competing-consumers","k":"guide officiel"}]},{"h":"Le modèle outbox","b":"<p>Problème classique : enregistrer une commande en base <strong>et</strong> publier le message « commande créée ». Si la base réussit et que la publication échoue, le message est perdu. Dans l’autre ordre, on publie une commande qui n’existe pas.</p>\n<div class=\"grid2\"><div><h4>La solution</h4>Dans la <strong>même <button type=\"button\" class=\"gl\" data-g=\"207\">transaction</button></strong> que la commande, on écrit le message dans une table <code>outbox</code>. Les deux existent, ou aucun.</div><div><h4>La publication</h4>Un processus séparé lit la table outbox, publie les messages dans la file, puis les marque comme envoyés. En cas de panne, il reprend où il en était.</div></div>\n<div class=\"key\"><b>Effet</b>Le message peut être publié deux fois (si le processus plante entre la publication et le marquage), jamais zéro : on retrouve « au moins une fois », d’où l’importance des consommateurs idempotents.</div>","r":[{"t":"microservices.io : le modèle « transactional outbox »","u":"https://microservices.io/patterns/data/transactional-outbox.html","k":"article"},{"t":"RabbitMQ : fiabilité et accusés de réception","u":"https://www.rabbitmq.com/docs/reliability","k":"doc"}]}],"plus":[{"t":"RabbitMQ : tutoriels officiels","u":"https://www.rabbitmq.com/tutorials","k":"cours"},{"t":"microservices.io : le modèle « transactional outbox »","u":"https://microservices.io/patterns/data/transactional-outbox.html","k":"article"},{"t":"Microsoft Azure Architecture : lissage de charge par file d’attente","u":"https://learn.microsoft.com/fr-fr/azure/architecture/patterns/queue-based-load-leveling","k":"guide officiel"}],"q":[{"q":"Pourquoi envoyer un e-mail via une file plutôt que pendant la requête ?","o":["Pour qu’il arrive plus vite","Pour répondre tout de suite à l’utilisateur et absorber les pics","Parce que c’est obligatoire"],"a":1,"e":"Le travail lent est fait par des travailleurs, en arrière-plan."},{"q":"Une file garantit une livraison « au moins une fois ». Qu’en déduire ?","o":["Chaque message est traité exactement une fois","Un message peut être traité deux fois : le consommateur doit être idempotent","Les messages peuvent être perdus"],"a":1,"e":"Refaire le traitement ne doit rien changer."},{"q":"Où va un message qui fait échouer le travailleur à chaque essai ?","o":["Il est supprimé sans trace","Dans une file à part (dead letter queue) pour examen","Il est renvoyé à l’utilisateur"],"a":1,"e":"Il ne bloque plus la file et reste disponible pour l’analyse."},{"q":"Que garantit le modèle outbox ?","o":["Que le message est publié exactement une fois","Que la donnée et le message à publier sont enregistrés ensemble, dans la même transaction","Que la file ne tombe jamais en panne"],"a":1,"e":"Un processus séparé publie ensuite les messages de la table outbox."}]},{"t":"Résister aux pannes","d":15,"obj":["Fixer des délais d’attente partout","Réessayer sans aggraver la panne","Comprendre le disjoncteur et les pannes en cascade"],"s":[{"h":"Toujours un délai d’attente","b":"<p>Chaque appel à un autre système (base, <button type=\"button\" class=\"gl\" data-g=\"114\">API</button>, service de paiement) peut rester bloqué. Sans délai d’attente (« timeout »), le fil d’exécution attend indéfiniment ; quand tous les fils attendent, l’application ne répond plus à personne, alors qu’elle n’est pas « en panne ».</p>\n<div class=\"grid2\"><div><h4>Règle</h4>Un délai sur chaque appel réseau : connexion et lecture. Choisi d’après les mesures, par exemple un peu au-dessus du temps de réponse au 99e centile du service appelé.</div><div><h4>Le budget</h4>Si la requête de l’utilisateur doit répondre en 2 secondes, les appels qu’elle fait doivent tenir ensemble dans ce budget : inutile d’attendre 30 secondes un service secondaire.</div></div>\n<div class=\"key\"><b>Repère</b>Les bibliothèques ont souvent des délais par défaut très longs, voire infinis. Ne jamais compter sur la valeur par défaut.</div>","r":[{"t":"AWS Builders’ Library : délais, nouvelles tentatives et gigue","u":"https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/","k":"article"},{"t":"Google SRE Book : éviter les pannes en cascade","u":"https://sre.google/sre-book/addressing-cascading-failures/","k":"cours"}]},{"h":"Réessayer intelligemment","b":"<p>Beaucoup d’erreurs sont passagères (coupure réseau, service redémarré) : un nouvel essai réussit. Mais des milliers de clients qui réessaient tous immédiatement achèvent un service déjà en difficulté.</p>\n<table class=\"tbl\"><tbody><tr><td><strong>Attente croissante</strong></td><td>1 s, puis 2, 4, 8… (« exponential backoff »)</td></tr>\n<tr><td><strong>Gigue</strong></td><td>une part de hasard dans chaque attente, pour que les clients ne réessaient pas tous au même instant</td></tr>\n<tr><td><strong>Nombre limité</strong></td><td>3 essais par exemple, puis abandon avec une erreur claire</td></tr>\n<tr><td><strong>Seulement si c’est sûr</strong></td><td>erreurs passagères (503, délai dépassé) et opérations idempotentes ; jamais sur un 400 ou un paiement sans clé d’idempotence</td></tr></tbody></table>\n<div class=\"key\"><b>Piège</b>Réessayer à chaque couche (le navigateur, l’<button type=\"button\" class=\"gl\" data-g=\"114\">API</button>, le service, la base) multiplie les essais : 3 × 3 × 3 = 27 requêtes pour une seule action. On réessaie à un seul niveau.</div>","r":[{"t":"Microsoft Azure Architecture : le modèle de nouvelle tentative","u":"https://learn.microsoft.com/fr-fr/azure/architecture/patterns/retry","k":"guide officiel"},{"t":"AWS Builders’ Library : délais, nouvelles tentatives et gigue","u":"https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/","k":"article"}]},{"h":"Le disjoncteur et les pannes en cascade","b":"<p>Une <strong>panne en cascade</strong> : un service ralentit, ses appelants accumulent les requêtes en attente, ralentissent à leur tour, et la panne se propage à tout le système.</p>\n<div class=\"grid2\"><div><h4>Le disjoncteur</h4>Comme au tableau électrique : après trop d’échecs vers un service, il « saute » et les appels échouent immédiatement, sans attendre. Après un délai, il laisse passer quelques essais ; s’ils réussissent, il se referme.</div><div><h4>La dégradation gracieuse</h4>Quand une <button type=\"button\" class=\"gl\" data-g=\"125\">dépendance</button> secondaire est coupée, on rend un service réduit : recommandations absentes, prix en cache, message « disponibilité à confirmer », plutôt qu’une page d’erreur.</div></div>\n<div class=\"key\"><b>Délester</b>Sous une charge excessive, mieux vaut refuser vite une partie des requêtes (503 ou 429) que les servir toutes lentement et s’effondrer.</div>","r":[{"t":"Microsoft Azure Architecture : le disjoncteur (circuit breaker)","u":"https://learn.microsoft.com/fr-fr/azure/architecture/patterns/circuit-breaker","k":"guide officiel"},{"t":"Martin Fowler : Circuit Breaker","u":"https://martinfowler.com/bliki/CircuitBreaker.html","k":"article"},{"t":"Google SRE Book : éviter les pannes en cascade","u":"https://sre.google/sre-book/addressing-cascading-failures/","k":"cours"},{"t":"Google SRE Book : gérer la surcharge","u":"https://sre.google/sre-book/handling-overload/","k":"cours"}]}],"plus":[{"t":"AWS Builders’ Library : délais, nouvelles tentatives et gigue","u":"https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/","k":"article"},{"t":"Google SRE Book : éviter les pannes en cascade","u":"https://sre.google/sre-book/addressing-cascading-failures/","k":"cours"},{"t":"Martin Fowler : Circuit Breaker","u":"https://martinfowler.com/bliki/CircuitBreaker.html","k":"article"}],"q":[{"q":"Pourquoi fixer un délai d’attente sur chaque appel réseau ?","o":["Pour accélérer le réseau","Pour éviter que des fils bloqués indéfiniment rendent l’application muette","Pour économiser de la mémoire disque"],"a":1,"e":"Sans délai, un service lent bloque peu à peu tous les fils d’exécution."},{"q":"À quoi sert la gigue dans les nouvelles tentatives ?","o":["À chiffrer les requêtes","À éviter que tous les clients réessaient au même instant","À réduire la taille des réponses"],"a":1,"e":"Les essais sont étalés dans le temps."},{"q":"Faut-il réessayer une requête qui a reçu une erreur 400 ?","o":["Oui, plusieurs fois","Non : la requête est invalide, un nouvel essai donnera la même erreur","Oui, avec une gigue"],"a":1,"e":"On réessaie les erreurs passagères, pas les erreurs du client."},{"q":"Que fait un disjoncteur ouvert ?","o":["Il fait échouer immédiatement les appels vers le service en difficulté","Il double le nombre d’essais","Il redémarre le serveur"],"a":0,"e":"Il protège l’appelant et laisse le service se rétablir."}]},{"t":"Tenir la charge","d":15,"obj":["Concevoir des processus sans état pour monter en charge","Dimensionner les connexions à la base","Mesurer avec des centiles, des tests de charge et des profils"],"s":[{"h":"Monter en charge horizontalement","b":"<p>Deux façons d’absorber plus de trafic :</p>\n<div class=\"grid2\"><div><h4>Verticalement</h4>Une machine plus puissante. Simple, mais limité, coûteux, et toujours un point unique de panne.</div><div><h4>Horizontalement</h4>Plusieurs copies de l’application derrière un répartiteur de charge. Il suffit d’en ajouter… à condition que l’application soit <strong>sans état</strong>.</div></div>\n<p>Sans état veut dire : aucune information propre à un utilisateur gardée dans la mémoire ou sur le disque d’une copie entre deux requêtes. Sessions, fichiers envoyés, caches partagés vont dans une base, un stockage objet ou Redis. Ainsi, n’importe quelle copie peut servir n’importe quelle requête, et on peut en arrêter une sans perte.</p>\n<div class=\"key\"><b>Le goulet suivant</b>Une fois l’application multipliée, c’est souvent la <button type=\"button\" class=\"gl\" data-g=\"200\">base de données</button> qui sature : cache, <button type=\"button\" class=\"gl\" data-g=\"208\">index</button>, réplicas en lecture deviennent les leviers.</div>","r":[{"t":"Twelve-Factor : VI. Processus","u":"https://12factor.net/fr/processes","k":"guide officiel"},{"t":"Google SRE Book : gérer la surcharge","u":"https://sre.google/sre-book/handling-overload/","k":"cours"}]},{"h":"Les connexions à la base","b":"<p>Ouvrir une connexion à une base coûte cher (réseau, <button type=\"button\" class=\"gl\" data-g=\"179\">authentification</button>, mémoire côté serveur). Les applications utilisent un <strong>pool</strong> : un ensemble de connexions ouvertes une fois et réutilisées.</p>\n<div class=\"case\"><p><strong>Le calcul qui surprend.</strong> 20 copies de l’application × un pool de 20 connexions = 400 connexions ouvertes vers la base. PostgreSQL consacre un processus à chaque connexion ; au-delà de quelques centaines, la mémoire et les performances en souffrent.</p></div>\n<div class=\"grid2\"><div><h4>Réglages</h4>Des pools modestes par copie, un délai pour obtenir une connexion, et une surveillance du nombre de connexions.</div><div><h4>Un regroupeur</h4>PgBouncer se place entre les applications et PostgreSQL et partage un petit nombre de vraies connexions entre de nombreux clients.</div></div>","r":[{"t":"PgBouncer : regroupement de connexions pour PostgreSQL","u":"https://www.pgbouncer.org/","k":"doc"},{"t":"PostgreSQL : comment une connexion est établie","u":"https://www.postgresql.org/docs/current/connect-estab.html","k":"doc"},{"t":"Twelve-Factor : VI. Processus","u":"https://12factor.net/fr/processes","k":"guide officiel"}]},{"h":"Mesurer avant d’optimiser","b":"<table class=\"tbl\"><thead><tr><th>Outil</th><th>Question</th></tr></thead><tbody>\n<tr><td><strong>Centiles</strong> (p50, p95, p99)</td><td>Combien de temps attendent les utilisateurs les plus mal servis ? La moyenne cache les requêtes lentes : un p99 de 4 s veut dire qu’une requête sur cent prend plus de 4 s.</td></tr>\n<tr><td><strong>Test de charge</strong> (k6…)</td><td>Jusqu’où tient l’application, et qu’est-ce qui cède en premier ? On simule des parcours réalistes, en augmentant progressivement.</td></tr>\n<tr><td><strong>Profilage</strong> (flame graphs)</td><td>Où le temps est-il passé dans le code ? Une flame graph montre d’un coup d’œil les fonctions qui consomment le plus.</td></tr></tbody></table>\n<div class=\"key\"><b>Méthode</b>Mesurer, trouver le principal goulet, le corriger, remesurer. Optimiser au jugé fait souvent gagner quelques millisecondes là où la requête <button type=\"button\" class=\"gl\" data-g=\"205\">SQL</button> sans <button type=\"button\" class=\"gl\" data-g=\"208\">index</button> en coûte des centaines.</div>","r":[{"t":"Grafana k6 : tests de charge","u":"https://grafana.com/docs/k6/latest/","k":"doc"},{"t":"Brendan Gregg : les flame graphs","u":"https://www.brendangregg.com/flamegraphs.html","k":"article"},{"t":"Google SRE Book : gérer la surcharge","u":"https://sre.google/sre-book/handling-overload/","k":"cours"}]}],"plus":[{"t":"Grafana k6 : tests de charge","u":"https://grafana.com/docs/k6/latest/","k":"doc"},{"t":"PgBouncer : regroupement de connexions pour PostgreSQL","u":"https://www.pgbouncer.org/","k":"doc"},{"t":"Google SRE Book : gérer la surcharge","u":"https://sre.google/sre-book/handling-overload/","k":"cours"}],"q":[{"q":"Quelle condition permet d’ajouter simplement des copies d’une application ?","o":["Qu’elle soit écrite en Java","Qu’elle soit sans état : rien de propre à un utilisateur gardé dans la mémoire d’une copie","Qu’elle utilise un seul serveur"],"a":1,"e":"N’importe quelle copie peut alors servir n’importe quelle requête."},{"q":"20 copies avec un pool de 20 connexions chacune : combien de connexions vers la base ?","o":["20","40","400"],"a":2,"e":"D’où l’intérêt de petits pools ou d’un regroupeur comme PgBouncer."},{"q":"Pourquoi suivre le p99 plutôt que la moyenne ?","o":["Il est plus facile à calculer","Il montre l’attente des utilisateurs les plus mal servis, que la moyenne cache","Il est toujours plus bas"],"a":1,"e":"Une moyenne correcte peut cacher beaucoup de requêtes très lentes."},{"q":"Que montre une flame graph ?","o":["La température des serveurs","Les fonctions du code qui consomment le plus de temps","Les erreurs de connexion"],"a":1,"e":"C’est un outil de profilage."}]},{"t":"Authentification déléguée et autorisation","d":16,"obj":["Comprendre le flux OAuth 2.0 avec code d’autorisation et PKCE","Valider correctement un jeton JWT","Contrôler l’accès objet par objet et faire tourner les secrets"],"s":[{"h":"OAuth 2.0 : le bon flux","b":"<p><button type=\"button\" class=\"gl\" data-g=\"190\">OAuth 2.0</button> permet à une application d’agir pour le compte d’un utilisateur sans connaître son mot de passe ; <button type=\"button\" class=\"gl\" data-g=\"191\">OpenID Connect</button> y ajoute l’identité (« qui est connecté »). Le flux recommandé aujourd’hui est le <strong>code d’<button type=\"button\" class=\"gl\" data-g=\"180\">autorisation</button> avec PKCE</strong> :</p>\n<div class=\"grid2\"><div><h4>1. Redirection</h4>L’application envoie l’utilisateur chez le fournisseur d’identité, avec un défi (« code_challenge ») dérivé d’un <button type=\"button\" class=\"gl\" data-g=\"123\">secret</button> qu’elle garde.</div><div><h4>2. Connexion</h4>L’utilisateur s’authentifie chez le fournisseur (avec <button type=\"button\" class=\"gl\" data-g=\"181\">MFA</button>) et consent.</div></div>\n<div class=\"grid2\"><div><h4>3. Code</h4>Le fournisseur renvoie un code à usage unique vers l’adresse de retour déclarée.</div><div><h4>4. Échange</h4>L’application échange le code contre des <button type=\"button\" class=\"gl\" data-g=\"192\">jetons</button> en prouvant qu’elle détient le secret du début (« code_verifier »). Un code intercepté ne sert donc à rien.</div></div>\n<div class=\"key\"><b>Bonnes pratiques actuelles (RFC 9700)</b>Le flux « mot de passe » (l’application recueille le mot de passe) ne doit plus être utilisé ; le flux implicite est déconseillé ; PKCE est obligatoire pour les applications publiques (mobiles, pages web).</div>","r":[{"t":"OAuth.net : OAuth 2.0","u":"https://oauth.net/2/","k":"guide officiel"},{"t":"RFC 6749 : OAuth 2.0 (IETF)","u":"https://www.rfc-editor.org/rfc/rfc6749","k":"norme"},{"t":"RFC 7636 : PKCE (IETF)","u":"https://www.rfc-editor.org/rfc/rfc7636","k":"norme"},{"t":"RFC 9700 : bonnes pratiques de sécurité OAuth 2.0 (IETF)","u":"https://www.rfc-editor.org/rfc/rfc9700","k":"norme"}]},{"h":"Valider un JWT","b":"<p>Un JWT n’est fiable que si le serveur le vérifie entièrement, à chaque requête :</p>\n<table class=\"tbl\"><tbody><tr><td><strong>Signature</strong></td><td>avec la clé attendue et un algorithme imposé par le serveur, jamais celui annoncé par le <button type=\"button\" class=\"gl\" data-g=\"192\">jeton</button> (l’en-tête <code>alg: none</code> a servi à des attaques)</td></tr>\n<tr><td><strong>Émetteur</strong> (<code>iss</code>)</td><td>le fournisseur d’identité attendu</td></tr>\n<tr><td><strong>Audience</strong> (<code>aud</code>)</td><td>cette <button type=\"button\" class=\"gl\" data-g=\"114\">API</button> ; un jeton émis pour une autre application doit être refusé</td></tr>\n<tr><td><strong>Dates</strong> (<code>exp</code>, <code>nbf</code>)</td><td>jeton ni expiré ni pas encore valable</td></tr></tbody></table>\n<div class=\"key\"><b>À savoir</b>Le contenu d’un JWT signé est seulement encodé, pas chiffré : n’importe qui peut le lire. Aucune donnée secrète dedans. Utiliser une bibliothèque reconnue plutôt que de décoder soi-même.</div>","r":[{"t":"RFC 8725 : bonnes pratiques pour les JWT (IETF)","u":"https://www.rfc-editor.org/rfc/rfc8725","k":"norme"},{"t":"OWASP : les jetons JWT","u":"https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html","k":"guide officiel"}]},{"h":"Autoriser objet par objet, et faire tourner les secrets","b":"<p>Un <button type=\"button\" class=\"gl\" data-g=\"192\">jeton</button> valide dit <em>qui</em> appelle. Reste à vérifier, pour chaque ressource demandée, qu’elle lui est accessible : c’est la première faille des <button type=\"button\" class=\"gl\" data-g=\"114\">API</button> selon l’<button type=\"button\" class=\"gl\" data-g=\"122\">OWASP</button> (contrôle d’accès au niveau des objets).</p>\n<div class=\"case\"><p><strong>Le bon réflexe.</strong> Ne jamais charger un objet par son seul identifiant reçu dans l’URL. Écrire la requête avec le propriétaire : <code>SELECT … FROM factures WHERE id = $1 AND client_id = $2</code>, où <code>$2</code> vient du jeton, pas de la requête.</p></div>\n<div class=\"grid2\"><div><h4>Rotation des secrets</h4>Clés d’API, mots de passe de base, clés de signature : avec une date d’expiration, et un changement possible sans interruption (deux clés valides pendant la transition).</div><div><h4>En cas de fuite</h4>Révoquer immédiatement, remplacer, puis rechercher les usages anormaux dans les journaux. Supprimer le <button type=\"button\" class=\"gl\" data-g=\"123\">secret</button> de l’historique <button type=\"button\" class=\"gl\" data-g=\"133\">Git</button> ne suffit pas : il a pu être copié.</div></div>","r":[{"t":"OWASP API Security Top 10 (2023) : contrôle d’accès au niveau des objets","u":"https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/","k":"guide officiel"},{"t":"OWASP : gestion des secrets","u":"https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html","k":"guide officiel"},{"t":"Microsoft Azure Architecture : le modèle de limitation de débit","u":"https://learn.microsoft.com/fr-fr/azure/architecture/patterns/rate-limiting-pattern","k":"guide officiel"}]}],"plus":[{"t":"OAuth.net : OAuth 2.0","u":"https://oauth.net/2/","k":"guide officiel"},{"t":"RFC 9700 : bonnes pratiques de sécurité OAuth 2.0 (IETF)","u":"https://www.rfc-editor.org/rfc/rfc9700","k":"norme"},{"t":"OWASP : les jetons JWT","u":"https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html","k":"guide officiel"}],"q":[{"q":"Quel flux OAuth est recommandé pour une application mobile ?","o":["Le flux « mot de passe »","Le code d’autorisation avec PKCE","Le flux implicite"],"a":1,"e":"PKCE est obligatoire pour les applications publiques selon la RFC 9700."},{"q":"Qu’apporte PKCE ?","o":["Il chiffre le mot de passe","Un code d’autorisation intercepté devient inutilisable sans le secret initial","Il remplace la double authentification"],"a":1,"e":"Seule l’application qui a créé le défi peut échanger le code."},{"q":"Un JWT valide émis pour une autre application arrive sur votre API. Que faire ?","o":["L’accepter, la signature est bonne","Le refuser : l’audience (aud) ne correspond pas","Le transmettre à l’autre application"],"a":1,"e":"On vérifie signature, émetteur, audience et dates."},{"q":"Comment éviter qu’un client lise la facture d’un autre en changeant l’identifiant dans l’URL ?","o":["Cacher l’identifiant","Filtrer la requête par le propriétaire tiré du jeton","Utiliser POST au lieu de GET"],"a":1,"e":"Chaque accès à un objet vérifie qu’il appartient à l’appelant."}]}];
+const GL={"100":{"n":"HTML","l":"HyperText Markup Language","d":"Langage qui décrit la structure et le sens du contenu d’une page : titres, paragraphes, liens, formulaires.","e":"<button>Envoyer</button> crée un vrai bouton, utilisable au clavier."},"114":{"n":"API","l":"Application Programming Interface","d":"Porte d’entrée qu’un logiciel offre à d’autres logiciels, avec des règles précises pour demander et recevoir des données.","e":"L’outil de tickets crée automatiquement un ticket via l’API de la supervision."},"116":{"n":"HTTP","l":"HyperText Transfer Protocol","d":"Protocole de communication du web : le client envoie une requête, le serveur renvoie une réponse avec un code de statut.","e":"Le navigateur demande une page, le serveur répond 200 et le contenu."},"122":{"n":"OWASP","l":"Open Worldwide Application Security Project","d":"Communauté ouverte qui publie des références de sécurité applicative, dont le célèbre Top 10 des risques.","e":"Le contrôle d’accès défaillant est en tête du Top 10 OWASP 2025."},"123":{"n":"Secret","l":"","d":"Information qui donne un accès : mot de passe, clé d’API, jeton, certificat privé. Elle ne doit jamais être dans le code.","e":"Une clé d’API rangée dans un gestionnaire de secrets et injectée au démarrage."},"125":{"n":"Dépendance","l":"paquet, bibliothèque","d":"Code écrit par d’autres et réutilisé dans un projet. Il faut le mettre à jour et vérifier qu’il existe vraiment.","e":"Une IA propose un paquet au nom plausible… qui n’existe pas, ou qu’un attaquant a publié."},"133":{"n":"Git","l":"","d":"Logiciel de gestion de versions : il garde tout l’historique du code et permet de travailler à plusieurs.","e":"Revenir à la version d’hier après une modification ratée."},"165":{"n":"TTL","l":"Time To Live","d":"Durée pendant laquelle une réponse DNS est gardée en cache.","e":"Baisser le TTL à 5 minutes la veille d’une migration pour basculer vite."},"179":{"n":"Authentification","l":"","d":"Prouver qu’on est bien la personne qu’on prétend être.","e":"Saisir son mot de passe puis valider sur son téléphone."},"180":{"n":"Autorisation","l":"","d":"Décider ce qu’une personne authentifiée a le droit de faire.","e":"Le comptable peut voir les factures, pas les fiches de paie."},"181":{"n":"MFA","l":"authentification multifacteur","d":"Authentification qui combine au moins deux facteurs de natures différentes : ce que je sais, ce que je possède, ce que je suis.","e":"Mot de passe + validation dans une application sur le téléphone."},"190":{"n":"OAuth 2.0","l":"","d":"Protocole qui permet d’autoriser une application à agir pour vous sur un autre service, sans lui donner votre mot de passe.","e":"« Autoriser cette application à lire votre agenda Google »."},"191":{"n":"OpenID Connect","l":"OIDC","d":"Couche d’identité ajoutée à OAuth 2.0 : elle dit qui est l’utilisateur. Base du « Se connecter avec… ».","e":"« Se connecter avec Microsoft » sur une application web."},"192":{"n":"Jeton","l":"token d’accès","d":"Preuve numérique temporaire délivrée après authentification, présentée ensuite à chaque demande à la place du mot de passe.","e":"Un jeton valable une heure permet à l’application mobile d’appeler l’API."},"200":{"n":"Base de données","l":"","d":"Ensemble organisé de données, géré par un logiciel qui garantit leur cohérence, leur partage et leur protection.","e":"La base de l’outil de tickets : clients, contrats, tickets, techniciens."},"205":{"n":"SQL","l":"Structured Query Language","d":"Langage standard pour interroger et modifier une base de données relationnelle.","e":"SELECT nom FROM clients WHERE ville = 'Lyon';"},"207":{"n":"Transaction","l":"","d":"Groupe d’opérations qui réussissent toutes ou sont toutes annulées.","e":"Débiter un compte et en créditer un autre : jamais l’un sans l’autre."},"208":{"n":"Index","l":"","d":"Structure qui permet de retrouver vite des lignes sans parcourir toute la table, comme l’index d’un livre.","e":"Un index sur le numéro de ticket rend la recherche instantanée."}};
+const NAME="Le Backend, niveau 2";
+const KEY="elearning-backend-2-v1";
+const SHIFT=null;
+let st={cur:0,step:{},ans:{},cas:{},name:""};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")st={...st,...s}}catch(e){}
+if(SHIFT&&(st.v||1)<SHIFT.v){const mv=o=>{const r={};for(const k in o){const[x,y]=String(k).split("-");const n=+x>=SHIFT.from?+x+SHIFT.by:+x;r[y===undefined?n:n+"-"+y]=o[k]}return r};st.ans=mv(st.ans||{});st.step=mv(st.step||{});if(st.cur>=SHIFT.from)st.cur+=SHIFT.by}
+if(SHIFT)st.v=SHIFT.v;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const score=i=>C[i].q.reduce((n,q,j)=>n+(st.ans[i+"-"+j]===q.a?1:0),0);
+const answered=i=>C[i].q.every((q,j)=>st.ans[i+"-"+j]!==undefined);
+const passed=i=>answered(i)&&score(i)>=3;
+const CERT=C.length;
+// Game layer: XP, combos, confetti. Same XP rule as the mobile app.
+const xpOf=()=>{let x=0;C.forEach((c,i)=>{x+=10*score(i);if(passed(i))x+=50});if(C.every((c,i)=>passed(i)))x+=200;return x+casXp()};
+const calm=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return true}})();
+function pop(el,txt,bad){if(!el)return;const r=el.getBoundingClientRect(),d=document.createElement("div");d.className="pop"+(bad?" k":"");d.textContent=txt;d.style.left=Math.min(innerWidth-140,r.right-110)+"px";d.style.top=(r.top-6)+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}
+function win(title,sub){const d=document.createElement("div");d.className="win";d.setAttribute("role","status");d.innerHTML="<b>"+esc(title)+"</b><span>"+esc(sub)+"</span>";document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function confetti(big){if(calm)return;const c=document.createElement("canvas");c.id="confetti";document.body.appendChild(c);const x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight;const cols=["#ff2e7e","#4fd6a2","#ffd23f","#3fa9ff","#ffffff"];
+const P=Array.from({length:big?220:120},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:Math.random()*7+4,r:Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+let t0=performance.now();const step=t=>{const k=(t-t0)/1000;x.clearRect(0,0,W,H);for(const p of P){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-k/2.2);x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}k<2.2?requestAnimationFrame(step):c.remove()};requestAnimationFrame(step)}
+function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+function afterAnswer(i,j,k,was){const ok=C[i].q[j].a===k;st.combo=ok?(st.combo||0)+1:0;save();
+const q=document.getElementById("q"+i+"-"+j+"-"+k),box=q&&q.closest(".q");
+if(ok){pop(q,st.combo>=2?"+10 XP · "+st.combo+" d’affilée":"+10 XP");box&&box.classList.add("yes");buzz(25)}else{pop(q,"Raté !",true);box&&box.classList.add("nope");buzz([40,40,40])}
+if(!was&&passed(i)){const perfect=score(i)===4,all=C.every((c,n)=>passed(n));setTimeout(()=>{confetti(all);buzz([60,40,120]);win(all?"Parcours terminé !":perfect?"Sans faute !":"Capsule validée !",all?"+50 XP et +200 XP de fin de parcours. Votre attestation est prête.":"+50 XP"+(perfect?" · 4 bonnes réponses sur 4":""))},350)}}
+const menu=document.getElementById("menu"),view=document.getElementById("view");
+// Diagrams (step by step, or tap a part to read about it) and practical cases (5 XP per good choice, best run kept).
+function casXp(){return Object.values(st.cas||{}).reduce((n,v)=>n+(+v||0),0)*5}
+function figSet(f,k){const n=+f.dataset.n;k=Math.max(0,Math.min(n-1,k));f.dataset.at=k;
+f.querySelectorAll(".wk[data-k]").forEach(e=>{e.classList.toggle("off",+e.dataset.k>k);e.classList.toggle("now",+e.dataset.k===k)});f.querySelectorAll("svg [data-k],svg [data-x]").forEach(e=>e.classList.toggle("off",(e.dataset.k!==undefined&&+e.dataset.k>k)||(e.dataset.x!==undefined&&k>=+e.dataset.x)));
+f.querySelectorAll(".cap p[data-c]").forEach(p=>p.classList.toggle("on",+p.dataset.c===k));
+const pv=f.querySelector("[data-f='-1']"),nx=f.querySelector("[data-f='1']"),sp=f.querySelector(".fnav span");
+if(pv)pv.disabled=k===0;if(nx)nx.disabled=k===n-1;if(sp)sp.textContent=(k+1)+" / "+n}
+function figs(){view.querySelectorAll(".fig[data-n]").forEach(f=>{if(!f.querySelector(".fnav"))f.insertAdjacentHTML("beforeend",'<div class="fnav"><button type="button" data-f="-1">◀ Retour</button><span></span><button type="button" class="main" data-f="1">Suite ▶</button></div>');figSet(f,0)});
+view.querySelectorAll(".fig .hot").forEach(h=>{h.setAttribute("tabindex","0");h.setAttribute("role","button");if(h.dataset.h)h.setAttribute("aria-label",h.dataset.h)})}
+function hot(h){const f=h.closest(".fig");f.querySelectorAll(".hot.on").forEach(x=>x.classList.remove("on"));h.classList.add("on");const o=f.querySelector(".out"),hh=h.dataset.h||"",tt=h.dataset.t||"";if(o)o.innerHTML=tt.toLowerCase().startsWith(hh.toLowerCase().slice(0,8))?esc(tt):"<b>"+esc(hh)+"</b> "+esc(tt)}
+function glShow(id){const x=GL[id];if(!x)return;let p=document.getElementById("glp");if(!p){p=document.createElement("div");p.id="glp";p.setAttribute("role","dialog");p.setAttribute("aria-live","polite");document.body.appendChild(p);p.addEventListener("click",e=>{if(e.target.closest(".gc"))p.hidden=true})}
+p.innerHTML=`<button class="gc" type="button" aria-label="Fermer">×</button><h4>📖 ${esc(x.n)}</h4>${x.l?`<p class="gx">${esc(x.l)}</p>`:""}<p>${esc(x.d)}</p>${x.e?`<p class="ge"><b>Exemple :</b> ${esc(x.e)}</p>`:""}`;p.hidden=false;p.querySelector(".gc").focus()}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const p=document.getElementById("glp");if(p)p.hidden=true}});
+let PLAY=null;
+function casDraw(){const box=document.getElementById("cas");if(!box||!C[st.cur])return;const i=st.cur,s=Math.min(st.step[i]||0,C[i].s.length),x=C[i].s[s]&&C[i].s[s].x;if(!x)return;const key=i+"-"+s,N=x.e.length;
+if(!PLAY||PLAY.key!==key)PLAY={key,k:0,p:[]};
+let h='<div class="ck">🎮 Cas pratique · à vous de jouer</div><h4>'+x.t+'</h4><p class="ctx">'+x.c+'</p>';
+h+='<div class="cdots" aria-hidden="true">'+x.e.map((e,j)=>'<i class="'+(PLAY.p[j]===undefined?"":e.o[PLAY.p[j]].ok?"g":"k")+(j===PLAY.k?" c":"")+'"></i>').join("")+'</div>';
+if(PLAY.k<N){const e=x.e[PLAY.k],a=PLAY.p[PLAY.k];
+h+='<p class="cq">'+(PLAY.k+1)+'/'+N+' · '+e.q+'</p><div class="co">'+e.o.map((o,k)=>'<button type="button" data-co="'+k+'" '+(a!==undefined?"disabled":"")+' class="'+(a!==undefined&&o.ok?"good":"")+(a===k&&!o.ok?" bad":"")+'">'+o.t+'</button>').join("")+'</div>';
+if(a!==undefined)h+='<div class="fb" role="status">'+(x.e[PLAY.k].o[a].ok?'<b class="g">Bon réflexe.</b> ':'<b class="k">Pas idéal.</b> ')+e.o[a].f+'</div><button type="button" class="cbtn" data-cn="1">'+(PLAY.k<N-1?"Suite de l’histoire ▶":"Voir le bilan")+'</button>';
+}else{const g=PLAY.p.filter((a,j)=>x.e[j].o[a].ok).length,best=(st.cas||{})[key]||0;
+h+='<div class="cend">'+g+' bon'+(g>1?"s":"")+' choix sur '+N+'</div><p>'+(g===N?x.w:"Relisez les explications, puis rejouez pour viser le sans-faute.")+'</p>'+(PLAY.gain?'<p><span class="xp" style="margin:0">+'+PLAY.gain+' XP</span></p>':best===N?'':'<p style="color:var(--mut)">Meilleur score gardé : '+best+'/'+N+'. Chaque bon choix de plus rapporte 5 XP.</p>')+'<button type="button" class="cbtn" data-cr="1">Rejouer</button>';}
+box.innerHTML=h}
+function casClick(b){const i=st.cur,s=Math.min(st.step[i]||0,C[i].s.length),x=C[i].s[s].x;
+if(b.dataset.co!==undefined){const k=+b.dataset.co;PLAY.p[PLAY.k]=k;casDraw();const ok=x.e[PLAY.k].o[k].ok,el=document.querySelector('#cas [data-co="'+k+'"]');ok?(pop(el,"Bien vu"),buzz(25)):(pop(el,"Aïe",true),buzz([40,40,40]));return}
+if(b.dataset.cn!==undefined){PLAY.k++;if(PLAY.k>=x.e.length){const g=PLAY.p.filter((a,j)=>x.e[j].o[a].ok).length,best=(st.cas||{})[PLAY.key]||0;PLAY.gain=0;if(g>best){st.cas={...(st.cas||{}),[PLAY.key]:g};PLAY.gain=(g-best)*5;save();progress()}if(g===x.e.length){confetti(false);buzz([60,40,120])}}casDraw();document.getElementById("cas").scrollIntoView({block:"nearest",behavior:calm?"auto":"smooth"});return}
+if(b.dataset.cr!==undefined){PLAY={key:PLAY.key,k:0,p:[]};casDraw()}}
+
+function progress(){
+  const n=C.filter((c,i)=>passed(i)).length;
+  const pct=Math.round(n/C.length*100);
+  document.getElementById("pct").textContent=pct+" %";
+  document.getElementById("pbar").style.width=pct+"%";
+  document.getElementById("pdet").innerHTML=esc(n+(n>1?" capsules validées":" capsule validée")+" sur "+C.length)+'<span class="xp">'+xpOf()+' XP</span>';
+  return n;
+}
+function drawMenu(){
+  menu.innerHTML=C.map((c,i)=>{
+    const lab=passed(i)?"validée":answered(i)?score(i)+"/4":c.d+" min";
+    return `<button id="m${i}" data-i="${i}" class="${st.cur===i?"on":""} ${passed(i)?"ok":""}"><span>${i+1}. ${c.t}</span><em>${c.obj[0]}</em><strong>${lab}</strong></button>`}).join("")
+   +`<button id="m${CERT}" data-i="${CERT}" class="cert ${st.cur===CERT?"on":""} ${progress()===C.length?"ok":""}"><span>Attestation</span><em>Après les ${C.length} quiz</em><strong>${progress()===C.length?"prête":"verrouillée"}</strong></button>`;
+}
+const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}};
+const refs=(l,title,cls)=>l&&l.length?`<div class="${cls}"><b>${title}</b><ul>${l.map(x=>`<li><a href="${x.u}" target="_blank" rel="noopener noreferrer">${x.t}</a> <span class="tag">${x.k}</span> <span class="dom">${dom(x.u)}</span></li>`).join("")}</ul></div>`:"";
+function drawCapsule(i){
+  const c=C[i],n=c.s.length,s=Math.min(st.step[i]||0,n);
+  const tabs=[...c.s.map(x=>x.h),"Quiz"];
+  let body;
+  if(s<n){
+    body=(s===0?`<div class="key"><b>Objectifs de la capsule</b>${c.obj.join(" · ")}</div>`+(c.pre&&c.pre.length?`<div class="pre"><b>📌 Ce qu’il faut savoir avant</b><ul>${c.pre.map(p=>"<li>"+p+"</li>").join("")}</ul></div>`:""):"")+`<h3 style="font-size:22px;margin-top:0">${c.s[s].h}</h3>`+c.s[s].b+(c.s[s].m?`<div class="myth">${c.s[s].m.map(x=>`<div class="mi"><p><span class="mf">❌ On croit souvent :</span> ${x[0]}</p><p><span class="mv">✅ En réalité :</span> ${x[1]}</p></div>`).join("")}</div>`:"")+(c.s[s].d||[]).map(d=>`<details class="deep"><summary><span>🔍</span><span>En détail : ${d.t}<small>${d.s||"Pour comprendre plus finement. Facultatif."}</small></span></summary><div class="db">${d.b}${refs(d.r,"Sources du détail","src")}</div></details>`).join("")+(c.s[s].x?`<div class="cas" id="cas"></div>`:"")+refs(c.s[s].r,"Sources de cet écran","src")+(s===n-1?refs(c.plus,"Pour aller plus loin : vidéos, podcasts, cours","src plus"):"");
+  }else{
+    body=`<h3 style="font-size:22px;margin-top:0">Quiz : ${c.t.toLowerCase()}</h3><p>Une seule réponse par question. La correction s’affiche tout de suite. Il faut 3 bonnes réponses sur 4 pour valider.</p>`+
+    c.q.map((q,j)=>{
+      const a=st.ans[i+"-"+j],done=a!==undefined;
+      return `<div class="q"><h3>${j+1}. ${q.q}</h3><div class="opts">${q.o.map((o,k)=>`<button id="q${i}-${j}-${k}" data-q="${j}" data-k="${k}" ${done?"disabled":""} class="${done&&k===q.a?"good":""} ${done&&k===a&&a!==q.a?"bad":""}">${o}</button>`).join("")}</div>${done?`<div class="ex"><b class="${a===q.a?"g":"k"}">${a===q.a?"Bonne réponse.":"Pas tout à fait."}</b> ${q.e}</div>`:""}</div>`}).join("")+
+    (answered(i)?`<div class="score">${score(i)}/4 · ${passed(i)?"capsule validée":"pas encore validée"}</div>${passed(i)?"":`<button class="btn" id="retry" style="margin-top:10px">Recommencer le quiz</button>`}`:"");
+  }
+  view.innerHTML=`<div class="kicker">Capsule ${i+1} sur ${C.length} · environ ${c.d} minutes</div><h2>${c.t}</h2>
+  <div class="steps" role="tablist">${tabs.map((t,k)=>`<button id="s${k}" data-s="${k}" role="tab" aria-selected="${k===s}" class="${k===s?"on":""} ${k<s?"seen":""}">${t}</button>`).join("")}</div>
+  ${body}
+  <div class="nav2"><button class="btn" id="prev" ${i===0&&s===0?"disabled":""}>Précédent</button>
+  <button class="btn main" id="next">${s<n-1?"Suivant":s===n-1?"Passer au quiz":i<C.length-1?"Capsule suivante":"Voir l’attestation"}</button></div>`;
+}
+function drawCert(){
+  const ok=progress()===C.length;
+  const d=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+  const tot=C.reduce((n,c,i)=>n+score(i),0);
+  view.innerHTML=`<div class="kicker">Fin du parcours</div><h2>Attestation de suivi</h2>`+(ok?
+  `<p>Bravo, les ${C.length} capsules sont validées. Saisissez votre nom pour compléter l’attestation.</p>
+  <div class="field"><label for="nm">Nom et prénom</label><input id="nm" value="${esc(st.name)}" autocomplete="name"></div>
+  <div class="cert-box"><div class="kicker">Attestation de suivi</div><h2>${NAME}</h2><div class="who" id="who">${esc(st.name)||"Votre nom"}</div>
+  <p style="margin:0 auto 8px">a suivi les ${C.length} capsules de la formation et réussi les quiz avec <strong>${tot} bonnes réponses sur ${C.length*4}</strong>.</p><p style="margin:0 auto;color:var(--mut)">Le ${d}</p></div>
+  <div class="nav2"><button class="btn" id="reset">Recommencer le parcours</button><button class="btn main" id="copy">Copier l’attestation</button></div><p id="cmsg" style="margin-top:10px;color:var(--mut)"></p>`
+  :`<p>L’attestation se débloque quand chaque quiz est réussi avec au moins 3 bonnes réponses sur 4.</p><table class="tbl"><thead><tr><th>Capsule</th><th>Résultat</th></tr></thead><tbody>${C.map((c,i)=>`<tr><td>${i+1}. ${c.t}</td><td>${passed(i)?"validée ("+score(i)+"/4)":answered(i)?score(i)+"/4, à refaire":"à faire"}</td></tr>`).join("")}</tbody></table>
+  <div class="nav2"><button class="btn main" id="first">Reprendre là où il reste à faire</button></div>`);
+}
+function draw(){
+  drawMenu();const gp=document.getElementById("glp");if(gp)gp.hidden=true;
+  st.cur===CERT?drawCert():(drawCapsule(st.cur),figs(),casDraw());
+  const h=st.cur===CERT?"attestation":"capsule-"+(st.cur+1);
+  if(location.hash!=="#"+h)history.replaceState(null,"","#"+h);
+  save();
+}
+function go(i,step){st.cur=i;if(step!==undefined&&i<CERT)st.step[i]=step;draw();view.scrollIntoView({block:"start",behavior:"smooth"})}
+function fromHash(){
+  const h=location.hash.slice(1);
+  if(h==="attestation")st.cur=CERT;
+  else{const m=h.match(/^capsule-(\d)$/);if(m&&+m[1]>=1&&+m[1]<=C.length)st.cur=+m[1]-1}
+}
+menu.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)go(+b.dataset.i)});
+view.addEventListener("click",e=>{
+  const g=e.target.closest(".gl");if(g){glShow(g.dataset.g);return}
+  const hs=e.target.closest(".fig .hot");if(hs){hot(hs);return}
+  const b=e.target.closest("button");if(!b)return;
+  const i=st.cur;
+  if(b.dataset.f!==undefined){const f=b.closest(".fig");figSet(f,+f.dataset.at+ +b.dataset.f);return}
+  if(b.closest("#cas")){casClick(b);return}
+  if(b.dataset.s!==undefined){st.step[i]=+b.dataset.s;draw();return}
+  if(b.dataset.q!==undefined){const was=passed(i),j=+b.dataset.q,k=+b.dataset.k;st.ans[i+"-"+j]=k;draw();try{afterAnswer(i,j,k,was)}catch(e){}return}
+  if(b.id==="retry"){C[i].q.forEach((q,j)=>delete st.ans[i+"-"+j]);draw();return}
+  if(b.id==="next"){const n=C[i].s.length,s=st.step[i]||0;s<n?go(i,s+1):go(i+1,0);return}
+  if(b.id==="prev"){const s=st.step[i]||0;s>0?go(i,s-1):i===CERT?go(C.length-1,C[C.length-1].s.length):go(i-1,C[i-1].s.length);return}
+  if(b.id==="first"){const k=C.findIndex((c,j)=>!passed(j));go(k<0?CERT:k);return}
+  if(b.id==="reset"){st={cur:0,step:{},ans:{},cas:{},name:st.name};PLAY=null;draw();return}
+  if(b.id==="copy"){
+    const tot=C.reduce((n,c,j)=>n+score(j),0);
+    const txt=`Attestation de suivi : ${NAME}\n${st.name||"(nom)"} a suivi les ${C.length} capsules et réussi les quiz (${tot}/${C.length*4}).\nLe ${new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}.`;
+    const m=document.getElementById("cmsg");
+    navigator.clipboard.writeText(txt).then(()=>m.textContent="Attestation copiée.",()=>m.textContent="La copie a été refusée par le navigateur.");
+  }
+});
+view.addEventListener("input",e=>{if(e.target.id==="nm"){st.name=e.target.value;document.getElementById("who").textContent=st.name||"Votre nom";save()}});
+view.addEventListener("keydown",e=>{const h=e.target.closest&&e.target.closest(".fig .hot");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();hot(h)}});
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input"))return;
+  if(e.key==="ArrowRight")document.getElementById("next")?.click();
+  if(e.key==="ArrowLeft")document.getElementById("prev")?.click();
+});
+window.addEventListener("hashchange",()=>{fromHash();draw()});
+window.claude?.hot?.snapshot?.(()=>st);
+const start=d=>{if(d&&d.ans)st={...st,...d};fromHash();draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

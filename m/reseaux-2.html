@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Formation Réseaux, niveau 2</title>
+<meta name="claude:search" content="E-learning réseaux niveau 2 : tables de routage, OSPF, BGP, systèmes autonomes et RPKI, VLAN 802.1Q, trunks et Spanning Tree, cloisonnement, résolution DNS récursive, TTL, DNSSEC, DNS sur TLS et HTTPS, VPN IPsec et WireGuard, ZTNA, MTU et MSS, capture avec Wireshark et tcpdump, QUIC et HTTP/3, anycast et répartition de charge. Cinq capsules sourcées avec quiz et attestation.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--card:light-dark(#ffffff,#0c3344);--soft:light-dark(#eef8fb,#0a2b39);--mut:light-dark(#3b5866,#9cc2cf);--line:light-dark(#b9dbe6,#1d4a5c);--acc:#ff2e7e;--acc-ink:#ffffff;--ok:light-dark(#0a7a55,#4fd6a2);--ko:light-dark(#c0123f,#ff7aa3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+ul{margin:0 0 12px;padding-left:20px;max-width:68ch}
+li{margin:4px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+header p{color:var(--mut);margin:12px 0 0}
+.meter{min-width:260px}
+.meter b{font:700 40px/1 "Space Grotesk",sans-serif}
+.meter small{display:block;color:var(--mut);font-size:14px;margin-bottom:8px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+main .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+nav{display:grid;gap:8px;position:sticky;top:16px}
+nav button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;padding:12px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+nav button span{font-weight:600;line-height:1.3}
+nav button em{font-style:normal;font-size:13px;color:var(--mut);grid-column:1}
+nav button strong{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;padding:3px 8px;border-radius:20px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button.on em,nav button.on strong{color:var(--bg);border-color:var(--bg)}
+nav button.ok strong{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+nav button.cert{border-style:dashed}
+article{background:var(--card);border-radius:16px;padding:clamp(20px,3.5vw,40px);border:1px solid var(--line)}
+.kicker{color:var(--mut);font-size:14px;margin-bottom:8px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 26px}
+.steps button{flex:1 1 60px;min-height:44px;border:0;background:none;padding:0;display:grid;align-content:center;gap:6px;font-size:13px;color:var(--mut);text-align:left}
+.steps button::before{content:"";height:6px;border-radius:4px;background:var(--line)}
+.steps button.seen::before{background:var(--mut)}
+.steps button.on{color:var(--ink);font-weight:600}
+.steps button.on::before{background:var(--acc)}
+.key{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0;max-width:72ch}
+.key b{display:block;margin-bottom:4px}
+.case{border:1px dashed var(--mut);border-radius:12px;padding:16px 18px;margin:18px 0;max-width:72ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:16px 0}
+.grid2>div{background:var(--soft);border-radius:12px;padding:14px 16px}
+.grid2 h4{margin:0 0 6px;font:700 17px "Space Grotesk",sans-serif}
+.flow{display:grid;gap:8px;margin:16px 0;max-width:72ch}
+.flow div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;background:var(--soft);border-radius:10px;padding:10px 14px}
+.flow b{font-family:"Space Grotesk",sans-serif;color:var(--acc)}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--ink);background:none;font-weight:600}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.q{border-top:1px solid var(--line);padding:18px 0}
+.q h3{margin:0 0 12px;font-size:18px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.opts button.good{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.opts button.bad{border-color:var(--ko);box-shadow:inset 4px 0 0 var(--ko)}
+.opts button:disabled{cursor:default}
+.ex{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:15px}
+.ex b.g{color:var(--ok)}.ex b.k{color:var(--ko)}
+.score{font:700 22px "Space Grotesk",sans-serif;margin-top:10px}
+.cert-box{border:2px solid var(--ink);border-radius:14px;padding:clamp(20px,4vw,44px);margin-top:20px;text-align:center}
+.cert-box h2{margin:10px 0}
+.cert-box .who{font:700 clamp(24px,3.4vw,36px) "Space Grotesk",sans-serif;color:var(--acc);margin:14px 0}
+.field{display:grid;gap:6px;margin:16px 0;max-width:420px}
+.field input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.tbl td,.tbl th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:14px 0;max-width:80ch;white-space:pre}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:5px}
+pre code{background:none;padding:0}
+footer{color:var(--mut);font-size:14px}
+.src{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;max-width:80ch}
+.src b{font-family:"Space Grotesk",sans-serif;font-size:15px}
+.src ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.src a{color:var(--ink);text-underline-offset:3px;font-weight:600}
+.src a:hover{color:var(--acc)}
+.src .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:var(--soft);border:1px solid var(--line);margin-left:4px}
+.src .dom{color:var(--mut);font-size:13px}
+.src.plus{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}header .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.flow div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.fig{margin:20px 0;max-width:72ch;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px}
+.fig>b{display:block;font:700 15px "Space Grotesk",sans-serif;margin:0 0 8px}
+.fig svg{display:block;width:100%;max-width:520px;margin:0 auto;height:auto;font-family:Inter,system-ui,sans-serif}
+.fig svg text{fill:var(--ink);font-size:16px}
+.fig svg .mu{fill:var(--mut);font-size:14px}
+.fig svg .tt{font-weight:700;font-size:16px}
+.fig svg .ko{fill:var(--ko)}
+.fig svg .ac{fill:var(--acc)}
+.fig svg .bx{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+.fig svg .bxa{fill:var(--soft);stroke:var(--acc);stroke-width:2}
+.fig svg .ok{fill:var(--ok)}
+.fig svg .mua{fill:var(--mut)}
+.fig svg .okb{fill:color-mix(in srgb,var(--ok) 30%,var(--soft));stroke:var(--ok);stroke-width:1.5}
+.fig svg .acb{fill:color-mix(in srgb,var(--acc) 25%,var(--soft));stroke:var(--acc);stroke-width:1.5}
+.fig svg .nob{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+.fig svg .li{fill:none;stroke:var(--mut);stroke-width:2}
+.fig svg .la{fill:none;stroke:var(--acc);stroke-width:2.5}
+.fig svg .lo{fill:none;stroke:var(--ok);stroke-width:2.5}
+.fig svg .dash{stroke-dasharray:6 5}
+.fig svg .go{stroke-dasharray:6 6;animation:go 1.2s linear infinite}
+@keyframes go{to{stroke-dashoffset:-24}}
+.fig svg [data-k],.fig svg [data-x]{transition:opacity .35s}
+.fig svg .off{opacity:0}
+.fig .cap{min-height:3.2em;margin:10px 2px 0;font-size:15px}
+.fig .cap p{margin:0}
+.fig .cap p[data-c]{display:none}
+.fig .cap p.on{display:block}
+.fig .fnav{display:flex;gap:8px;align-items:center;margin-top:10px}
+.fig .fnav span{flex:1;white-space:nowrap;text-align:center;color:var(--mut);font-size:13px}
+.fig .fnav button{font:600 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.fig .fnav button.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.fig .fnav button:disabled{opacity:.4;cursor:default}
+.fig svg .hot{cursor:pointer;outline:none}
+.fig svg .hot:hover rect,.fig svg .hot:focus-visible rect{stroke:var(--acc);stroke-width:2.5}
+.fig svg .hot.on rect{stroke:var(--acc);stroke-width:3;fill:var(--card)}
+.fig .hint{color:var(--mut);font-size:13px;margin:6px 2px 0}
+.fig .out{margin:8px 2px 0;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px;min-height:2.6em}
+.cas{margin:22px 0;max-width:72ch;border:2px solid var(--acc);border-radius:16px;padding:16px 18px;background:var(--card)}
+.cas .ck{font:700 13px "Space Grotesk",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--acc)}
+.cas h4{margin:4px 0 8px;font:700 19px "Space Grotesk",sans-serif}
+.cas .ctx{color:var(--mut);margin:0 0 12px}
+.cas .cq{font-weight:600;margin:12px 0 8px}
+.cas .co{display:grid;gap:8px}
+.cas .co button{text-align:left;font:15px/1.4 Inter,system-ui,sans-serif;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.cas .co button:disabled{cursor:default}
+.cas .co button.good{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.cas .co button.bad{border-color:var(--ko);box-shadow:inset 4px 0 0 var(--ko)}
+.cas .fb{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft)}
+.cas .fb b.g{color:var(--ok)}.cas .fb b.k{color:var(--ko)}
+.cas .cdots{display:flex;gap:6px;margin:8px 0 0}
+.cas .cdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.cas .cdots i.g{background:var(--ok)}.cas .cdots i.k{background:var(--ko)}.cas .cdots i.c{outline:2px solid var(--acc);outline-offset:1px}
+.cas .cbtn{margin-top:12px;font:600 15px Inter,system-ui,sans-serif;padding:9px 16px;border-radius:10px;border:0;background:var(--acc);color:var(--acc-ink);cursor:pointer}
+.cas .cend{font:700 20px "Space Grotesk",sans-serif;margin:6px 0}
+@media(prefers-reduced-motion:reduce){.fig svg .go{animation:none}}
+.xp{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:20px;background:var(--acc);color:#fff;font:700 13px "Space Grotesk",sans-serif;vertical-align:middle}
+.pop{position:fixed;z-index:50;pointer-events:none;font:700 18px "Space Grotesk",sans-serif;color:var(--ok);text-shadow:0 1px 0 var(--bg);animation:pop 1.1s ease-out forwards}
+.pop.k{color:var(--ko)}
+@keyframes pop{0%{opacity:0;transform:translateY(6px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.1)}100%{opacity:0;transform:translateY(-46px) scale(1)}}
+.q.nope{animation:nope .35s}
+@keyframes nope{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.q.yes .opts button.good{animation:yes .5s}
+@keyframes yes{50%{transform:scale(1.03)}}
+.win{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:51;background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:16px 22px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25);animation:winin .4s ease-out;max-width:90vw}
+.win b{display:block;font:700 22px "Space Grotesk",sans-serif}
+.win span{color:var(--mut)}
+@keyframes winin{from{opacity:0;transform:translate(-50%,-12px) scale(.9)}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:49}
+@media(prefers-reduced-motion:reduce){.pop,.q.nope,.q.yes .opts button.good,.win{animation:none}.pop{opacity:0}
+*{transition:none!important;scroll-behavior:auto!important}}
+.pre{margin:0 0 18px;max-width:72ch;border-left:4px solid var(--acc);background:var(--soft);border-radius:0 12px 12px 0;padding:12px 16px}
+.pre b{display:block;font:700 15px "Space Grotesk",sans-serif;margin-bottom:4px}
+.pre ul{margin:4px 0 0;padding-left:20px}.pre li{margin:3px 0}
+.myth{margin:18px 0;max-width:72ch;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:6px 16px}
+.myth .mi{padding:10px 0;border-bottom:1px dashed var(--line)}.myth .mi:last-child{border-bottom:0}
+.myth p{margin:2px 0}.myth .mf{color:var(--ko);font-weight:700}.myth .mv{color:var(--ok);font-weight:700}
+details.deep{margin:18px 0;max-width:72ch;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+details.deep>summary{cursor:pointer;list-style:none;padding:14px 16px;font:700 16px "Space Grotesk",sans-serif;display:flex;gap:10px;align-items:center}
+details.deep>summary::-webkit-details-marker{display:none}
+details.deep>summary::after{content:"＋";margin-left:auto;color:var(--acc);font-size:20px}
+details.deep[open]>summary::after{content:"−"}
+details.deep>summary small{display:block;font:400 13px Inter,system-ui,sans-serif;color:var(--mut)}
+details.deep>.db{padding:0 16px 14px;border-top:1px solid var(--line)}
+details.deep .src{margin-top:12px}
+.gl{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:help;text-decoration:underline dotted var(--acc) 2px;text-underline-offset:3px}
+#glp{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;width:min(560px,calc(100vw - 24px));background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+#glp h4{margin:0 30px 2px 0;font:700 18px "Space Grotesk",sans-serif}#glp .gx{color:var(--mut);font-size:14px;margin:0 0 6px}
+#glp p{margin:6px 0}#glp .ge{color:var(--mut);font-size:15px}
+#glp .gc{position:absolute;top:8px;right:10px;background:none;border:0;font-size:22px;color:var(--mut);cursor:pointer}
+.fig .wk{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:15px}
+.fig .wk.off{display:none}.fig .wk.now{border-color:var(--acc)}
+.fig .wk code,.fig .wk pre{font:14px/1.45 ui-monospace,Consolas,monospace}.fig .wk pre{margin:6px 0 0;white-space:pre-wrap;word-break:break-word}
+.fig .wk b{font-family:"Space Grotesk",sans-serif}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#dff1f7;--ink:#06222e;--card:#ffffff;--soft:#eef8fb;--mut:#3b5866;--line:#b9dbe6;--ok:#0a7a55;--ko:#c0123f}@media (prefers-color-scheme:dark){:root{--bg:#06222e;--ink:#dff1f7;--card:#0c3344;--soft:#0a2b39;--mut:#9cc2cf;--line:#1d4a5c;--ok:#4fd6a2;--ko:#ff7aa3}}:root[data-theme=light]{--bg:#dff1f7;--ink:#06222e;--card:#ffffff;--soft:#eef8fb;--mut:#3b5866;--line:#b9dbe6;--ok:#0a7a55;--ko:#c0123f}:root[data-theme=dark]{--bg:#06222e;--ink:#dff1f7;--card:#0c3344;--soft:#0a2b39;--mut:#9cc2cf;--line:#1d4a5c;--ok:#4fd6a2;--ko:#ff7aa3}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Les réseaux, niveau 2</h1>
+      <p>5 capsules de 15 à 20 minutes, chacune suivie d’un quiz corrigé. Ce parcours prolonge « Les réseaux pour non-réseauteurs » : il entre dans le fonctionnement du routage, de la commutation, du DNS et des tunnels, et donne les outils d’un diagnostic avancé. Faites d’abord le premier niveau. Obtenez au moins 3 bonnes réponses sur 4 à chaque quiz pour débloquer votre attestation.</p>
+    </div>
+    <div class="meter" aria-live="polite">
+      <small>Votre progression</small>
+      <b id="pct">0 %</b>
+      <div class="bar"><i id="pbar" style="width:0"></i></div>
+      <small id="pdet" style="margin-top:8px"></small>
+    </div>
+  </div>
+</header>
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <nav id="menu" aria-label="Capsules"></nav>
+    <article id="view" aria-live="polite"></article>
+  </div>
+</main>
+<footer class="band" style="padding-top:0">
+  <div class="wrap">Formation à visée pédagogique ; les définitions et recommandations viennent des sources indiquées sous chaque écran. Votre progression est gardée dans ce navigateur seulement.</div>
+</footer>
+<script>
+{
+const C=[{"t":"Le routage entre réseaux","d":16,"obj":["Lire une table de routage","Distinguer routage interne (OSPF) et routage entre opérateurs (BGP)","Comprendre les détournements de routes et la protection RPKI"],"s":[{"h":"La table de routage","b":"<p>Chaque <button type=\"button\" class=\"gl\" data-g=\"172\">routeur</button>, et même chaque ordinateur, possède une <strong>table de routage</strong> : une liste de destinations (des réseaux) avec, pour chacune, le prochain saut et l’interface à utiliser.</p>\n<table class=\"tbl\"><thead><tr><th>Destination</th><th>Prochain saut</th><th>Interface</th></tr></thead><tbody>\n<tr><td>192.168.10.0/24</td><td>directement connecté</td><td>LAN</td></tr>\n<tr><td>10.20.0.0/16</td><td>192.168.10.254</td><td>LAN</td></tr>\n<tr><td>10.20.5.0/24</td><td>192.168.10.253</td><td>LAN</td></tr>\n<tr><td>0.0.0.0/0</td><td>192.168.10.1 (box, <button type=\"button\" class=\"gl\" data-g=\"175\">pare-feu</button>)</td><td>LAN</td></tr></tbody></table>\n<div class=\"grid2\"><div><h4>Le préfixe le plus long gagne</h4>Pour aller vers 10.20.5.8, deux lignes conviennent (/16 et /24) : le routeur choisit la plus précise, la /24.</div><div><h4>La route par défaut</h4>0.0.0.0/0 correspond à tout : c’est le « sinon », utilisé quand aucune autre ligne ne convient. Sur un poste, c’est la <button type=\"button\" class=\"gl\" data-g=\"160\">passerelle par défaut</button>.</div></div>\n<div class=\"key\"><b>Commande utile</b><code>route print</code> (Windows) ou <code>ip route</code> (Linux) affiche la table de routage du poste.</div>","r":[{"t":"Cloudflare : qu’est-ce que le routage ?","u":"https://www.cloudflare.com/fr-fr/learning/network-layer/what-is-routing/","k":"article"},{"t":"Cloudflare : qu’est-ce qu’un sous-réseau ?","u":"https://www.cloudflare.com/fr-fr/learning/network-layer/what-is-a-subnet/","k":"article"}]},{"h":"Routage interne et routage entre opérateurs","b":"<p>Dans un petit réseau, on écrit les routes à la main (<strong>routes statiques</strong>). Dès qu’il y a plusieurs <button type=\"button\" class=\"gl\" data-g=\"172\">routeurs</button> et des liens de secours, des <strong><button type=\"button\" class=\"gl\" data-g=\"153\">protocoles</button> de routage</strong> échangent automatiquement les routes.</p>\n<div class=\"grid2\"><div><h4>À l’intérieur d’une organisation : OSPF</h4>Chaque routeur décrit ses liens à tous les autres ; chacun calcule ensuite le plus court chemin (algorithme de Dijkstra). Si un lien tombe, les routes sont recalculées en quelques secondes.</div><div><h4>Entre organisations : BGP</h4>Internet est fait de dizaines de milliers de <strong>systèmes autonomes</strong> (AS) : opérateurs, hébergeurs, grandes entreprises, chacun identifié par un numéro (ASN). BGP leur permet d’annoncer les adresses qu’ils hébergent et de choisir par où passer, selon des règles commerciales autant que techniques.</div></div>\n<div class=\"key\"><b>À retenir</b>OSPF cherche le chemin le plus rapide ; BGP applique des politiques (« je préfère passer par cet opérateur, il me coûte moins cher »).</div>","r":[{"t":"Cloudflare : qu’est-ce que le protocole BGP ?","u":"https://www.cloudflare.com/fr-fr/learning/security/glossary/what-is-bgp/","k":"article"},{"t":"Cloudflare : qu’est-ce qu’un système autonome ?","u":"https://www.cloudflare.com/fr-fr/learning/network-layer/what-is-an-autonomous-system/","k":"article"},{"t":"RFC 2328 : OSPF version 2 (IETF)","u":"https://www.rfc-editor.org/rfc/rfc2328","k":"norme"},{"t":"RFC 4271 : BGP-4 (IETF)","u":"https://www.rfc-editor.org/rfc/rfc4271","k":"norme"}]},{"h":"Quand BGP se trompe","b":"<p>BGP repose historiquement sur la confiance : un AS peut annoncer des adresses qui ne lui appartiennent pas, par erreur ou volontairement. Les autres <button type=\"button\" class=\"gl\" data-g=\"172\">routeurs</button> peuvent le croire et lui envoyer le trafic : c’est un <strong>détournement de routes</strong> (« BGP hijacking »).</p>\n<div class=\"grid2\"><div><h4>Conséquences</h4>Un service devient inaccessible pour une partie d’Internet, ou son trafic transite par un réseau qui peut l’observer.</div><div><h4>La protection : RPKI</h4>Le titulaire d’un bloc d’adresses publie une autorisation signée (ROA) : « seul l’AS 64500 peut annoncer 203.0.113.0/24 ». Les routeurs qui valident l’origine rejettent les annonces non conformes.</div></div>\n<div class=\"case\"><p><strong>Pour un prestataire.</strong> Si votre client possède ses propres adresses IP et son numéro d’AS, vérifiez avec son opérateur que des ROA sont publiés. L’initiative MANRS rassemble les bonnes pratiques des opérateurs (filtrage, RPKI, coordination).</p></div>","r":[{"t":"Cloudflare : le détournement de BGP","u":"https://www.cloudflare.com/fr-fr/learning/security/glossary/bgp-hijacking/","k":"article"},{"t":"Documentation RPKI (NLnet Labs)","u":"https://rpki.readthedocs.io/en/latest/","k":"guide officiel"},{"t":"RFC 6811 : validation de l’origine des routes BGP (IETF)","u":"https://www.rfc-editor.org/rfc/rfc6811","k":"norme"},{"t":"MANRS : les bonnes pratiques de sécurité du routage","u":"https://www.manrs.org/","k":"site officiel"}]}],"plus":[{"t":"Cloudflare : qu’est-ce que le protocole BGP ?","u":"https://www.cloudflare.com/fr-fr/learning/security/glossary/what-is-bgp/","k":"article"},{"t":"Documentation RPKI (NLnet Labs)","u":"https://rpki.readthedocs.io/en/latest/","k":"guide officiel"},{"t":"Cisco Networking Academy : cours gratuits de réseau","u":"https://www.netacad.com/","k":"cours"}],"q":[{"q":"Deux routes conviennent pour 10.20.5.8 : 10.20.0.0/16 et 10.20.5.0/24. Laquelle est utilisée ?","o":["La /16, plus large","La /24, plus précise","La première écrite"],"a":1,"e":"Le routage choisit toujours le préfixe le plus long, c’est-à-dire le plus précis."},{"q":"À quoi sert la route 0.0.0.0/0 ?","o":["À bloquer tout le trafic","À indiquer où envoyer ce qui ne correspond à aucune autre route","À désigner le réseau local"],"a":1,"e":"C’est la route par défaut, souvent vers la box ou le pare-feu."},{"q":"Quel protocole échange les routes entre opérateurs sur Internet ?","o":["OSPF","BGP","DHCP"],"a":1,"e":"BGP relie les systèmes autonomes ; OSPF sert à l’intérieur d’une organisation."},{"q":"Que permet la RPKI ?","o":["De chiffrer le trafic BGP","De vérifier qu’un AS a le droit d’annoncer un bloc d’adresses","D’accélérer le routage"],"a":1,"e":"Les ROA signés permettent de rejeter les annonces dont l’origine n’est pas autorisée."}]},{"t":"Commutation, VLAN et boucles","d":15,"obj":["Comprendre l’étiquetage 802.1Q et les liens trunk","Savoir pourquoi les boucles sont dangereuses et comment Spanning Tree les évite","Relier VLAN et cloisonnement de sécurité"],"s":[{"h":"VLAN et liens trunk","b":"<p>Un <button type=\"button\" class=\"gl\" data-g=\"173\">VLAN</button> découpe un <button type=\"button\" class=\"gl\" data-g=\"171\">commutateur</button> physique en plusieurs réseaux logiques. Pour transporter plusieurs VLAN sur un même câble entre deux commutateurs, on utilise un <strong>lien trunk</strong> : chaque trame reçoit une <strong>étiquette 802.1Q</strong> qui indique son VLAN.</p>\n<table class=\"tbl\"><thead><tr><th>Type de <button type=\"button\" class=\"gl\" data-g=\"156\">port</button></th><th>Ce qui y passe</th><th>Exemple</th></tr></thead><tbody>\n<tr><td>Accès</td><td>un seul VLAN, trames sans étiquette</td><td>un poste, une imprimante</td></tr>\n<tr><td>Trunk</td><td>plusieurs VLAN, trames étiquetées</td><td>lien entre deux commutateurs, vers un hyperviseur ou un <button type=\"button\" class=\"gl\" data-g=\"175\">pare-feu</button></td></tr></tbody></table>\n<div class=\"key\"><b>Chiffre à connaître</b>L’identifiant de VLAN tient sur 12 bits : jusqu’à 4 094 VLAN utilisables sur un même réseau.</div>\n<p>Pour que deux VLAN communiquent, il faut un <strong><button type=\"button\" class=\"gl\" data-g=\"172\">routeur</button></strong> ou un pare-feu entre eux : c’est là qu’on place les règles de filtrage.</p>","r":[{"t":"Wikipédia : IEEE 802.1Q (VLAN)","u":"https://fr.wikipedia.org/wiki/IEEE_802.1Q","k":"article"},{"t":"Cloudflare : qu’est-ce qu’un sous-réseau ?","u":"https://www.cloudflare.com/fr-fr/learning/network-layer/what-is-a-subnet/","k":"article"}]},{"h":"Les boucles et Spanning Tree","b":"<p>Pour la redondance, on relie souvent les <button type=\"button\" class=\"gl\" data-g=\"171\">commutateurs</button> par plusieurs chemins. Mais une boucle dans un réseau Ethernet est catastrophique : les trames de diffusion (broadcast) tournent sans fin, se multiplient et saturent tout le réseau en quelques secondes (« tempête de broadcast »).</p>\n<div class=\"grid2\"><div><h4>Le rôle de Spanning Tree</h4>Les commutateurs s’échangent des messages, élisent un commutateur racine et <strong>bloquent</strong> les liens en trop pour obtenir un arbre sans boucle.</div><div><h4>En cas de panne</h4>Si un lien actif tombe, un lien bloqué est réactivé. La version rapide (RSTP) bascule en quelques secondes, contre 30 à 50 secondes pour la version d’origine.</div></div>\n<div class=\"case\"><p><strong>Cas fréquent.</strong> Un utilisateur branche un petit commutateur de bureau avec ses deux câbles sur deux prises murales. Sans protection sur les <button type=\"button\" class=\"gl\" data-g=\"156\">ports</button> d’accès, tout l’étage tombe. Les commutateurs professionnels permettent de couper automatiquement un port d’accès qui reçoit des messages Spanning Tree.</p></div>","r":[{"t":"Wikipédia : Spanning Tree Protocol","u":"https://fr.wikipedia.org/wiki/Spanning_Tree_Protocol","k":"article"}]},{"h":"VLAN et cloisonnement","b":"<p>Les <button type=\"button\" class=\"gl\" data-g=\"173\">VLAN</button> servent la sécurité seulement si le passage d’un VLAN à l’autre est <strong>filtré</strong>. Un découpage courant chez un client :</p>\n<table class=\"tbl\"><thead><tr><th>Zone</th><th>Contenu</th><th>Accès autorisés</th></tr></thead><tbody>\n<tr><td>Utilisateurs</td><td>postes de travail</td><td>Internet, serveurs applicatifs</td></tr>\n<tr><td>Serveurs</td><td>applications, fichiers</td><td>depuis les utilisateurs, <button type=\"button\" class=\"gl\" data-g=\"156\">ports</button> utiles seulement</td></tr>\n<tr><td>Administration</td><td>interfaces d’administration, consoles</td><td>depuis les postes d’administration seulement</td></tr>\n<tr><td>Invités et objets connectés</td><td>Wi-Fi invités, caméras, imprimantes</td><td>Internet seulement, ou rien</td></tr></tbody></table>\n<div class=\"key\"><b>Principe de l’ANSSI</b>Cloisonner selon la sensibilité et le niveau de confiance, et réserver l’administration à des postes et à un réseau dédiés : une machine compromise ne doit pas ouvrir l’accès à tout le reste.</div>","r":[{"t":"ANSSI : recommandations pour la mise en œuvre d’un cloisonnement système","u":"https://cyber.gouv.fr/publications/recommandations-relatives-la-mise-en-oeuvre-dun-cloisonnement-systeme","k":"guide officiel"},{"t":"Wikipédia : IEEE 802.1Q (VLAN)","u":"https://fr.wikipedia.org/wiki/IEEE_802.1Q","k":"article"}]}],"plus":[{"t":"ANSSI : recommandations pour la mise en œuvre d’un cloisonnement système","u":"https://cyber.gouv.fr/publications/recommandations-relatives-la-mise-en-oeuvre-dun-cloisonnement-systeme","k":"guide officiel"},{"t":"Wikipédia : Spanning Tree Protocol","u":"https://fr.wikipedia.org/wiki/Spanning_Tree_Protocol","k":"article"},{"t":"Cisco Networking Academy : cours gratuits de réseau","u":"https://www.netacad.com/","k":"cours"}],"q":[{"q":"Quel type de port transporte plusieurs VLAN entre deux commutateurs ?","o":["Un port d’accès","Un port trunk, avec des trames étiquetées 802.1Q","Un port console"],"a":1,"e":"L’étiquette 802.1Q indique le VLAN de chaque trame."},{"q":"Pourquoi une boucle est-elle dangereuse dans un réseau Ethernet ?","o":["Elle ralentit légèrement le Wi-Fi","Les trames de diffusion tournent sans fin et saturent le réseau","Elle change les adresses IP"],"a":1,"e":"C’est la tempête de broadcast, qui peut paralyser un réseau en quelques secondes."},{"q":"Que fait Spanning Tree ?","o":["Il chiffre les trames","Il bloque les liens en trop pour éviter les boucles","Il attribue les adresses IP"],"a":1,"e":"Les liens bloqués restent disponibles en secours."},{"q":"Deux VLAN séparés sont-ils automatiquement sécurisés l’un de l’autre ?","o":["Oui, toujours","Seulement si le passage entre eux est filtré par un pare-feu ou des règles de routage","Oui, si les câbles sont de couleurs différentes"],"a":1,"e":"Le VLAN sépare ; c’est le filtrage entre VLAN qui protège."}]},{"t":"Le DNS en profondeur","d":15,"obj":["Suivre une résolution DNS récursive","Utiliser le TTL pour préparer un changement","Comprendre ce que protègent DNSSEC, DoT et DoH"],"s":[{"h":"Une résolution, étape par étape","b":"<p>Quand un poste demande l’adresse de <code>www.exemple.fr</code>, il interroge un <strong>résolveur récursif</strong> (celui du fournisseur d’accès, de l’entreprise ou un résolveur public). Si la réponse n’est pas dans son cache, le résolveur fait le tour :</p>\n<div class=\"grid2\"><div><h4>1. Les serveurs racine</h4>« Pour .fr, demandez aux serveurs du .fr. » La racine est servie par 13 autorités nommées (de a à m), répliquées en de très nombreux points dans le monde.</div><div><h4>2. Le serveur du .fr</h4>« Pour exemple.fr, demandez aux serveurs de noms déclarés pour ce domaine. »</div></div>\n<div class=\"grid2\"><div><h4>3. Le serveur faisant autorité</h4>Il connaît la zone exemple.fr et répond : « www = 203.0.113.10 ».</div><div><h4>4. Le retour</h4>Le résolveur renvoie la réponse au poste et la garde en cache pour les demandes suivantes.</div></div>\n<div class=\"key\"><b>Commande utile</b><code>nslookup -type=NS exemple.fr</code> montre les serveurs qui font autorité pour un domaine.</div>","r":[{"t":"Cloudflare : qu’est-ce que le DNS récursif ?","u":"https://www.cloudflare.com/fr-fr/learning/dns/what-is-recursive-dns/","k":"article"},{"t":"IANA : les serveurs racine du DNS","u":"https://www.iana.org/domains/root/servers","k":"site officiel"}]},{"h":"Le TTL, ou comment préparer un changement","b":"<p>Chaque enregistrement <button type=\"button\" class=\"gl\" data-g=\"164\">DNS</button> porte un <strong><button type=\"button\" class=\"gl\" data-g=\"165\">TTL</button></strong> (durée de vie, en secondes) : le temps pendant lequel les résolveurs peuvent garder la réponse en cache.</p>\n<div class=\"case\"><p><strong>Cas pratique : migrer un site vers un nouveau serveur.</strong> L’enregistrement a un TTL de 86 400 secondes (24 h). Si on change l’adresse le jour J, certains utilisateurs verront l’ancien serveur pendant une journée.</p><p>Méthode : <strong>deux jours avant</strong>, on baisse le TTL à 300 secondes (5 min). Le jour J, on change l’adresse : en quelques minutes, tout le monde suit. Une fois la migration validée, on remonte le TTL.</p></div>\n<div class=\"grid2\"><div><h4>TTL court</h4>Changements rapides, mais plus de requêtes vers les serveurs DNS.</div><div><h4>TTL long</h4>Moins de requêtes et une meilleure résistance à une panne du DNS, mais des changements lents.</div></div>","r":[{"t":"Cloudflare : qu’est-ce que la durée de vie (TTL) ?","u":"https://www.cloudflare.com/fr-fr/learning/cdn/glossary/time-to-live-ttl/","k":"article"},{"t":"Cloudflare : qu’est-ce que le DNS récursif ?","u":"https://www.cloudflare.com/fr-fr/learning/dns/what-is-recursive-dns/","k":"article"}]},{"h":"Sécuriser le DNS","b":"<p>Le <button type=\"button\" class=\"gl\" data-g=\"164\">DNS</button> d’origine circule en clair et sans preuve d’authenticité. Deux familles de protections, complémentaires :</p>\n<table class=\"tbl\"><thead><tr><th></th><th>Ce qu’il protège</th><th>Comment</th></tr></thead><tbody>\n<tr><td><strong>DNSSEC</strong></td><td>l’<em>authenticité</em> des réponses</td><td>les zones sont signées ; le résolveur vérifie une chaîne de confiance depuis la racine. Il ne chiffre rien.</td></tr>\n<tr><td><strong>DoT / DoH</strong></td><td>la <em>confidentialité</em> du trajet poste → résolveur</td><td>les requêtes passent dans <button type=\"button\" class=\"gl\" data-g=\"169\">TLS</button> (<button type=\"button\" class=\"gl\" data-g=\"156\">port</button> 853) ou dans <button type=\"button\" class=\"gl\" data-g=\"168\">HTTPS</button> (port 443).</td></tr></tbody></table>\n<div class=\"key\"><b>La menace visée par DNSSEC</b>L’empoisonnement de cache : un attaquant glisse une fausse réponse dans le cache d’un résolveur, qui renvoie alors les utilisateurs vers un faux site.</div>\n<p>En entreprise, DoH peut contourner le filtrage DNS : on configure les navigateurs pour utiliser le résolveur de l’entreprise.</p>","r":[{"t":"Cloudflare : comment fonctionne DNSSEC ?","u":"https://www.cloudflare.com/fr-fr/learning/dns/dnssec/how-dnssec-works/","k":"article"},{"t":"Afnic : DNSSEC","u":"https://www.afnic.fr/noms-de-domaine/dnssec/","k":"site officiel"},{"t":"Cloudflare : DNS sur TLS et DNS sur HTTPS","u":"https://www.cloudflare.com/fr-fr/learning/dns/dns-over-tls/","k":"article"},{"t":"Cloudflare : l’empoisonnement de cache DNS","u":"https://www.cloudflare.com/fr-fr/learning/dns/dns-cache-poisoning/","k":"article"},{"t":"RFC 7858 : DNS sur TLS (IETF)","u":"https://www.rfc-editor.org/rfc/rfc7858","k":"norme"},{"t":"RFC 8484 : DNS sur HTTPS (IETF)","u":"https://www.rfc-editor.org/rfc/rfc8484","k":"norme"}]}],"plus":[{"t":"Afnic : DNSSEC","u":"https://www.afnic.fr/noms-de-domaine/dnssec/","k":"site officiel"},{"t":"RFC 4033 : introduction à DNSSEC (IETF)","u":"https://www.rfc-editor.org/rfc/rfc4033","k":"norme"},{"t":"Cloudflare : qu’est-ce que le DNS récursif ?","u":"https://www.cloudflare.com/fr-fr/learning/dns/what-is-recursive-dns/","k":"article"}],"q":[{"q":"Qui fait le tour des serveurs (racine, .fr, domaine) pour trouver une adresse ?","o":["Le navigateur lui-même","Le résolveur récursif","Le serveur web visé"],"a":1,"e":"Le poste interroge un résolveur, qui fait le tour et garde la réponse en cache."},{"q":"Avant de changer l’adresse d’un site, que faire du TTL ?","o":["L’augmenter","Le baisser quelques jours avant","Le supprimer"],"a":1,"e":"Avec un TTL court, le changement est suivi en quelques minutes."},{"q":"Que garantit DNSSEC ?","o":["La confidentialité des requêtes","L’authenticité des réponses","La rapidité de la résolution"],"a":1,"e":"DNSSEC signe les zones ; il ne chiffre pas."},{"q":"Sur quel port passe le DNS sur TLS (DoT) ?","o":["53","853","8080"],"a":1,"e":"DoT utilise le port 853 ; DoH passe par HTTPS sur le port 443."}]},{"t":"Tunnels et VPN","d":15,"obj":["Comprendre les modes et protocoles d’IPsec","Situer WireGuard parmi les VPN","Comparer VPN et accès Zero Trust (ZTNA)"],"s":[{"h":"IPsec","b":"<p>IPsec est une suite de <button type=\"button\" class=\"gl\" data-g=\"153\">protocoles</button> qui protège les <button type=\"button\" class=\"gl\" data-g=\"152\">paquets</button> IP. On l’utilise beaucoup pour relier deux sites (<button type=\"button\" class=\"gl\" data-g=\"176\">VPN</button> site à site) ou des postes nomades.</p>\n<div class=\"grid2\"><div><h4>IKE</h4>Négocie les algorithmes et échange les clés entre les deux extrémités. L’ANSSI recommande IKEv2.</div><div><h4>ESP</h4>Chiffre et authentifie les données. (AH n’authentifie que, sans chiffrer ; il est peu utilisé.)</div></div>\n<table class=\"tbl\"><thead><tr><th>Mode</th><th>Ce qui est protégé</th><th>Usage</th></tr></thead><tbody>\n<tr><td>Transport</td><td>le contenu du paquet ; l’en-tête IP d’origine reste visible</td><td>entre deux machines</td></tr>\n<tr><td>Tunnel</td><td>le paquet entier, encapsulé dans un nouveau paquet</td><td>entre deux passerelles (site à site)</td></tr></tbody></table>\n<div class=\"key\"><b>Piège classique</b>Les deux extrémités doivent proposer des paramètres compatibles (algorithmes, durées de vie des clés, réseaux protégés). La plupart des tunnels qui « ne montent pas » viennent d’un désaccord sur ces paramètres.</div>","r":[{"t":"Cloudflare : la suite de protocoles IPsec","u":"https://www.cloudflare.com/fr-fr/learning/network-layer/what-is-ipsec/","k":"article"},{"t":"ANSSI : recommandations de sécurité relatives à IPsec","u":"https://cyber.gouv.fr/publications/recommandations-de-securite-relatives-ipsec-pour-la-protection-des-flux-reseau","k":"guide officiel"}]},{"h":"WireGuard et les VPN modernes","b":"<p><strong>WireGuard</strong> est un <button type=\"button\" class=\"gl\" data-g=\"153\">protocole</button> de <button type=\"button\" class=\"gl\" data-g=\"176\">VPN</button> récent, conçu pour être simple : peu de code, facile à auditer, des algorithmes modernes choisis une fois pour toutes (pas de négociation), et un fonctionnement sur <button type=\"button\" class=\"gl\" data-g=\"155\">UDP</button>.</p>\n<div class=\"grid2\"><div><h4>Le principe</h4>Chaque machine a une paire de clés, comme pour SSH. On déclare les clés publiques des pairs et les adresses autorisées derrière chacun.</div><div><h4>Ses atouts</h4>Configuration courte, connexions rapides, bonne tenue quand on change de réseau (passage du Wi-Fi à la 4G).</div></div>\n<div class=\"case\"><p><strong>Exemple de configuration (extrait).</strong></p><pre><code>[Interface]\nPrivateKey = (clé privée du poste)\nAddress = 10.8.0.2/32\n\n[Peer]\nPublicKey = (clé publique du serveur)\nEndpoint = vpn.client.fr:51820\nAllowedIPs = 10.0.0.0/16</code></pre><p><code>AllowedIPs</code> décide quel trafic passe dans le tunnel : ici, seulement le réseau de l’entreprise.</p></div>","r":[{"t":"WireGuard : présentation officielle","u":"https://www.wireguard.com/","k":"site officiel"}]},{"h":"VPN ou accès Zero Trust ?","b":"<p>Un <button type=\"button\" class=\"gl\" data-g=\"176\">VPN</button> classique place le poste <strong>dans</strong> le réseau de l’entreprise : une fois connecté, il peut souvent atteindre beaucoup de machines. Si le poste est compromis, l’attaquant aussi.</p>\n<table class=\"tbl\"><thead><tr><th></th><th>VPN classique</th><th>ZTNA</th></tr></thead><tbody>\n<tr><td>Accès donné</td><td>au réseau</td><td>à une application précise</td></tr>\n<tr><td>Vérification</td><td>à la connexion</td><td>à chaque accès : identité, état du poste, contexte</td></tr>\n<tr><td>Visibilité des applications</td><td>visibles une fois connecté</td><td>invisibles sans autorisation</td></tr></tbody></table>\n<div class=\"key\"><b>En pratique</b>Beaucoup d’entreprises gardent un VPN pour certains usages (administration, sites distants) et passent les applications métier en ZTNA. Dans les deux cas : double authentification et postes à jour.</div>","r":[{"t":"Cloudflare : qu’est-ce que le ZTNA ?","u":"https://www.cloudflare.com/fr-fr/learning/access-management/what-is-ztna/","k":"article"},{"t":"ANSSI : recommandations de sécurité relatives à IPsec","u":"https://cyber.gouv.fr/publications/recommandations-de-securite-relatives-ipsec-pour-la-protection-des-flux-reseau","k":"guide officiel"}]}],"plus":[{"t":"ANSSI : recommandations de sécurité relatives à IPsec","u":"https://cyber.gouv.fr/publications/recommandations-de-securite-relatives-ipsec-pour-la-protection-des-flux-reseau","k":"guide officiel"},{"t":"WireGuard : présentation officielle","u":"https://www.wireguard.com/","k":"site officiel"},{"t":"Cloudflare : qu’est-ce que le ZTNA ?","u":"https://www.cloudflare.com/fr-fr/learning/access-management/what-is-ztna/","k":"article"}],"q":[{"q":"Quel protocole d’IPsec négocie les clés entre les deux extrémités ?","o":["ESP","IKE","DNS"],"a":1,"e":"IKE négocie ; ESP chiffre et authentifie les données."},{"q":"En mode tunnel, qu’est-ce qui est protégé ?","o":["Seulement le contenu","Le paquet entier, encapsulé dans un nouveau paquet","Rien, c’est un mode de test"],"a":1,"e":"C’est le mode utilisé entre deux passerelles, pour un VPN site à site."},{"q":"Dans WireGuard, que règle AllowedIPs ?","o":["La vitesse du tunnel","Le trafic qui passe dans le tunnel vers ce pair","Le mot de passe"],"a":1,"e":"Il désigne les adresses joignables à travers le pair."},{"q":"Quelle différence principale entre un VPN classique et le ZTNA ?","o":["Le ZTNA donne accès au réseau entier","Le ZTNA donne accès à une application précise, vérifiée à chaque accès","Il n’y en a aucune"],"a":1,"e":"Le ZTNA réduit ce qu’un poste compromis peut atteindre."}]},{"t":"Performance et diagnostic avancé","d":17,"obj":["Diagnostiquer un problème de MTU","Capturer et filtrer du trafic avec Wireshark et tcpdump","Comprendre QUIC, l’anycast et la répartition de charge"],"s":[{"h":"MTU : quand les gros paquets disparaissent","b":"<p>Le <strong>MTU</strong> est la taille maximale d’un <button type=\"button\" class=\"gl\" data-g=\"152\">paquet</button> sur un lien : 1 500 octets sur Ethernet. Un tunnel (<button type=\"button\" class=\"gl\" data-g=\"176\">VPN</button>, PPPoE) ajoute ses propres en-têtes : la place disponible pour les données diminue.</p>\n<div class=\"case\"><p><strong>Symptôme typique.</strong> À travers le VPN, le ping fonctionne et les petites pages s’affichent, mais les gros fichiers et certains sites restent bloqués. Les petits paquets passent ; les gros dépassent le MTU du tunnel et sont perdus, surtout si un <button type=\"button\" class=\"gl\" data-g=\"175\">pare-feu</button> bloque les messages ICMP qui devraient signaler le problème.</p></div>\n<div class=\"grid2\"><div><h4>Le test</h4><code>ping -f -l 1472 serveur</code> (Windows) envoie un paquet de 1 500 octets interdit de fragmentation. On réduit la taille jusqu’à ce qu’il passe : on trouve le MTU réel du chemin.</div><div><h4>Les remèdes</h4>Laisser passer les messages ICMP nécessaires à la découverte du MTU du chemin, réduire le MTU de l’interface du tunnel, ou ajuster le MSS de <button type=\"button\" class=\"gl\" data-g=\"155\">TCP</button> sur le pare-feu (« MSS clamping »).</div></div>","r":[{"t":"Cloudflare : qu’est-ce que le MTU ?","u":"https://www.cloudflare.com/fr-fr/learning/network-layer/what-is-mtu/","k":"article"},{"t":"Cloudflare : qu’est-ce que le MSS ?","u":"https://www.cloudflare.com/fr-fr/learning/network-layer/what-is-mss/","k":"article"},{"t":"RFC 1191 : découverte du MTU du chemin (IETF)","u":"https://www.rfc-editor.org/rfc/rfc1191","k":"norme"}]},{"h":"Capturer le trafic","b":"<p>Quand les commandes simples ne suffisent pas, on regarde les <button type=\"button\" class=\"gl\" data-g=\"152\">paquets</button> eux-mêmes. <strong>Wireshark</strong> (interface graphique) et <strong>tcpdump</strong> (ligne de commande, sur les serveurs) capturent le trafic d’une interface.</p>\n<table class=\"tbl\"><thead><tr><th>Filtre</th><th>Quand</th><th>Exemple</th></tr></thead><tbody>\n<tr><td>de capture</td><td>avant : ne garde que ce trafic</td><td><code>tcpdump -i eth0 -w dns.pcap port 53</code></td></tr>\n<tr><td>d’affichage (Wireshark)</td><td>après : trie ce qui a été capturé</td><td><code>dns.flags.rcode != 0</code> (réponses <button type=\"button\" class=\"gl\" data-g=\"164\">DNS</button> en erreur)</td></tr></tbody></table>\n<div class=\"grid2\"><div><h4>Ce qu’on y voit</h4>La poignée de main <button type=\"button\" class=\"gl\" data-g=\"155\">TCP</button> qui échoue (SYN sans réponse = filtrage), les retransmissions (pertes), les réinitialisations (RST = <button type=\"button\" class=\"gl\" data-g=\"156\">port</button> fermé ou refus), la négociation <button type=\"button\" class=\"gl\" data-g=\"169\">TLS</button>.</div><div><h4>Précautions</h4>Une capture peut contenir des données personnelles ou des secrets : autorisation préalable, durée limitée, fichier protégé puis supprimé.</div></div>","r":[{"t":"Wireshark : guide de l’utilisateur","u":"https://www.wireshark.org/docs/wsug_html_chunked/","k":"doc"},{"t":"Wireshark : les filtres de capture","u":"https://www.wireshark.org/docs/wsug_html_chunked/ChCapCaptureFilterSection.html","k":"doc"},{"t":"Wireshark : les filtres d’affichage","u":"https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html","k":"doc"},{"t":"tcpdump : manuel officiel","u":"https://www.tcpdump.org/manpages/tcpdump.1.html","k":"doc"}]},{"h":"QUIC, anycast et répartition de charge","b":"<div class=\"grid2\"><div><h4>QUIC et HTTP/3</h4>QUIC fonctionne sur <button type=\"button\" class=\"gl\" data-g=\"155\">UDP</button> et intègre le chiffrement <button type=\"button\" class=\"gl\" data-g=\"169\">TLS</button> 1.3. Il établit la connexion plus vite que TCP + TLS, évite qu’un <button type=\"button\" class=\"gl\" data-g=\"152\">paquet</button> perdu bloque tous les échanges, et survit à un changement d’adresse (Wi-Fi → 4G). <button type=\"button\" class=\"gl\" data-g=\"116\">HTTP</button>/3 s’appuie sur QUIC.</div><div><h4>Ce que cela change</h4>Un <button type=\"button\" class=\"gl\" data-g=\"175\">pare-feu</button> qui bloque UDP 443 force le retour à HTTP/2 sur TCP : ça marche, mais un peu moins vite. À savoir lors d’un diagnostic de lenteur.</div></div>\n<div class=\"grid2\"><div><h4>Anycast</h4>La même <button type=\"button\" class=\"gl\" data-g=\"157\">adresse IP</button> est annoncée depuis de nombreux endroits ; le routage envoie chaque utilisateur vers le plus proche. Les serveurs racine du <button type=\"button\" class=\"gl\" data-g=\"164\">DNS</button> et les CDN l’utilisent.</div><div><h4>Répartition de charge</h4>Un équilibreur répartit les requêtes entre plusieurs serveurs, en couche 4 (adresses et <button type=\"button\" class=\"gl\" data-g=\"156\">ports</button>) ou en couche 7 (selon l’URL, les cookies), et retire automatiquement un serveur qui ne répond plus aux sondes de santé.</div></div>","r":[{"t":"Cloudflare : qu’est-ce que HTTP/3 ?","u":"https://www.cloudflare.com/fr-fr/learning/performance/what-is-http3/","k":"article"},{"t":"RFC 9000 : QUIC (IETF)","u":"https://www.rfc-editor.org/rfc/rfc9000","k":"norme"},{"t":"Cloudflare : qu’est-ce que l’anycast ?","u":"https://www.cloudflare.com/fr-fr/learning/cdn/glossary/anycast-network/","k":"article"},{"t":"Cloudflare : qu’est-ce que l’équilibrage de charge ?","u":"https://www.cloudflare.com/fr-fr/learning/performance/what-is-load-balancing/","k":"article"}]}],"plus":[{"t":"Wireshark : guide de l’utilisateur","u":"https://www.wireshark.org/docs/wsug_html_chunked/","k":"doc"},{"t":"Cloudflare : qu’est-ce que HTTP/3 ?","u":"https://www.cloudflare.com/fr-fr/learning/performance/what-is-http3/","k":"article"},{"t":"Cisco Networking Academy : cours gratuits de réseau","u":"https://www.netacad.com/","k":"cours"}],"q":[{"q":"À travers un VPN, le ping marche mais les gros fichiers bloquent. Piste principale ?","o":["Le DNS","Un problème de MTU","Une adresse IP en double"],"a":1,"e":"Les gros paquets dépassent le MTU du tunnel et sont perdus."},{"q":"Quelle différence entre un filtre de capture et un filtre d’affichage ?","o":["Aucune","Le filtre de capture limite ce qui est enregistré ; le filtre d’affichage trie après coup","Le filtre d’affichage supprime les paquets du fichier"],"a":1,"e":"On capture large si besoin, puis on filtre l’affichage."},{"q":"Dans une capture, un SYN reste sans réponse. Que suggère-t-il ?","o":["Un filtrage, ou une machine injoignable","Un certificat expiré","Un mot de passe erroné"],"a":0,"e":"La poignée de main TCP n’aboutit pas : souvent un pare-feu qui jette le paquet."},{"q":"Sur quel protocole de transport s’appuie QUIC ?","o":["TCP","UDP","ICMP"],"a":1,"e":"QUIC fonctionne sur UDP et intègre TLS 1.3."}]}];
+const GL={"116":{"n":"HTTP","l":"HyperText Transfer Protocol","d":"Protocole de communication du web : le client envoie une requête, le serveur renvoie une réponse avec un code de statut.","e":"Le navigateur demande une page, le serveur répond 200 et le contenu."},"152":{"n":"Paquet","l":"","d":"Petit morceau de données qui voyage sur le réseau avec l’adresse de l’expéditeur et du destinataire.","e":"Une page web arrive découpée en des dizaines de paquets."},"153":{"n":"Protocole","l":"","d":"Ensemble de règles communes qui permettent à deux machines de se comprendre.","e":"HTTP pour le web, SMTP pour l’envoi de mail, DNS pour les noms."},"155":{"n":"TCP / UDP","l":"","d":"Deux protocoles de transport : TCP vérifie que tout arrive dans l’ordre ; UDP va plus vite sans garantie.","e":"TCP pour télécharger un fichier, UDP pour une visioconférence."},"156":{"n":"Port","l":"","d":"Numéro qui indique à quel programme d’une machine livrer les données.","e":"443 pour HTTPS, 53 pour DNS, 3389 pour le bureau à distance."},"157":{"n":"Adresse IP","l":"","d":"Numéro qui identifie un appareil sur un réseau, pour que les paquets lui parviennent.","e":"192.168.1.24 en IPv4 ; 2001:db8::1 en IPv6."},"160":{"n":"Passerelle par défaut","l":"","d":"Routeur auquel une machine envoie tout ce qui ne va pas sur son propre réseau.","e":"La box (192.168.1.1) pour les postes d’une petite entreprise."},"164":{"n":"DNS","l":"Domain Name System","d":"L’annuaire d’Internet : il traduit un nom de domaine en adresse IP.","e":"www.exemple.fr → 203.0.113.10."},"165":{"n":"TTL","l":"Time To Live","d":"Durée pendant laquelle une réponse DNS est gardée en cache.","e":"Baisser le TTL à 5 minutes la veille d’une migration pour basculer vite."},"168":{"n":"HTTPS","l":"","d":"HTTP protégé par un chiffrement TLS : confidentialité, intégrité et identité du serveur.","e":"Le cadenas du navigateur sur la page de connexion."},"169":{"n":"TLS","l":"Transport Layer Security","d":"Protocole de chiffrement des échanges sur le réseau, successeur de SSL.","e":"Le serveur de messagerie n’accepte que TLS 1.2 et 1.3."},"171":{"n":"Commutateur","l":"switch","d":"Équipement qui relie les appareils d’un même réseau local et transmet chaque trame au bon port.","e":"Le switch de l’étage relie 24 postes et 2 imprimantes."},"172":{"n":"Routeur","l":"","d":"Équipement qui relie des réseaux différents et choisit la route de chaque paquet.","e":"Le routeur relie le réseau du bureau à Internet."},"173":{"n":"VLAN","l":"réseau local virtuel","d":"Découpage d’un même équipement réseau en plusieurs réseaux séparés.","e":"VLAN « Invités » qui n’a accès qu’à Internet."},"175":{"n":"Pare-feu","l":"firewall","d":"Équipement ou logiciel qui filtre les flux réseau selon des règles.","e":"Seul le port 443 du serveur web est ouvert depuis Internet."},"176":{"n":"VPN","l":"Virtual Private Network","d":"Tunnel chiffré qui relie un poste distant ou un site au réseau de l’entreprise.","e":"Un télétravailleur se connecte au VPN pour accéder au serveur de fichiers."}};
+const NAME="Les réseaux, niveau 2";
+const KEY="elearning-reseaux-2-v1";
+const SHIFT=null;
+let st={cur:0,step:{},ans:{},cas:{},name:""};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")st={...st,...s}}catch(e){}
+if(SHIFT&&(st.v||1)<SHIFT.v){const mv=o=>{const r={};for(const k in o){const[x,y]=String(k).split("-");const n=+x>=SHIFT.from?+x+SHIFT.by:+x;r[y===undefined?n:n+"-"+y]=o[k]}return r};st.ans=mv(st.ans||{});st.step=mv(st.step||{});if(st.cur>=SHIFT.from)st.cur+=SHIFT.by}
+if(SHIFT)st.v=SHIFT.v;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const score=i=>C[i].q.reduce((n,q,j)=>n+(st.ans[i+"-"+j]===q.a?1:0),0);
+const answered=i=>C[i].q.every((q,j)=>st.ans[i+"-"+j]!==undefined);
+const passed=i=>answered(i)&&score(i)>=3;
+const CERT=C.length;
+// Game layer: XP, combos, confetti. Same XP rule as the mobile app.
+const xpOf=()=>{let x=0;C.forEach((c,i)=>{x+=10*score(i);if(passed(i))x+=50});if(C.every((c,i)=>passed(i)))x+=200;return x+casXp()};
+const calm=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return true}})();
+function pop(el,txt,bad){if(!el)return;const r=el.getBoundingClientRect(),d=document.createElement("div");d.className="pop"+(bad?" k":"");d.textContent=txt;d.style.left=Math.min(innerWidth-140,r.right-110)+"px";d.style.top=(r.top-6)+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}
+function win(title,sub){const d=document.createElement("div");d.className="win";d.setAttribute("role","status");d.innerHTML="<b>"+esc(title)+"</b><span>"+esc(sub)+"</span>";document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function confetti(big){if(calm)return;const c=document.createElement("canvas");c.id="confetti";document.body.appendChild(c);const x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight;const cols=["#ff2e7e","#4fd6a2","#ffd23f","#3fa9ff","#ffffff"];
+const P=Array.from({length:big?220:120},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:Math.random()*7+4,r:Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+let t0=performance.now();const step=t=>{const k=(t-t0)/1000;x.clearRect(0,0,W,H);for(const p of P){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-k/2.2);x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}k<2.2?requestAnimationFrame(step):c.remove()};requestAnimationFrame(step)}
+function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+function afterAnswer(i,j,k,was){const ok=C[i].q[j].a===k;st.combo=ok?(st.combo||0)+1:0;save();
+const q=document.getElementById("q"+i+"-"+j+"-"+k),box=q&&q.closest(".q");
+if(ok){pop(q,st.combo>=2?"+10 XP · "+st.combo+" d’affilée":"+10 XP");box&&box.classList.add("yes");buzz(25)}else{pop(q,"Raté !",true);box&&box.classList.add("nope");buzz([40,40,40])}
+if(!was&&passed(i)){const perfect=score(i)===4,all=C.every((c,n)=>passed(n));setTimeout(()=>{confetti(all);buzz([60,40,120]);win(all?"Parcours terminé !":perfect?"Sans faute !":"Capsule validée !",all?"+50 XP et +200 XP de fin de parcours. Votre attestation est prête.":"+50 XP"+(perfect?" · 4 bonnes réponses sur 4":""))},350)}}
+const menu=document.getElementById("menu"),view=document.getElementById("view");
+// Diagrams (step by step, or tap a part to read about it) and practical cases (5 XP per good choice, best run kept).
+function casXp(){return Object.values(st.cas||{}).reduce((n,v)=>n+(+v||0),0)*5}
+function figSet(f,k){const n=+f.dataset.n;k=Math.max(0,Math.min(n-1,k));f.dataset.at=k;
+f.querySelectorAll(".wk[data-k]").forEach(e=>{e.classList.toggle("off",+e.dataset.k>k);e.classList.toggle("now",+e.dataset.k===k)});f.querySelectorAll("svg [data-k],svg [data-x]").forEach(e=>e.classList.toggle("off",(e.dataset.k!==undefined&&+e.dataset.k>k)||(e.dataset.x!==undefined&&k>=+e.dataset.x)));
+f.querySelectorAll(".cap p[data-c]").forEach(p=>p.classList.toggle("on",+p.dataset.c===k));
+const pv=f.querySelector("[data-f='-1']"),nx=f.querySelector("[data-f='1']"),sp=f.querySelector(".fnav span");
+if(pv)pv.disabled=k===0;if(nx)nx.disabled=k===n-1;if(sp)sp.textContent=(k+1)+" / "+n}
+function figs(){view.querySelectorAll(".fig[data-n]").forEach(f=>{if(!f.querySelector(".fnav"))f.insertAdjacentHTML("beforeend",'<div class="fnav"><button type="button" data-f="-1">◀ Retour</button><span></span><button type="button" class="main" data-f="1">Suite ▶</button></div>');figSet(f,0)});
+view.querySelectorAll(".fig .hot").forEach(h=>{h.setAttribute("tabindex","0");h.setAttribute("role","button");if(h.dataset.h)h.setAttribute("aria-label",h.dataset.h)})}
+function hot(h){const f=h.closest(".fig");f.querySelectorAll(".hot.on").forEach(x=>x.classList.remove("on"));h.classList.add("on");const o=f.querySelector(".out"),hh=h.dataset.h||"",tt=h.dataset.t||"";if(o)o.innerHTML=tt.toLowerCase().startsWith(hh.toLowerCase().slice(0,8))?esc(tt):"<b>"+esc(hh)+"</b> "+esc(tt)}
+function glShow(id){const x=GL[id];if(!x)return;let p=document.getElementById("glp");if(!p){p=document.createElement("div");p.id="glp";p.setAttribute("role","dialog");p.setAttribute("aria-live","polite");document.body.appendChild(p);p.addEventListener("click",e=>{if(e.target.closest(".gc"))p.hidden=true})}
+p.innerHTML=`<button class="gc" type="button" aria-label="Fermer">×</button><h4>📖 ${esc(x.n)}</h4>${x.l?`<p class="gx">${esc(x.l)}</p>`:""}<p>${esc(x.d)}</p>${x.e?`<p class="ge"><b>Exemple :</b> ${esc(x.e)}</p>`:""}`;p.hidden=false;p.querySelector(".gc").focus()}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const p=document.getElementById("glp");if(p)p.hidden=true}});
+let PLAY=null;
+function casDraw(){const box=document.getElementById("cas");if(!box||!C[st.cur])return;const i=st.cur,s=Math.min(st.step[i]||0,C[i].s.length),x=C[i].s[s]&&C[i].s[s].x;if(!x)return;const key=i+"-"+s,N=x.e.length;
+if(!PLAY||PLAY.key!==key)PLAY={key,k:0,p:[]};
+let h='<div class="ck">🎮 Cas pratique · à vous de jouer</div><h4>'+x.t+'</h4><p class="ctx">'+x.c+'</p>';
+h+='<div class="cdots" aria-hidden="true">'+x.e.map((e,j)=>'<i class="'+(PLAY.p[j]===undefined?"":e.o[PLAY.p[j]].ok?"g":"k")+(j===PLAY.k?" c":"")+'"></i>').join("")+'</div>';
+if(PLAY.k<N){const e=x.e[PLAY.k],a=PLAY.p[PLAY.k];
+h+='<p class="cq">'+(PLAY.k+1)+'/'+N+' · '+e.q+'</p><div class="co">'+e.o.map((o,k)=>'<button type="button" data-co="'+k+'" '+(a!==undefined?"disabled":"")+' class="'+(a!==undefined&&o.ok?"good":"")+(a===k&&!o.ok?" bad":"")+'">'+o.t+'</button>').join("")+'</div>';
+if(a!==undefined)h+='<div class="fb" role="status">'+(x.e[PLAY.k].o[a].ok?'<b class="g">Bon réflexe.</b> ':'<b class="k">Pas idéal.</b> ')+e.o[a].f+'</div><button type="button" class="cbtn" data-cn="1">'+(PLAY.k<N-1?"Suite de l’histoire ▶":"Voir le bilan")+'</button>';
+}else{const g=PLAY.p.filter((a,j)=>x.e[j].o[a].ok).length,best=(st.cas||{})[key]||0;
+h+='<div class="cend">'+g+' bon'+(g>1?"s":"")+' choix sur '+N+'</div><p>'+(g===N?x.w:"Relisez les explications, puis rejouez pour viser le sans-faute.")+'</p>'+(PLAY.gain?'<p><span class="xp" style="margin:0">+'+PLAY.gain+' XP</span></p>':best===N?'':'<p style="color:var(--mut)">Meilleur score gardé : '+best+'/'+N+'. Chaque bon choix de plus rapporte 5 XP.</p>')+'<button type="button" class="cbtn" data-cr="1">Rejouer</button>';}
+box.innerHTML=h}
+function casClick(b){const i=st.cur,s=Math.min(st.step[i]||0,C[i].s.length),x=C[i].s[s].x;
+if(b.dataset.co!==undefined){const k=+b.dataset.co;PLAY.p[PLAY.k]=k;casDraw();const ok=x.e[PLAY.k].o[k].ok,el=document.querySelector('#cas [data-co="'+k+'"]');ok?(pop(el,"Bien vu"),buzz(25)):(pop(el,"Aïe",true),buzz([40,40,40]));return}
+if(b.dataset.cn!==undefined){PLAY.k++;if(PLAY.k>=x.e.length){const g=PLAY.p.filter((a,j)=>x.e[j].o[a].ok).length,best=(st.cas||{})[PLAY.key]||0;PLAY.gain=0;if(g>best){st.cas={...(st.cas||{}),[PLAY.key]:g};PLAY.gain=(g-best)*5;save();progress()}if(g===x.e.length){confetti(false);buzz([60,40,120])}}casDraw();document.getElementById("cas").scrollIntoView({block:"nearest",behavior:calm?"auto":"smooth"});return}
+if(b.dataset.cr!==undefined){PLAY={key:PLAY.key,k:0,p:[]};casDraw()}}
+
+function progress(){
+  const n=C.filter((c,i)=>passed(i)).length;
+  const pct=Math.round(n/C.length*100);
+  document.getElementById("pct").textContent=pct+" %";
+  document.getElementById("pbar").style.width=pct+"%";
+  document.getElementById("pdet").innerHTML=esc(n+(n>1?" capsules validées":" capsule validée")+" sur "+C.length)+'<span class="xp">'+xpOf()+' XP</span>';
+  return n;
+}
+function drawMenu(){
+  menu.innerHTML=C.map((c,i)=>{
+    const lab=passed(i)?"validée":answered(i)?score(i)+"/4":c.d+" min";
+    return `<button id="m${i}" data-i="${i}" class="${st.cur===i?"on":""} ${passed(i)?"ok":""}"><span>${i+1}. ${c.t}</span><em>${c.obj[0]}</em><strong>${lab}</strong></button>`}).join("")
+   +`<button id="m${CERT}" data-i="${CERT}" class="cert ${st.cur===CERT?"on":""} ${progress()===C.length?"ok":""}"><span>Attestation</span><em>Après les ${C.length} quiz</em><strong>${progress()===C.length?"prête":"verrouillée"}</strong></button>`;
+}
+const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}};
+const refs=(l,title,cls)=>l&&l.length?`<div class="${cls}"><b>${title}</b><ul>${l.map(x=>`<li><a href="${x.u}" target="_blank" rel="noopener noreferrer">${x.t}</a> <span class="tag">${x.k}</span> <span class="dom">${dom(x.u)}</span></li>`).join("")}</ul></div>`:"";
+function drawCapsule(i){
+  const c=C[i],n=c.s.length,s=Math.min(st.step[i]||0,n);
+  const tabs=[...c.s.map(x=>x.h),"Quiz"];
+  let body;
+  if(s<n){
+    body=(s===0?`<div class="key"><b>Objectifs de la capsule</b>${c.obj.join(" · ")}</div>`+(c.pre&&c.pre.length?`<div class="pre"><b>📌 Ce qu’il faut savoir avant</b><ul>${c.pre.map(p=>"<li>"+p+"</li>").join("")}</ul></div>`:""):"")+`<h3 style="font-size:22px;margin-top:0">${c.s[s].h}</h3>`+c.s[s].b+(c.s[s].m?`<div class="myth">${c.s[s].m.map(x=>`<div class="mi"><p><span class="mf">❌ On croit souvent :</span> ${x[0]}</p><p><span class="mv">✅ En réalité :</span> ${x[1]}</p></div>`).join("")}</div>`:"")+(c.s[s].d||[]).map(d=>`<details class="deep"><summary><span>🔍</span><span>En détail : ${d.t}<small>${d.s||"Pour comprendre plus finement. Facultatif."}</small></span></summary><div class="db">${d.b}${refs(d.r,"Sources du détail","src")}</div></details>`).join("")+(c.s[s].x?`<div class="cas" id="cas"></div>`:"")+refs(c.s[s].r,"Sources de cet écran","src")+(s===n-1?refs(c.plus,"Pour aller plus loin : vidéos, podcasts, cours","src plus"):"");
+  }else{
+    body=`<h3 style="font-size:22px;margin-top:0">Quiz : ${c.t.toLowerCase()}</h3><p>Une seule réponse par question. La correction s’affiche tout de suite. Il faut 3 bonnes réponses sur 4 pour valider.</p>`+
+    c.q.map((q,j)=>{
+      const a=st.ans[i+"-"+j],done=a!==undefined;
+      return `<div class="q"><h3>${j+1}. ${q.q}</h3><div class="opts">${q.o.map((o,k)=>`<button id="q${i}-${j}-${k}" data-q="${j}" data-k="${k}" ${done?"disabled":""} class="${done&&k===q.a?"good":""} ${done&&k===a&&a!==q.a?"bad":""}">${o}</button>`).join("")}</div>${done?`<div class="ex"><b class="${a===q.a?"g":"k"}">${a===q.a?"Bonne réponse.":"Pas tout à fait."}</b> ${q.e}</div>`:""}</div>`}).join("")+
+    (answered(i)?`<div class="score">${score(i)}/4 · ${passed(i)?"capsule validée":"pas encore validée"}</div>${passed(i)?"":`<button class="btn" id="retry" style="margin-top:10px">Recommencer le quiz</button>`}`:"");
+  }
+  view.innerHTML=`<div class="kicker">Capsule ${i+1} sur ${C.length} · environ ${c.d} minutes</div><h2>${c.t}</h2>
+  <div class="steps" role="tablist">${tabs.map((t,k)=>`<button id="s${k}" data-s="${k}" role="tab" aria-selected="${k===s}" class="${k===s?"on":""} ${k<s?"seen":""}">${t}</button>`).join("")}</div>
+  ${body}
+  <div class="nav2"><button class="btn" id="prev" ${i===0&&s===0?"disabled":""}>Précédent</button>
+  <button class="btn main" id="next">${s<n-1?"Suivant":s===n-1?"Passer au quiz":i<C.length-1?"Capsule suivante":"Voir l’attestation"}</button></div>`;
+}
+function drawCert(){
+  const ok=progress()===C.length;
+  const d=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+  const tot=C.reduce((n,c,i)=>n+score(i),0);
+  view.innerHTML=`<div class="kicker">Fin du parcours</div><h2>Attestation de suivi</h2>`+(ok?
+  `<p>Bravo, les ${C.length} capsules sont validées. Saisissez votre nom pour compléter l’attestation.</p>
+  <div class="field"><label for="nm">Nom et prénom</label><input id="nm" value="${esc(st.name)}" autocomplete="name"></div>
+  <div class="cert-box"><div class="kicker">Attestation de suivi</div><h2>${NAME}</h2><div class="who" id="who">${esc(st.name)||"Votre nom"}</div>
+  <p style="margin:0 auto 8px">a suivi les ${C.length} capsules de la formation et réussi les quiz avec <strong>${tot} bonnes réponses sur ${C.length*4}</strong>.</p><p style="margin:0 auto;color:var(--mut)">Le ${d}</p></div>
+  <div class="nav2"><button class="btn" id="reset">Recommencer le parcours</button><button class="btn main" id="copy">Copier l’attestation</button></div><p id="cmsg" style="margin-top:10px;color:var(--mut)"></p>`
+  :`<p>L’attestation se débloque quand chaque quiz est réussi avec au moins 3 bonnes réponses sur 4.</p><table class="tbl"><thead><tr><th>Capsule</th><th>Résultat</th></tr></thead><tbody>${C.map((c,i)=>`<tr><td>${i+1}. ${c.t}</td><td>${passed(i)?"validée ("+score(i)+"/4)":answered(i)?score(i)+"/4, à refaire":"à faire"}</td></tr>`).join("")}</tbody></table>
+  <div class="nav2"><button class="btn main" id="first">Reprendre là où il reste à faire</button></div>`);
+}
+function draw(){
+  drawMenu();const gp=document.getElementById("glp");if(gp)gp.hidden=true;
+  st.cur===CERT?drawCert():(drawCapsule(st.cur),figs(),casDraw());
+  const h=st.cur===CERT?"attestation":"capsule-"+(st.cur+1);
+  if(location.hash!=="#"+h)history.replaceState(null,"","#"+h);
+  save();
+}
+function go(i,step){st.cur=i;if(step!==undefined&&i<CERT)st.step[i]=step;draw();view.scrollIntoView({block:"start",behavior:"smooth"})}
+function fromHash(){
+  const h=location.hash.slice(1);
+  if(h==="attestation")st.cur=CERT;
+  else{const m=h.match(/^capsule-(\d)$/);if(m&&+m[1]>=1&&+m[1]<=C.length)st.cur=+m[1]-1}
+}
+menu.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)go(+b.dataset.i)});
+view.addEventListener("click",e=>{
+  const g=e.target.closest(".gl");if(g){glShow(g.dataset.g);return}
+  const hs=e.target.closest(".fig .hot");if(hs){hot(hs);return}
+  const b=e.target.closest("button");if(!b)return;
+  const i=st.cur;
+  if(b.dataset.f!==undefined){const f=b.closest(".fig");figSet(f,+f.dataset.at+ +b.dataset.f);return}
+  if(b.closest("#cas")){casClick(b);return}
+  if(b.dataset.s!==undefined){st.step[i]=+b.dataset.s;draw();return}
+  if(b.dataset.q!==undefined){const was=passed(i),j=+b.dataset.q,k=+b.dataset.k;st.ans[i+"-"+j]=k;draw();try{afterAnswer(i,j,k,was)}catch(e){}return}
+  if(b.id==="retry"){C[i].q.forEach((q,j)=>delete st.ans[i+"-"+j]);draw();return}
+  if(b.id==="next"){const n=C[i].s.length,s=st.step[i]||0;s<n?go(i,s+1):go(i+1,0);return}
+  if(b.id==="prev"){const s=st.step[i]||0;s>0?go(i,s-1):i===CERT?go(C.length-1,C[C.length-1].s.length):go(i-1,C[i-1].s.length);return}
+  if(b.id==="first"){const k=C.findIndex((c,j)=>!passed(j));go(k<0?CERT:k);return}
+  if(b.id==="reset"){st={cur:0,step:{},ans:{},cas:{},name:st.name};PLAY=null;draw();return}
+  if(b.id==="copy"){
+    const tot=C.reduce((n,c,j)=>n+score(j),0);
+    const txt=`Attestation de suivi : ${NAME}\n${st.name||"(nom)"} a suivi les ${C.length} capsules et réussi les quiz (${tot}/${C.length*4}).\nLe ${new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}.`;
+    const m=document.getElementById("cmsg");
+    navigator.clipboard.writeText(txt).then(()=>m.textContent="Attestation copiée.",()=>m.textContent="La copie a été refusée par le navigateur.");
+  }
+});
+view.addEventListener("input",e=>{if(e.target.id==="nm"){st.name=e.target.value;document.getElementById("who").textContent=st.name||"Votre nom";save()}});
+view.addEventListener("keydown",e=>{const h=e.target.closest&&e.target.closest(".fig .hot");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();hot(h)}});
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input"))return;
+  if(e.key==="ArrowRight")document.getElementById("next")?.click();
+  if(e.key==="ArrowLeft")document.getElementById("prev")?.click();
+});
+window.addEventListener("hashchange",()=>{fromHash();draw()});
+window.claude?.hot?.snapshot?.(()=>st);
+const start=d=>{if(d&&d.ans)st={...st,...d};fromHash();draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
