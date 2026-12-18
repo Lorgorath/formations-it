@@ -93,6 +93,57 @@ footer{color:var(--mut);font-size:14px}
 .src.plus{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
 @media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}header .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.flow div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.fig{margin:20px 0;max-width:72ch;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px}
+.fig>b{display:block;font:700 15px "Space Grotesk",sans-serif;margin:0 0 8px}
+.fig svg{display:block;width:100%;max-width:520px;margin:0 auto;height:auto;font-family:Inter,system-ui,sans-serif}
+.fig svg text{fill:var(--ink);font-size:16px}
+.fig svg .mu{fill:var(--mut);font-size:14px}
+.fig svg .tt{font-weight:700;font-size:16px}
+.fig svg .ko{fill:var(--ko)}
+.fig svg .ac{fill:var(--acc)}
+.fig svg .bx{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+.fig svg .bxa{fill:var(--soft);stroke:var(--acc);stroke-width:2}
+.fig svg .ok{fill:var(--ok)}
+.fig svg .li{fill:none;stroke:var(--mut);stroke-width:2}
+.fig svg .la{fill:none;stroke:var(--acc);stroke-width:2.5}
+.fig svg .lo{fill:none;stroke:var(--ok);stroke-width:2.5}
+.fig svg .dash{stroke-dasharray:6 5}
+.fig svg .go{stroke-dasharray:6 6;animation:go 1.2s linear infinite}
+@keyframes go{to{stroke-dashoffset:-24}}
+.fig svg [data-k],.fig svg [data-x]{transition:opacity .35s}
+.fig svg .off{opacity:0}
+.fig .cap{min-height:3.2em;margin:10px 2px 0;font-size:15px}
+.fig .cap p{margin:0}
+.fig .cap p[data-c]{display:none}
+.fig .cap p.on{display:block}
+.fig .fnav{display:flex;gap:8px;align-items:center;margin-top:10px}
+.fig .fnav span{flex:1;white-space:nowrap;text-align:center;color:var(--mut);font-size:13px}
+.fig .fnav button{font:600 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.fig .fnav button.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.fig .fnav button:disabled{opacity:.4;cursor:default}
+.fig svg .hot{cursor:pointer;outline:none}
+.fig svg .hot:hover rect,.fig svg .hot:focus-visible rect{stroke:var(--acc);stroke-width:2.5}
+.fig svg .hot.on rect{stroke:var(--acc);stroke-width:3;fill:var(--card)}
+.fig .hint{color:var(--mut);font-size:13px;margin:6px 2px 0}
+.fig .out{margin:8px 2px 0;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px;min-height:2.6em}
+.cas{margin:22px 0;max-width:72ch;border:2px solid var(--acc);border-radius:16px;padding:16px 18px;background:var(--card)}
+.cas .ck{font:700 13px "Space Grotesk",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--acc)}
+.cas h4{margin:4px 0 8px;font:700 19px "Space Grotesk",sans-serif}
+.cas .ctx{color:var(--mut);margin:0 0 12px}
+.cas .cq{font-weight:600;margin:12px 0 8px}
+.cas .co{display:grid;gap:8px}
+.cas .co button{text-align:left;font:15px/1.4 Inter,system-ui,sans-serif;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.cas .co button:disabled{cursor:default}
+.cas .co button.good{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.cas .co button.bad{border-color:var(--ko);box-shadow:inset 4px 0 0 var(--ko)}
+.cas .fb{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft)}
+.cas .fb b.g{color:var(--ok)}.cas .fb b.k{color:var(--ko)}
+.cas .cdots{display:flex;gap:6px;margin:8px 0 0}
+.cas .cdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.cas .cdots i.g{background:var(--ok)}.cas .cdots i.k{background:var(--ko)}.cas .cdots i.c{outline:2px solid var(--acc);outline-offset:1px}
+.cas .cbtn{margin-top:12px;font:600 15px Inter,system-ui,sans-serif;padding:9px 16px;border-radius:10px;border:0;background:var(--acc);color:var(--acc-ink);cursor:pointer}
+.cas .cend{font:700 20px "Space Grotesk",sans-serif;margin:6px 0}
+@media(prefers-reduced-motion:reduce){.fig svg .go{animation:none}}
 .xp{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:20px;background:var(--acc);color:#fff;font:700 13px "Space Grotesk",sans-serif;vertical-align:middle}
 .pop{position:fixed;z-index:50;pointer-events:none;font:700 18px "Space Grotesk",sans-serif;color:var(--ok);text-shadow:0 1px 0 var(--bg);animation:pop 1.1s ease-out forwards}
 .pop.k{color:var(--ko)}
@@ -141,7 +192,7 @@ const C=[{"t":"Pourquoi des bases de données","d":15,"obj":["Distinguer un tabl
 const NAME="Bases de données et données";
 const KEY="elearning-donnees-v1";
 const SHIFT=null;
-let st={cur:0,step:{},ans:{},name:""};
+let st={cur:0,step:{},ans:{},cas:{},name:""};
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")st={...st,...s}}catch(e){}
 if(SHIFT&&(st.v||1)<SHIFT.v){const mv=o=>{const r={};for(const k in o){const[x,y]=String(k).split("-");const n=+x>=SHIFT.from?+x+SHIFT.by:+x;r[y===undefined?n:n+"-"+y]=o[k]}return r};st.ans=mv(st.ans||{});st.step=mv(st.step||{});if(st.cur>=SHIFT.from)st.cur+=SHIFT.by}
 if(SHIFT)st.v=SHIFT.v;
@@ -152,7 +203,7 @@ const answered=i=>C[i].q.every((q,j)=>st.ans[i+"-"+j]!==undefined);
 const passed=i=>answered(i)&&score(i)>=3;
 const CERT=C.length;
 // Game layer: XP, combos, confetti. Same XP rule as the mobile app.
-const xpOf=()=>{let x=0;C.forEach((c,i)=>{x+=10*score(i);if(passed(i))x+=50});if(C.every((c,i)=>passed(i)))x+=200;return x};
+const xpOf=()=>{let x=0;C.forEach((c,i)=>{x+=10*score(i);if(passed(i))x+=50});if(C.every((c,i)=>passed(i)))x+=200;return x+casXp()};
 const calm=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return true}})();
 function pop(el,txt,bad){if(!el)return;const r=el.getBoundingClientRect(),d=document.createElement("div");d.className="pop"+(bad?" k":"");d.textContent=txt;d.style.left=Math.min(innerWidth-140,r.right-110)+"px";d.style.top=(r.top-6)+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}
 function win(title,sub){const d=document.createElement("div");d.className="win";d.setAttribute("role","status");d.innerHTML="<b>"+esc(title)+"</b><span>"+esc(sub)+"</span>";document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
@@ -165,6 +216,31 @@ const q=document.getElementById("q"+i+"-"+j+"-"+k),box=q&&q.closest(".q");
 if(ok){pop(q,st.combo>=2?"+10 XP · "+st.combo+" d’affilée":"+10 XP");box&&box.classList.add("yes");buzz(25)}else{pop(q,"Raté !",true);box&&box.classList.add("nope");buzz([40,40,40])}
 if(!was&&passed(i)){const perfect=score(i)===4,all=C.every((c,n)=>passed(n));setTimeout(()=>{confetti(all);buzz([60,40,120]);win(all?"Parcours terminé !":perfect?"Sans faute !":"Capsule validée !",all?"+50 XP et +200 XP de fin de parcours. Votre attestation est prête.":"+50 XP"+(perfect?" · 4 bonnes réponses sur 4":""))},350)}}
 const menu=document.getElementById("menu"),view=document.getElementById("view");
+// Diagrams (step by step, or tap a part to read about it) and practical cases (5 XP per good choice, best run kept).
+function casXp(){return Object.values(st.cas||{}).reduce((n,v)=>n+(+v||0),0)*5}
+function figSet(f,k){const n=+f.dataset.n;k=Math.max(0,Math.min(n-1,k));f.dataset.at=k;
+f.querySelectorAll("svg [data-k],svg [data-x]").forEach(e=>e.classList.toggle("off",(e.dataset.k!==undefined&&+e.dataset.k>k)||(e.dataset.x!==undefined&&k>=+e.dataset.x)));
+f.querySelectorAll(".cap p[data-c]").forEach(p=>p.classList.toggle("on",+p.dataset.c===k));
+const pv=f.querySelector("[data-f='-1']"),nx=f.querySelector("[data-f='1']"),sp=f.querySelector(".fnav span");
+if(pv)pv.disabled=k===0;if(nx)nx.disabled=k===n-1;if(sp)sp.textContent=(k+1)+" / "+n}
+function figs(){view.querySelectorAll(".fig[data-n]").forEach(f=>{if(!f.querySelector(".fnav"))f.insertAdjacentHTML("beforeend",'<div class="fnav"><button type="button" data-f="-1">◀ Retour</button><span></span><button type="button" class="main" data-f="1">Suite ▶</button></div>');figSet(f,0)});
+view.querySelectorAll(".fig .hot").forEach(h=>{h.setAttribute("tabindex","0");h.setAttribute("role","button");if(h.dataset.h)h.setAttribute("aria-label",h.dataset.h)})}
+function hot(h){const f=h.closest(".fig");f.querySelectorAll(".hot.on").forEach(x=>x.classList.remove("on"));h.classList.add("on");const o=f.querySelector(".out");if(o)o.innerHTML="<b>"+esc(h.dataset.h||"")+"</b> "+esc(h.dataset.t||"")}
+let PLAY=null;
+function casDraw(){const box=document.getElementById("cas");if(!box||!C[st.cur])return;const i=st.cur,s=Math.min(st.step[i]||0,C[i].s.length),x=C[i].s[s]&&C[i].s[s].x;if(!x)return;const key=i+"-"+s,N=x.e.length;
+if(!PLAY||PLAY.key!==key)PLAY={key,k:0,p:[]};
+let h='<div class="ck">🎮 Cas pratique · à vous de jouer</div><h4>'+x.t+'</h4><p class="ctx">'+x.c+'</p>';
+h+='<div class="cdots" aria-hidden="true">'+x.e.map((e,j)=>'<i class="'+(PLAY.p[j]===undefined?"":e.o[PLAY.p[j]].ok?"g":"k")+(j===PLAY.k?" c":"")+'"></i>').join("")+'</div>';
+if(PLAY.k<N){const e=x.e[PLAY.k],a=PLAY.p[PLAY.k];
+h+='<p class="cq">'+(PLAY.k+1)+'/'+N+' · '+e.q+'</p><div class="co">'+e.o.map((o,k)=>'<button type="button" data-co="'+k+'" '+(a!==undefined?"disabled":"")+' class="'+(a!==undefined&&o.ok?"good":"")+(a===k&&!o.ok?" bad":"")+'">'+o.t+'</button>').join("")+'</div>';
+if(a!==undefined)h+='<div class="fb" role="status">'+(x.e[PLAY.k].o[a].ok?'<b class="g">Bon réflexe.</b> ':'<b class="k">Pas idéal.</b> ')+e.o[a].f+'</div><button type="button" class="cbtn" data-cn="1">'+(PLAY.k<N-1?"Suite de l’histoire ▶":"Voir le bilan")+'</button>';
+}else{const g=PLAY.p.filter((a,j)=>x.e[j].o[a].ok).length,best=(st.cas||{})[key]||0;
+h+='<div class="cend">'+g+' bon'+(g>1?"s":"")+' choix sur '+N+'</div><p>'+(g===N?x.w:"Relisez les explications, puis rejouez pour viser le sans-faute.")+'</p>'+(PLAY.gain?'<p><span class="xp" style="margin:0">+'+PLAY.gain+' XP</span></p>':best===N?'':'<p style="color:var(--mut)">Meilleur score gardé : '+best+'/'+N+'. Chaque bon choix de plus rapporte 5 XP.</p>')+'<button type="button" class="cbtn" data-cr="1">Rejouer</button>';}
+box.innerHTML=h}
+function casClick(b){const i=st.cur,s=Math.min(st.step[i]||0,C[i].s.length),x=C[i].s[s].x;
+if(b.dataset.co!==undefined){const k=+b.dataset.co;PLAY.p[PLAY.k]=k;casDraw();const ok=x.e[PLAY.k].o[k].ok,el=document.querySelector('#cas [data-co="'+k+'"]');ok?(pop(el,"Bien vu"),buzz(25)):(pop(el,"Aïe",true),buzz([40,40,40]));return}
+if(b.dataset.cn!==undefined){PLAY.k++;if(PLAY.k>=x.e.length){const g=PLAY.p.filter((a,j)=>x.e[j].o[a].ok).length,best=(st.cas||{})[PLAY.key]||0;PLAY.gain=0;if(g>best){st.cas={...(st.cas||{}),[PLAY.key]:g};PLAY.gain=(g-best)*5;save();progress()}if(g===x.e.length){confetti(false);buzz([60,40,120])}}casDraw();document.getElementById("cas").scrollIntoView({block:"nearest",behavior:calm?"auto":"smooth"});return}
+if(b.dataset.cr!==undefined){PLAY={key:PLAY.key,k:0,p:[]};casDraw()}}
 
 function progress(){
   const n=C.filter((c,i)=>passed(i)).length;
@@ -187,7 +263,7 @@ function drawCapsule(i){
   const tabs=[...c.s.map(x=>x.h),"Quiz"];
   let body;
   if(s<n){
-    body=(s===0?`<div class="key"><b>Objectifs de la capsule</b>${c.obj.join(" · ")}</div>`:"")+`<h3 style="font-size:22px;margin-top:0">${c.s[s].h}</h3>`+c.s[s].b+refs(c.s[s].r,"Sources de cet écran","src")+(s===n-1?refs(c.plus,"Pour aller plus loin : vidéos, podcasts, cours","src plus"):"");
+    body=(s===0?`<div class="key"><b>Objectifs de la capsule</b>${c.obj.join(" · ")}</div>`:"")+`<h3 style="font-size:22px;margin-top:0">${c.s[s].h}</h3>`+c.s[s].b+(c.s[s].x?`<div class="cas" id="cas"></div>`:"")+refs(c.s[s].r,"Sources de cet écran","src")+(s===n-1?refs(c.plus,"Pour aller plus loin : vidéos, podcasts, cours","src plus"):"");
   }else{
     body=`<h3 style="font-size:22px;margin-top:0">Quiz : ${c.t.toLowerCase()}</h3><p>Une seule réponse par question. La correction s’affiche tout de suite. Il faut 3 bonnes réponses sur 4 pour valider.</p>`+
     c.q.map((q,j)=>{
@@ -216,7 +292,7 @@ function drawCert(){
 }
 function draw(){
   drawMenu();
-  st.cur===CERT?drawCert():drawCapsule(st.cur);
+  st.cur===CERT?drawCert():(drawCapsule(st.cur),figs(),casDraw());
   const h=st.cur===CERT?"attestation":"capsule-"+(st.cur+1);
   if(location.hash!=="#"+h)history.replaceState(null,"","#"+h);
   save();
@@ -229,15 +305,18 @@ function fromHash(){
 }
 menu.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)go(+b.dataset.i)});
 view.addEventListener("click",e=>{
+  const hs=e.target.closest(".fig .hot");if(hs){hot(hs);return}
   const b=e.target.closest("button");if(!b)return;
   const i=st.cur;
+  if(b.dataset.f!==undefined){const f=b.closest(".fig");figSet(f,+f.dataset.at+ +b.dataset.f);return}
+  if(b.closest("#cas")){casClick(b);return}
   if(b.dataset.s!==undefined){st.step[i]=+b.dataset.s;draw();return}
   if(b.dataset.q!==undefined){const was=passed(i),j=+b.dataset.q,k=+b.dataset.k;st.ans[i+"-"+j]=k;draw();try{afterAnswer(i,j,k,was)}catch(e){}return}
   if(b.id==="retry"){C[i].q.forEach((q,j)=>delete st.ans[i+"-"+j]);draw();return}
   if(b.id==="next"){const n=C[i].s.length,s=st.step[i]||0;s<n?go(i,s+1):go(i+1,0);return}
   if(b.id==="prev"){const s=st.step[i]||0;s>0?go(i,s-1):i===CERT?go(C.length-1,C[C.length-1].s.length):go(i-1,C[i-1].s.length);return}
   if(b.id==="first"){const k=C.findIndex((c,j)=>!passed(j));go(k<0?CERT:k);return}
-  if(b.id==="reset"){st={cur:0,step:{},ans:{},name:st.name};draw();return}
+  if(b.id==="reset"){st={cur:0,step:{},ans:{},cas:{},name:st.name};PLAY=null;draw();return}
   if(b.id==="copy"){
     const tot=C.reduce((n,c,j)=>n+score(j),0);
     const txt=`Attestation de suivi : ${NAME}\n${st.name||"(nom)"} a suivi les ${C.length} capsules et réussi les quiz (${tot}/${C.length*4}).\nLe ${new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}.`;
@@ -246,6 +325,7 @@ view.addEventListener("click",e=>{
   }
 });
 view.addEventListener("input",e=>{if(e.target.id==="nm"){st.name=e.target.value;document.getElementById("who").textContent=st.name||"Votre nom";save()}});
+view.addEventListener("keydown",e=>{const h=e.target.closest&&e.target.closest(".fig .hot");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();hot(h)}});
 document.addEventListener("keydown",e=>{
   if(e.target.closest("input"))return;
   if(e.key==="ArrowRight")document.getElementById("next")?.click();

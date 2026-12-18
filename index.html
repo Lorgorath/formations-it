@@ -219,14 +219,15 @@ const answers=prog.reduce((n,p)=>n+p.a,0);
 if(answers>g.answers&&!g.days.includes(today()))g.days.push(today());
 g.answers=answers;g.days=g.days.slice(-400);saveG(g);
 const passed=prog.reduce((n,p)=>n+p.d,0),done=prog.filter(p=>p.d===p.n).length;
-const xp=prog.reduce((n,p)=>n+10*p.c+50*p.d+(p.d===p.n?200:0),0)+g.bonus;
+const xp=prog.reduce((n,p)=>n+10*p.c+50*p.d+(p.d===p.n?200:0)+5*p.x,0)+g.bonus;
 let r=0;RANKS.forEach((k,i)=>{if(xp>=k[0])r=i});
 const x={g,prog,passed,done,xp,rank:r,streak:streak(g.days),perfect:prog.reduce((n,p)=>n+p.p4,0),active:g.days.includes(today())};
 x.badges=BADGES.filter(b=>b[4](x)).map(b=>b[0]);return x}
 function prog2(m){let s=null;try{s=JSON.parse(localStorage.getItem(m.key)||"null")}catch(e){}
 const a=(s&&s.ans)||{};let d=0,c=0,p4=0,n=0;
 m.ak.forEach((k,i)=>{let ok=0,all=true;k.forEach((r,j)=>{const v=a[i+"-"+j];if(v===undefined)all=false;else{n++;if(v===r)ok++}});c+=ok;if(all&&ok>=3)d++;if(all&&ok===4)p4++});
-return{d,n:m.ak.length,c,p4,a:n}}
+const x=Object.values((s&&s.cas)||{}).reduce((t,v)=>t+(+v||0),0);
+return{d,n:m.ak.length,c,p4,a:n,x}}
 const calm=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return true}})();
 function confetti(){if(calm)return;const c=document.createElement("canvas");c.className="confetti";document.body.appendChild(c);const x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,cols=["#ff2e7e","#4fd6a2","#ffd23f","#3fa9ff","#ffffff"];
 const P=Array.from({length:180},()=>({x:W/2+(Math.random()-.5)*W*.4,y:H*.3,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:Math.random()*7+4,r:Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
@@ -273,7 +274,7 @@ defis.innerHTML='<div class="wrap"><h2 class="sec" style="margin-top:20px">Quiz 
 +'<div class="fcard"><label for="ftheme">Thème</label><select id="ftheme"><option value="">Tous les parcours</option>'+opts+'</select><div id="fbox"><div class="fq end"><p>Record : '+x.g.best+' / 5 · '+x.g.plays+' partie'+(x.g.plays>1?'s':'')+' jouée'+(x.g.plays>1?'s':'')+'</p><button class="go" type="button" id="fgo">Lancer le quiz éclair</button></div></div></div>'
 +'<h2 class="sec">Badges</h2><ul class="badges" id="badges"></ul>'
 +'<h2 class="sec">Les niveaux</h2><ol class="ranks">'+RANKS.map((r,i)=>'<li class="'+(i<=x.rank?'on':'')+'"><b>'+esc(r[1])+'</b><span>'+r[0]+' XP</span></li>').join("")+'</ol>'
-+'<p class="note">Comment gagner des XP : 10 par bonne réponse dans un parcours, 50 par capsule validée, 200 par parcours terminé, jusqu’à 150 par jour au quiz éclair, et 5 par article de la veille IA ouvert (6 par jour).</p></div>';
++'<p class="note">Comment gagner des XP : 10 par bonne réponse dans un parcours, 50 par capsule validée, 200 par parcours terminé, 5 par bon choix dans un cas pratique, jusqu’à 150 par jour au quiz éclair, et 5 par article de la veille IA ouvert (6 par jour).</p></div>';
 renderBadges(x);celebrate(x)}
 defis.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
 if(b.id==="fgo"||b.id==="fagain"){flashStart(document.getElementById("ftheme").value);return}

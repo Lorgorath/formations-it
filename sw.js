@@ -1,7 +1,7 @@
 // Offline cache: app files first, then fonts as they are used.
 // Also: AI news notifications (periodic background sync, or Web Push sent by the GitHub robot).
 importScripts("veille-regles.js");
-const V = "formations-it-e19864caf9";
+const V = "formations-it-0c5c47d887";
 const RK = "formations-it-reglages";
 const readJ = async (k, d) => { try { const r = await (await caches.open(RK)).match(k); return r ? await r.json() : d; } catch (e) { return d; } };
 const writeJ = async (k, v) => (await caches.open(RK)).put(k, new Response(JSON.stringify(v), { headers: { "content-type": "application/json" } }));
