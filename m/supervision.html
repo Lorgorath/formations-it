@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Formation Supervision et sauvegarde</title>
+<meta name="claude:search" content="E-learning exploitation : supervision, métriques, seuils, alertes, SNMP, agent, Zabbix, Prometheus, Centreon, quatre signaux, latence, trafic, erreurs, saturation, tableau de bord, astreinte, sauvegarde, 3-2-1, hors ligne, immuable, chiffrement, test de restauration, rançongiciel, RPO, RTO, PCA, PRA, plan de continuité, plan de reprise, exercice de crise.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--card:light-dark(#ffffff,#0c3344);--soft:light-dark(#eef8fb,#0a2b39);--mut:light-dark(#3b5866,#9cc2cf);--line:light-dark(#b9dbe6,#1d4a5c);--acc:#ff2e7e;--acc-ink:#ffffff;--ok:light-dark(#0a7a55,#4fd6a2);--ko:light-dark(#c0123f,#ff7aa3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+ul{margin:0 0 12px;padding-left:20px;max-width:68ch}
+li{margin:4px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+header p{color:var(--mut);margin:12px 0 0}
+.meter{min-width:260px}
+.meter b{font:700 40px/1 "Space Grotesk",sans-serif}
+.meter small{display:block;color:var(--mut);font-size:14px;margin-bottom:8px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+main .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+nav{display:grid;gap:8px;position:sticky;top:16px}
+nav button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;padding:12px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+nav button span{font-weight:600;line-height:1.3}
+nav button em{font-style:normal;font-size:13px;color:var(--mut);grid-column:1}
+nav button strong{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;padding:3px 8px;border-radius:20px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button.on em,nav button.on strong{color:var(--bg);border-color:var(--bg)}
+nav button.ok strong{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+nav button.cert{border-style:dashed}
+article{background:var(--card);border-radius:16px;padding:clamp(20px,3.5vw,40px);border:1px solid var(--line)}
+.kicker{color:var(--mut);font-size:14px;margin-bottom:8px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 26px}
+.steps button{flex:1 1 60px;min-height:44px;border:0;background:none;padding:0;display:grid;align-content:center;gap:6px;font-size:13px;color:var(--mut);text-align:left}
+.steps button::before{content:"";height:6px;border-radius:4px;background:var(--line)}
+.steps button.seen::before{background:var(--mut)}
+.steps button.on{color:var(--ink);font-weight:600}
+.steps button.on::before{background:var(--acc)}
+.key{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0;max-width:72ch}
+.key b{display:block;margin-bottom:4px}
+.case{border:1px dashed var(--mut);border-radius:12px;padding:16px 18px;margin:18px 0;max-width:72ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:16px 0}
+.grid2>div{background:var(--soft);border-radius:12px;padding:14px 16px}
+.grid2 h4{margin:0 0 6px;font:700 17px "Space Grotesk",sans-serif}
+.flow{display:grid;gap:8px;margin:16px 0;max-width:72ch}
+.flow div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;background:var(--soft);border-radius:10px;padding:10px 14px}
+.flow b{font-family:"Space Grotesk",sans-serif;color:var(--acc)}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--ink);background:none;font-weight:600}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.q{border-top:1px solid var(--line);padding:18px 0}
+.q h3{margin:0 0 12px;font-size:18px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.opts button.good{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.opts button.bad{border-color:var(--ko);box-shadow:inset 4px 0 0 var(--ko)}
+.opts button:disabled{cursor:default}
+.ex{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:15px}
+.ex b.g{color:var(--ok)}.ex b.k{color:var(--ko)}
+.score{font:700 22px "Space Grotesk",sans-serif;margin-top:10px}
+.cert-box{border:2px solid var(--ink);border-radius:14px;padding:clamp(20px,4vw,44px);margin-top:20px;text-align:center}
+.cert-box h2{margin:10px 0}
+.cert-box .who{font:700 clamp(24px,3.4vw,36px) "Space Grotesk",sans-serif;color:var(--acc);margin:14px 0}
+.field{display:grid;gap:6px;margin:16px 0;max-width:420px}
+.field input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.tbl td,.tbl th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:14px 0;max-width:80ch;white-space:pre}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:5px}
+pre code{background:none;padding:0}
+footer{color:var(--mut);font-size:14px}
+.src{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;max-width:80ch}
+.src b{font-family:"Space Grotesk",sans-serif;font-size:15px}
+.src ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.src a{color:var(--ink);text-underline-offset:3px;font-weight:600}
+.src a:hover{color:var(--acc)}
+.src .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:var(--soft);border:1px solid var(--line);margin-left:4px}
+.src .dom{color:var(--mut);font-size:13px}
+.src.plus{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}header .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.flow div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.fig{margin:20px 0;max-width:72ch;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px}
+.fig>b{display:block;font:700 15px "Space Grotesk",sans-serif;margin:0 0 8px}
+.fig svg{display:block;width:100%;max-width:520px;margin:0 auto;height:auto;font-family:Inter,system-ui,sans-serif}
+.fig svg text{fill:var(--ink);font-size:16px}
+.fig svg .mu{fill:var(--mut);font-size:14px}
+.fig svg .tt{font-weight:700;font-size:16px}
+.fig svg .ko{fill:var(--ko)}
+.fig svg .ac{fill:var(--acc)}
+.fig svg .bx{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+.fig svg .bxa{fill:var(--soft);stroke:var(--acc);stroke-width:2}
+.fig svg .ok{fill:var(--ok)}
+.fig svg .mua{fill:var(--mut)}
+.fig svg .okb{fill:color-mix(in srgb,var(--ok) 30%,var(--soft));stroke:var(--ok);stroke-width:1.5}
+.fig svg .acb{fill:color-mix(in srgb,var(--acc) 25%,var(--soft));stroke:var(--acc);stroke-width:1.5}
+.fig svg .nob{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+.fig svg .li{fill:none;stroke:var(--mut);stroke-width:2}
+.fig svg .la{fill:none;stroke:var(--acc);stroke-width:2.5}
+.fig svg .lo{fill:none;stroke:var(--ok);stroke-width:2.5}
+.fig svg .dash{stroke-dasharray:6 5}
+.fig svg .go{stroke-dasharray:6 6;animation:go 1.2s linear infinite}
+@keyframes go{to{stroke-dashoffset:-24}}
+.fig svg [data-k],.fig svg [data-x]{transition:opacity .35s}
+.fig svg .off{opacity:0}
+.fig .cap{min-height:3.2em;margin:10px 2px 0;font-size:15px}
+.fig .cap p{margin:0}
+.fig .cap p[data-c]{display:none}
+.fig .cap p.on{display:block}
+.fig .fnav{display:flex;gap:8px;align-items:center;margin-top:10px}
+.fig .fnav span{flex:1;white-space:nowrap;text-align:center;color:var(--mut);font-size:13px}
+.fig .fnav button{font:600 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.fig .fnav button.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.fig .fnav button:disabled{opacity:.4;cursor:default}
+.fig svg .hot{cursor:pointer;outline:none}
+.fig svg .hot:hover rect,.fig svg .hot:focus-visible rect{stroke:var(--acc);stroke-width:2.5}
+.fig svg .hot.on rect{stroke:var(--acc);stroke-width:3;fill:var(--card)}
+.fig .hint{color:var(--mut);font-size:13px;margin:6px 2px 0}
+.fig .out{margin:8px 2px 0;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px;min-height:2.6em}
+.cas{margin:22px 0;max-width:72ch;border:2px solid var(--acc);border-radius:16px;padding:16px 18px;background:var(--card)}
+.cas .ck{font:700 13px "Space Grotesk",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--acc)}
+.cas h4{margin:4px 0 8px;font:700 19px "Space Grotesk",sans-serif}
+.cas .ctx{color:var(--mut);margin:0 0 12px}
+.cas .cq{font-weight:600;margin:12px 0 8px}
+.cas .co{display:grid;gap:8px}
+.cas .co button{text-align:left;font:15px/1.4 Inter,system-ui,sans-serif;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.cas .co button:disabled{cursor:default}
+.cas .co button.good{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.cas .co button.bad{border-color:var(--ko);box-shadow:inset 4px 0 0 var(--ko)}
+.cas .fb{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft)}
+.cas .fb b.g{color:var(--ok)}.cas .fb b.k{color:var(--ko)}
+.cas .cdots{display:flex;gap:6px;margin:8px 0 0}
+.cas .cdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.cas .cdots i.g{background:var(--ok)}.cas .cdots i.k{background:var(--ko)}.cas .cdots i.c{outline:2px solid var(--acc);outline-offset:1px}
+.cas .cbtn{margin-top:12px;font:600 15px Inter,system-ui,sans-serif;padding:9px 16px;border-radius:10px;border:0;background:var(--acc);color:var(--acc-ink);cursor:pointer}
+.cas .cend{font:700 20px "Space Grotesk",sans-serif;margin:6px 0}
+@media(prefers-reduced-motion:reduce){.fig svg .go{animation:none}}
+.xp{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:20px;background:var(--acc);color:#fff;font:700 13px "Space Grotesk",sans-serif;vertical-align:middle}
+.pop{position:fixed;z-index:50;pointer-events:none;font:700 18px "Space Grotesk",sans-serif;color:var(--ok);text-shadow:0 1px 0 var(--bg);animation:pop 1.1s ease-out forwards}
+.pop.k{color:var(--ko)}
+@keyframes pop{0%{opacity:0;transform:translateY(6px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.1)}100%{opacity:0;transform:translateY(-46px) scale(1)}}
+.q.nope{animation:nope .35s}
+@keyframes nope{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.q.yes .opts button.good{animation:yes .5s}
+@keyframes yes{50%{transform:scale(1.03)}}
+.win{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:51;background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:16px 22px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25);animation:winin .4s ease-out;max-width:90vw}
+.win b{display:block;font:700 22px "Space Grotesk",sans-serif}
+.win span{color:var(--mut)}
+@keyframes winin{from{opacity:0;transform:translate(-50%,-12px) scale(.9)}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:49}
+@media(prefers-reduced-motion:reduce){.pop,.q.nope,.q.yes .opts button.good,.win{animation:none}.pop{opacity:0}
+*{transition:none!important;scroll-behavior:auto!important}}
+.pre{margin:0 0 18px;max-width:72ch;border-left:4px solid var(--acc);background:var(--soft);border-radius:0 12px 12px 0;padding:12px 16px}
+.pre b{display:block;font:700 15px "Space Grotesk",sans-serif;margin-bottom:4px}
+.pre ul{margin:4px 0 0;padding-left:20px}.pre li{margin:3px 0}
+.myth{margin:18px 0;max-width:72ch;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:6px 16px}
+.myth .mi{padding:10px 0;border-bottom:1px dashed var(--line)}.myth .mi:last-child{border-bottom:0}
+.myth p{margin:2px 0}.myth .mf{color:var(--ko);font-weight:700}.myth .mv{color:var(--ok);font-weight:700}
+details.deep{margin:18px 0;max-width:72ch;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+details.deep>summary{cursor:pointer;list-style:none;padding:14px 16px;font:700 16px "Space Grotesk",sans-serif;display:flex;gap:10px;align-items:center}
+details.deep>summary::-webkit-details-marker{display:none}
+details.deep>summary::after{content:"＋";margin-left:auto;color:var(--acc);font-size:20px}
+details.deep[open]>summary::after{content:"−"}
+details.deep>summary small{display:block;font:400 13px Inter,system-ui,sans-serif;color:var(--mut)}
+details.deep>.db{padding:0 16px 14px;border-top:1px solid var(--line)}
+details.deep .src{margin-top:12px}
+.gl{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:help;text-decoration:underline dotted var(--acc) 2px;text-underline-offset:3px}
+#glp{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;width:min(560px,calc(100vw - 24px));background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+#glp h4{margin:0 30px 2px 0;font:700 18px "Space Grotesk",sans-serif}#glp .gx{color:var(--mut);font-size:14px;margin:0 0 6px}
+#glp p{margin:6px 0}#glp .ge{color:var(--mut);font-size:15px}
+#glp .gc{position:absolute;top:8px;right:10px;background:none;border:0;font-size:22px;color:var(--mut);cursor:pointer}
+.fig .wk{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:15px}
+.fig .wk.off{display:none}.fig .wk.now{border-color:var(--acc)}
+.fig .wk code,.fig .wk pre{font:14px/1.45 ui-monospace,Consolas,monospace}.fig .wk pre{margin:6px 0 0;white-space:pre-wrap;word-break:break-word}
+.fig .wk b{font-family:"Space Grotesk",sans-serif}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#dff1f7;--ink:#06222e;--card:#ffffff;--soft:#eef8fb;--mut:#3b5866;--line:#b9dbe6;--ok:#0a7a55;--ko:#c0123f}@media (prefers-color-scheme:dark){:root{--bg:#06222e;--ink:#dff1f7;--card:#0c3344;--soft:#0a2b39;--mut:#9cc2cf;--line:#1d4a5c;--ok:#4fd6a2;--ko:#ff7aa3}}:root[data-theme=light]{--bg:#dff1f7;--ink:#06222e;--card:#ffffff;--soft:#eef8fb;--mut:#3b5866;--line:#b9dbe6;--ok:#0a7a55;--ko:#c0123f}:root[data-theme=dark]{--bg:#06222e;--ink:#dff1f7;--card:#0c3344;--soft:#0a2b39;--mut:#9cc2cf;--line:#1d4a5c;--ok:#4fd6a2;--ko:#ff7aa3}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Supervision, sauvegarde et continuité</h1>
+      <p>4 capsules de 10 à 15 minutes, chacune suivie d’un quiz corrigé. Les fiches du Cigref du technicien d’exploitation, du technicien réseaux et de l’expert cybersécurité citent la supervision, la sauvegarde et les plans de secours. Ce parcours explique comment voir une panne avant les utilisateurs, comment sauvegarder pour pouvoir vraiment restaurer, et comment préparer la continuité et la reprise d’activité. Obtenez au moins 3 bonnes réponses sur 4 à chaque quiz pour débloquer votre attestation.</p>
+    </div>
+    <div class="meter" aria-live="polite">
+      <small>Votre progression</small>
+      <b id="pct">0 %</b>
+      <div class="bar"><i id="pbar" style="width:0"></i></div>
+      <small id="pdet" style="margin-top:8px"></small>
+    </div>
+  </div>
+</header>
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <nav id="menu" aria-label="Capsules"></nav>
+    <article id="view" aria-live="polite"></article>
+  </div>
+</main>
+<footer class="band" style="padding-top:0">
+  <div class="wrap">Formation à visée pédagogique ; les définitions et recommandations viennent des sources indiquées sous chaque écran. Votre progression est gardée dans ce navigateur seulement.</div>
+</footer>
+<script>
+{
+const C=[{"t":"Superviser pour voir avant les utilisateurs","d":14,"obj":["Comprendre métriques, seuils et alertes","Connaître les quatre signaux essentiels","Écrire des alertes utiles, sans bruit"],"s":[{"h":"Métriques, seuils, alertes","b":"<p>La <strong>supervision</strong> collecte en continu des mesures (processeur, mémoire, disque, temps de réponse, état des services) et prévient quand une mesure franchit un <strong>seuil</strong>.</p>\n<table class=\"tbl\"><tbody>\n<tr><td><strong>Agent</strong></td><td>petit programme installé sur le serveur qui envoie ses mesures</td></tr>\n<tr><td><strong>SNMP</strong></td><td>protocole pour interroger <button type=\"button\" class=\"gl\" data-g=\"171\">commutateurs</button>, imprimantes, onduleurs</td></tr>\n<tr><td><strong>Outils</strong></td><td>Zabbix, Centreon, Prometheus, ou la supervision intégrée du cloud</td></tr></tbody></table>","r":[{"t":"Zabbix : manuel (en français)","u":"https://www.zabbix.com/documentation/current/fr/manual","k":"doc"},{"t":"Prometheus : présentation","u":"https://prometheus.io/docs/introduction/overview/","k":"doc"}]},{"h":"Les quatre signaux essentiels","b":"<p>Le livre <button type=\"button\" class=\"gl\" data-g=\"148\">SRE</button> de Google propose de surveiller d’abord quatre signaux pour tout service utilisé par des personnes :</p>\n<table class=\"tbl\"><tbody>\n<tr><td><strong>Latence</strong></td><td>le temps de réponse</td></tr>\n<tr><td><strong>Trafic</strong></td><td>la quantité de demandes</td></tr>\n<tr><td><strong>Erreurs</strong></td><td>la part de demandes qui échouent</td></tr>\n<tr><td><strong>Saturation</strong></td><td>à quel point la ressource la plus limitée est pleine</td></tr></tbody></table>\n<div class=\"key\"><b>À retenir</b>Mieux vaut savoir que le site répond lentement que de connaître le processeur à 80 % : on part de ce que vit l’utilisateur.</div>","r":[{"t":"Google SRE : superviser des systèmes distribués","u":"https://sre.google/sre-book/monitoring-distributed-systems/","k":"livre"}]},{"h":"Des alertes utiles","b":"<div class=\"grid2\"><div><h4>Une bonne alerte</h4>Demande une action humaine, dit quoi regarder, renvoie vers la consigne d’exploitation (runbook).</div><div><h4>Le bruit</h4>Trop d’alertes inutiles, et l’équipe finit par ne plus les lire : la vraie panne passe inaperçue.</div></div>\n<div class=\"case\"><p><strong>Exemple.</strong> « Disque C: à 90 % » toutes les nuits : ou on agrandit le disque, ou on règle le seuil, ou on automatise le nettoyage. On ne laisse pas sonner.</p></div>","r":[{"t":"Google SRE : superviser des systèmes distribués","u":"https://sre.google/sre-book/monitoring-distributed-systems/","k":"livre"},{"t":"Google SRE : être d’astreinte","u":"https://sre.google/sre-book/being-on-call/","k":"livre"}]}],"plus":[{"t":"Google SRE : superviser des systèmes distribués","u":"https://sre.google/sre-book/monitoring-distributed-systems/","k":"livre"},{"t":"Prometheus : présentation","u":"https://prometheus.io/docs/introduction/overview/","k":"doc"},{"t":"Zabbix : manuel (en français)","u":"https://www.zabbix.com/documentation/current/fr/manual","k":"doc"}],"q":[{"q":"Quels sont les quatre signaux du livre SRE ?","o":["Latence, trafic, erreurs, saturation","Processeur, mémoire, disque, réseau","Coût, délai, qualité, risque"],"a":0,"e":"On part de ce que vit l’utilisateur du service."},{"q":"À quoi sert SNMP ?","o":["À interroger des équipements réseau et matériels","À chiffrer les sauvegardes","À envoyer des courriels"],"a":0,"e":"Commutateurs, imprimantes, onduleurs le parlent."},{"q":"Une alerte sonne toutes les nuits sans que personne n’agisse. Que faire ?","o":["La laisser","Corriger la cause, ajuster le seuil ou automatiser","Couper toute la supervision"],"a":1,"e":"Le bruit cache les vraies pannes."},{"q":"Une bonne alerte :","o":["Demande une action et renvoie vers une consigne","Prévient de tout, tout le temps","Ne dit pas quoi regarder"],"a":0,"e":"Elle est utile et actionnable."}]},{"t":"Sauvegarder pour pouvoir restaurer","d":14,"obj":["Appliquer la règle des copies multiples et hors ligne","Protéger les sauvegardes des rançongiciels","Tester réellement la restauration"],"s":[{"h":"Plusieurs copies, dont une hors ligne","b":"<p>Une règle simple, souvent appelée <strong>3-2-1</strong> : trois copies des données, sur deux supports différents, dont une hors du site.</p>\n<p>Cybermalveillance.gouv.fr insiste sur un point : <strong>déconnecter</strong> le support de sauvegarde après usage. Une sauvegarde branchée en permanence peut être chiffrée par un <button type=\"button\" class=\"gl\" data-g=\"62\">rançongiciel</button> en même temps que les données.</p>","r":[{"t":"Cybermalveillance.gouv.fr : les sauvegardes","u":"https://www.cybermalveillance.gouv.fr/tous-nos-contenus/bonnes-pratiques/sauvegardes","k":"guide officiel"},{"t":"ANSSI : attaques par rançongiciels, tous concernés","u":"https://cyber.gouv.fr/publications/attaques-par-rancongiciels-tous-concernes","k":"guide officiel"}]},{"h":"Protéger les sauvegardes","b":"<table class=\"tbl\"><tbody>\n<tr><td><strong>Hors ligne ou immuable</strong></td><td>une copie que personne, même un administrateur piraté, ne peut modifier ni effacer pendant sa durée de conservation</td></tr>\n<tr><td><strong>Comptes séparés</strong></td><td>la console de sauvegarde n’utilise pas les comptes de l’annuaire principal</td></tr>\n<tr><td><strong>Chiffrement</strong></td><td>des sauvegardes de données sensibles, avec des clés gardées ailleurs</td></tr></tbody></table>\n<div class=\"key\"><b>Pourquoi</b>L’ANSSI rappelle que les attaquants cherchent d’abord à détruire les sauvegardes avant de lancer un <button type=\"button\" class=\"gl\" data-g=\"62\">rançongiciel</button>.</div>","r":[{"t":"ANSSI : attaques par rançongiciels, tous concernés","u":"https://cyber.gouv.fr/publications/attaques-par-rancongiciels-tous-concernes","k":"guide officiel"},{"t":"Cybermalveillance.gouv.fr : les sauvegardes","u":"https://www.cybermalveillance.gouv.fr/tous-nos-contenus/bonnes-pratiques/sauvegardes","k":"guide officiel"},{"t":"ANSSI : guide d’hygiène informatique","u":"https://cyber.gouv.fr/publications/guide-dhygiene-informatique","k":"guide officiel"}]},{"h":"Tester la restauration","b":"<p>Une sauvegarde jamais restaurée est un espoir, pas une garantie. On teste régulièrement :</p>\n<table class=\"tbl\"><tbody>\n<tr><td>Un fichier</td><td>restaurer un fichier précis, à une date précise</td></tr>\n<tr><td>Un serveur</td><td>remonter une machine complète dans un environnement isolé</td></tr>\n<tr><td>Le temps</td><td>chronométrer : combien d’heures pour revenir en service ?</td></tr></tbody></table>","r":[{"t":"Cybermalveillance.gouv.fr : les sauvegardes","u":"https://www.cybermalveillance.gouv.fr/tous-nos-contenus/bonnes-pratiques/sauvegardes","k":"guide officiel"},{"t":"CNIL : prévoir la continuité et la reprise d’activité","u":"https://www.cnil.fr/fr/securite-prevoir-la-continuite-et-la-reprise-dactivite","k":"guide officiel"}]}],"plus":[{"t":"Cybermalveillance.gouv.fr : les sauvegardes","u":"https://www.cybermalveillance.gouv.fr/tous-nos-contenus/bonnes-pratiques/sauvegardes","k":"guide officiel"},{"t":"ANSSI : attaques par rançongiciels, tous concernés","u":"https://cyber.gouv.fr/publications/attaques-par-rancongiciels-tous-concernes","k":"guide officiel"},{"t":"CNIL : prévoir la continuité et la reprise d’activité","u":"https://www.cnil.fr/fr/securite-prevoir-la-continuite-et-la-reprise-dactivite","k":"guide officiel"}],"q":[{"q":"Que signifie la règle 3-2-1 ?","o":["Trois copies, deux supports, une hors du site","Trois serveurs, deux sites, un administrateur","Une sauvegarde tous les trois jours"],"a":0,"e":"Plusieurs copies, dont une à l’abri d’un sinistre local."},{"q":"Pourquoi déconnecter le support de sauvegarde ?","o":["Pour économiser l’électricité","Pour qu’un rançongiciel ne le chiffre pas aussi","Pour aller plus vite"],"a":1,"e":"Une sauvegarde toujours branchée est attaquable."},{"q":"Que cherchent souvent les attaquants avant de lancer un rançongiciel ?","o":["À détruire les sauvegardes","À faire les mises à jour","À nettoyer les disques"],"a":0,"e":"Sans sauvegarde, la victime est plus tentée de payer."},{"q":"Comment savoir qu’une sauvegarde fonctionne ?","o":["Le logiciel affiche « réussi »","En testant réellement la restauration","On ne peut pas savoir"],"a":1,"e":"Et en chronométrant le temps de retour en service."}]},{"t":"Continuité et reprise d’activité","d":14,"obj":["Définir RPO et RTO avec le métier","Distinguer PCA et PRA","Rédiger les grandes lignes d’un plan"],"s":[{"h":"RPO et RTO","b":"<div class=\"grid2\"><div><h4>RPO</h4>La perte de données acceptable : « on peut perdre au plus 4 heures de saisie ». Il fixe la fréquence des sauvegardes ou de la réplication.</div><div><h4>RTO</h4>La durée d’interruption acceptable : « le service doit revenir en moins d’une journée ». Il fixe les moyens de reprise.</div></div>\n<div class=\"key\"><b>Qui décide</b>C’est le métier qui fixe ces durées, pas l’informatique : plus elles sont courtes, plus la solution coûte cher.</div>","r":[{"t":"CNIL : prévoir la continuité et la reprise d’activité","u":"https://www.cnil.fr/fr/securite-prevoir-la-continuite-et-la-reprise-dactivite","k":"guide officiel"},{"t":"France Num : guide de la continuité d’activité (SGDSN)","u":"https://www.francenum.gouv.fr/formations/guide-de-la-continuite-dactivite","k":"cours"}]},{"h":"PCA et PRA","b":"<table class=\"tbl\"><tbody>\n<tr><td><strong>PCA</strong> (plan de continuité d’activité)</td><td>comment l’entreprise continue à fonctionner pendant la crise, éventuellement en mode dégradé (procédures papier, site de secours)</td></tr>\n<tr><td><strong>PRA</strong> (plan de reprise d’activité)</td><td>comment on remet le système d’information en service après le sinistre, dans quel ordre</td></tr></tbody></table>\n<div class=\"case\"><p><strong>L’ordre compte.</strong> Sans annuaire ni <button type=\"button\" class=\"gl\" data-g=\"164\">DNS</button>, aucune application ne repart : le PRA liste les <button type=\"button\" class=\"gl\" data-g=\"125\">dépendances</button> et l’ordre de redémarrage.</p></div>","r":[{"t":"CNIL : prévoir la continuité et la reprise d’activité","u":"https://www.cnil.fr/fr/securite-prevoir-la-continuite-et-la-reprise-dactivite","k":"guide officiel"},{"t":"France Num : guide de la continuité d’activité (SGDSN)","u":"https://www.francenum.gouv.fr/formations/guide-de-la-continuite-dactivite","k":"cours"}]},{"h":"Ce que contient un plan","b":"<table class=\"tbl\"><tbody>\n<tr><td>Activités critiques</td><td>avec leur <button type=\"button\" class=\"gl\" data-g=\"23\">RPO</button> et leur <button type=\"button\" class=\"gl\" data-g=\"24\">RTO</button></td></tr>\n<tr><td>Scénarios</td><td>panne de salle, <button type=\"button\" class=\"gl\" data-g=\"62\">rançongiciel</button>, perte d’un fournisseur, absence de personnel</td></tr>\n<tr><td>Rôles et contacts</td><td>qui décide, qui fait, annuaire imprimé et disponible hors du SI</td></tr>\n<tr><td>Procédures</td><td>bascule, restauration, retour à la normale</td></tr></tbody></table>\n<div class=\"key\"><b>Hors du SI</b>Un plan rangé uniquement sur le serveur de fichiers est inaccessible le jour où ce serveur est chiffré.</div>","r":[{"t":"France Num : guide de la continuité d’activité (SGDSN)","u":"https://www.francenum.gouv.fr/formations/guide-de-la-continuite-dactivite","k":"cours"},{"t":"ANSSI : crise d’origine cyber, les clés d’une gestion opérationnelle et stratégique","u":"https://cyber.gouv.fr/publications/crise-dorigine-cyber-les-cles-dune-gestion-operationnelle-et-strategique","k":"guide officiel"}]}],"plus":[{"t":"France Num : guide de la continuité d’activité (SGDSN)","u":"https://www.francenum.gouv.fr/formations/guide-de-la-continuite-dactivite","k":"cours"},{"t":"CNIL : prévoir la continuité et la reprise d’activité","u":"https://www.cnil.fr/fr/securite-prevoir-la-continuite-et-la-reprise-dactivite","k":"guide officiel"},{"t":"ANSSI : crise d’origine cyber, les clés d’une gestion opérationnelle et stratégique","u":"https://cyber.gouv.fr/publications/crise-dorigine-cyber-les-cles-dune-gestion-operationnelle-et-strategique","k":"guide officiel"}],"q":[{"q":"« On peut perdre au plus 4 heures de saisie » définit :","o":["Le RTO","Le RPO","Le SLA"],"a":1,"e":"Le RPO est la perte de données acceptable."},{"q":"Qui fixe le RPO et le RTO ?","o":["Le métier","Le fournisseur de sauvegarde","Le technicien seul"],"a":0,"e":"Plus c’est court, plus c’est cher : c’est un choix métier."},{"q":"Le PRA décrit surtout :","o":["Le travail en mode dégradé","La remise en service du SI après sinistre","Le budget annuel"],"a":1,"e":"Le PCA, lui, décrit la continuité pendant la crise."},{"q":"Où ranger le plan de reprise ?","o":["Seulement sur le serveur de fichiers","Aussi hors du SI, imprimé ou ailleurs","Nulle part"],"a":1,"e":"Il doit être lisible même si le SI est hors service."}]},{"t":"S’entraîner et s’améliorer","d":12,"obj":["Organiser un test de restauration et un exercice de crise","Mesurer la disponibilité","Tirer les leçons d’un incident"],"s":[{"h":"Les exercices","b":"<p>L’ANSSI publie un guide pour organiser un <strong>exercice de gestion de crise cyber</strong> : un scénario réaliste, des participants qui jouent leur vrai rôle, des observateurs, puis un <button type=\"button\" class=\"gl\" data-g=\"244\">retour d’expérience</button>.</p>\n<div class=\"grid2\"><div><h4>Sur table</h4>On déroule le scénario autour d’une table : qui prévient qui, qui décide.</div><div><h4>Technique</h4>On restaure vraiment un serveur ou on bascule sur le site de secours.</div></div>","r":[{"t":"ANSSI : organiser un exercice de gestion de crise cyber","u":"https://cyber.gouv.fr/publications/organiser-un-exercice-de-gestion-de-crise-cyber","k":"guide officiel"},{"t":"ANSSI : crise d’origine cyber, les clés d’une gestion opérationnelle et stratégique","u":"https://cyber.gouv.fr/publications/crise-dorigine-cyber-les-cles-dune-gestion-operationnelle-et-strategique","k":"guide officiel"}]},{"h":"Mesurer la disponibilité","b":"<p>La <strong>disponibilité</strong> se calcule sur une période : temps où le service a fonctionné divisé par le temps total. Elle est souvent inscrite dans le contrat (<button type=\"button\" class=\"gl\" data-g=\"41\">SLA</button>).</p>\n<div class=\"case\"><p><strong>Calcul.</strong> Un mois de 30 jours compte 720 heures. 99,5 % de disponibilité autorise 3,6 heures d’arrêt dans le mois ; 99,9 %, environ 43 minutes.</p></div>","r":[{"t":"Atlassian : les SLA, accords de niveau de service","u":"https://www.atlassian.com/fr/itsm/service-request-management/slas","k":"guide"},{"t":"Google SRE : superviser des systèmes distribués","u":"https://sre.google/sre-book/monitoring-distributed-systems/","k":"livre"}]},{"h":"Apprendre de chaque incident","b":"<table class=\"tbl\"><tbody>\n<tr><td>Chronologie</td><td>quand l’alerte a sonné, quand on l’a vue, quand le service est revenu</td></tr>\n<tr><td>Écarts</td><td>ce qui ne s’est pas passé comme prévu dans le plan</td></tr>\n<tr><td>Actions</td><td>chacune avec un responsable et une date</td></tr>\n<tr><td>Mise à jour</td><td>plan, consignes d’exploitation et seuils d’alerte</td></tr></tbody></table>","r":[{"t":"ANSSI : organiser un exercice de gestion de crise cyber","u":"https://cyber.gouv.fr/publications/organiser-un-exercice-de-gestion-de-crise-cyber","k":"guide officiel"},{"t":"Google SRE : être d’astreinte","u":"https://sre.google/sre-book/being-on-call/","k":"livre"}]}],"plus":[{"t":"ANSSI : organiser un exercice de gestion de crise cyber","u":"https://cyber.gouv.fr/publications/organiser-un-exercice-de-gestion-de-crise-cyber","k":"guide officiel"},{"t":"ANSSI : crise d’origine cyber, les clés d’une gestion opérationnelle et stratégique","u":"https://cyber.gouv.fr/publications/crise-dorigine-cyber-les-cles-dune-gestion-operationnelle-et-strategique","k":"guide officiel"},{"t":"Google SRE : superviser des systèmes distribués","u":"https://sre.google/sre-book/monitoring-distributed-systems/","k":"livre"}],"q":[{"q":"Un exercice « sur table » consiste à :","o":["Restaurer un serveur","Dérouler un scénario autour d’une table pour vérifier qui prévient et qui décide","Acheter du mobilier"],"a":1,"e":"L’exercice technique, lui, restaure vraiment."},{"q":"Combien d’heures d’arrêt autorise 99,5 % sur un mois de 30 jours ?","o":["3,6 heures","36 heures","0,36 heure"],"a":0,"e":"0,5 % de 720 heures."},{"q":"Après un exercice ou un incident, on :","o":["Passe à autre chose","Met à jour le plan, les consignes et les seuils","Supprime les journaux"],"a":1,"e":"Chaque écart devient une action suivie."},{"q":"Qui publie un guide pour organiser un exercice de crise cyber ?","o":["L’ANSSI","La CNIL","L’Afnor"],"a":0,"e":"Guide disponible sur cyber.gouv.fr."}]}];
+const GL={"23":{"n":"RPO","l":"Recovery Point Objective","d":"La quantité maximale de données que l’on accepte de perdre, exprimée en temps.","e":"RPO de 1 heure : il faut une sauvegarde ou une réplication au moins toutes les heures."},"24":{"n":"RTO","l":"Recovery Time Objective","d":"Le délai maximal pour remettre un service en marche après un incident.","e":"RTO de 4 heures : la messagerie doit repartir dans les 4 heures."},"41":{"n":"SLA","l":"Service Level Agreement","d":"Accord écrit entre un fournisseur et son client sur le niveau de service attendu et la façon de le mesurer.","e":"« Prise en charge des incidents critiques en moins de 30 minutes, 7 j/7. »"},"62":{"n":"Rançongiciel","l":"ransomware","d":"Logiciel malveillant qui chiffre les fichiers et réclame une rançon, souvent après avoir volé les données.","e":"Tous les serveurs d’une PME chiffrés un vendredi soir, avec menace de publication."},"125":{"n":"Dépendance","l":"paquet, bibliothèque","d":"Code écrit par d’autres et réutilisé dans un projet. Il faut le mettre à jour et vérifier qu’il existe vraiment.","e":"Une IA propose un paquet au nom plausible… qui n’existe pas, ou qu’un attaquant a publié."},"148":{"n":"SRE","l":"Site Reliability Engineering","d":"Approche née chez Google qui gère la fiabilité avec des méthodes d’ingénierie : objectifs chiffrés, automatisation, post-mortems.","e":"L’équipe SRE fixe un objectif de 99,9 % de requêtes réussies."},"164":{"n":"DNS","l":"Domain Name System","d":"L’annuaire d’Internet : il traduit un nom de domaine en adresse IP.","e":"www.exemple.fr → 203.0.113.10."},"171":{"n":"Commutateur","l":"switch","d":"Équipement qui relie les appareils d’un même réseau local et transmet chaque trame au bon port.","e":"Le switch de l’étage relie 24 postes et 2 imprimantes."},"244":{"n":"Retour d’expérience","l":"REX","d":"Analyse en fin de projet de ce qui a bien ou mal marché, transformée en actions pour la suite.","e":"« Mesurer le volume des boîtes dès la préparation » devient une étape standard."}};
+const NAME="Supervision, sauvegarde et continuité";
+const KEY="elearning-supervision-v1";
+const SHIFT=null;
+let st={cur:0,step:{},ans:{},cas:{},name:""};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")st={...st,...s}}catch(e){}
+if(SHIFT&&(st.v||1)<SHIFT.v){const mv=o=>{const r={};for(const k in o){const[x,y]=String(k).split("-");const n=+x>=SHIFT.from?+x+SHIFT.by:+x;r[y===undefined?n:n+"-"+y]=o[k]}return r};st.ans=mv(st.ans||{});st.step=mv(st.step||{});if(st.cur>=SHIFT.from)st.cur+=SHIFT.by}
+if(SHIFT)st.v=SHIFT.v;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const score=i=>C[i].q.reduce((n,q,j)=>n+(st.ans[i+"-"+j]===q.a?1:0),0);
+const answered=i=>C[i].q.every((q,j)=>st.ans[i+"-"+j]!==undefined);
+const passed=i=>answered(i)&&score(i)>=3;
+const CERT=C.length;
+// Game layer: XP, combos, confetti. Same XP rule as the mobile app.
+const xpOf=()=>{let x=0;C.forEach((c,i)=>{x+=10*score(i);if(passed(i))x+=50});if(C.every((c,i)=>passed(i)))x+=200;return x+casXp()};
+const calm=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return true}})();
+function pop(el,txt,bad){if(!el)return;const r=el.getBoundingClientRect(),d=document.createElement("div");d.className="pop"+(bad?" k":"");d.textContent=txt;d.style.left=Math.min(innerWidth-140,r.right-110)+"px";d.style.top=(r.top-6)+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}
+function win(title,sub){const d=document.createElement("div");d.className="win";d.setAttribute("role","status");d.innerHTML="<b>"+esc(title)+"</b><span>"+esc(sub)+"</span>";document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function confetti(big){if(calm)return;const c=document.createElement("canvas");c.id="confetti";document.body.appendChild(c);const x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight;const cols=["#ff2e7e","#4fd6a2","#ffd23f","#3fa9ff","#ffffff"];
+const P=Array.from({length:big?220:120},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:Math.random()*7+4,r:Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+let t0=performance.now();const step=t=>{const k=(t-t0)/1000;x.clearRect(0,0,W,H);for(const p of P){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-k/2.2);x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}k<2.2?requestAnimationFrame(step):c.remove()};requestAnimationFrame(step)}
+function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+function afterAnswer(i,j,k,was){const ok=C[i].q[j].a===k;st.combo=ok?(st.combo||0)+1:0;save();
+const q=document.getElementById("q"+i+"-"+j+"-"+k),box=q&&q.closest(".q");
+if(ok){pop(q,st.combo>=2?"+10 XP · "+st.combo+" d’affilée":"+10 XP");box&&box.classList.add("yes");buzz(25)}else{pop(q,"Raté !",true);box&&box.classList.add("nope");buzz([40,40,40])}
+if(!was&&passed(i)){const perfect=score(i)===4,all=C.every((c,n)=>passed(n));setTimeout(()=>{confetti(all);buzz([60,40,120]);win(all?"Parcours terminé !":perfect?"Sans faute !":"Capsule validée !",all?"+50 XP et +200 XP de fin de parcours. Votre attestation est prête.":"+50 XP"+(perfect?" · 4 bonnes réponses sur 4":""))},350)}}
+const menu=document.getElementById("menu"),view=document.getElementById("view");
+// Diagrams (step by step, or tap a part to read about it) and practical cases (5 XP per good choice, best run kept).
+function casXp(){return Object.values(st.cas||{}).reduce((n,v)=>n+(+v||0),0)*5}
+function figSet(f,k){const n=+f.dataset.n;k=Math.max(0,Math.min(n-1,k));f.dataset.at=k;
+f.querySelectorAll(".wk[data-k]").forEach(e=>{e.classList.toggle("off",+e.dataset.k>k);e.classList.toggle("now",+e.dataset.k===k)});f.querySelectorAll("svg [data-k],svg [data-x]").forEach(e=>e.classList.toggle("off",(e.dataset.k!==undefined&&+e.dataset.k>k)||(e.dataset.x!==undefined&&k>=+e.dataset.x)));
+f.querySelectorAll(".cap p[data-c]").forEach(p=>p.classList.toggle("on",+p.dataset.c===k));
+const pv=f.querySelector("[data-f='-1']"),nx=f.querySelector("[data-f='1']"),sp=f.querySelector(".fnav span");
+if(pv)pv.disabled=k===0;if(nx)nx.disabled=k===n-1;if(sp)sp.textContent=(k+1)+" / "+n}
+function figs(){view.querySelectorAll(".fig[data-n]").forEach(f=>{if(!f.querySelector(".fnav"))f.insertAdjacentHTML("beforeend",'<div class="fnav"><button type="button" data-f="-1">◀ Retour</button><span></span><button type="button" class="main" data-f="1">Suite ▶</button></div>');figSet(f,0)});
+view.querySelectorAll(".fig .hot").forEach(h=>{h.setAttribute("tabindex","0");h.setAttribute("role","button");if(h.dataset.h)h.setAttribute("aria-label",h.dataset.h)})}
+function hot(h){const f=h.closest(".fig");f.querySelectorAll(".hot.on").forEach(x=>x.classList.remove("on"));h.classList.add("on");const o=f.querySelector(".out"),hh=h.dataset.h||"",tt=h.dataset.t||"";if(o)o.innerHTML=tt.toLowerCase().startsWith(hh.toLowerCase().slice(0,8))?esc(tt):"<b>"+esc(hh)+"</b> "+esc(tt)}
+function glShow(id){const x=GL[id];if(!x)return;let p=document.getElementById("glp");if(!p){p=document.createElement("div");p.id="glp";p.setAttribute("role","dialog");p.setAttribute("aria-live","polite");document.body.appendChild(p);p.addEventListener("click",e=>{if(e.target.closest(".gc"))p.hidden=true})}
+p.innerHTML=`<button class="gc" type="button" aria-label="Fermer">×</button><h4>📖 ${esc(x.n)}</h4>${x.l?`<p class="gx">${esc(x.l)}</p>`:""}<p>${esc(x.d)}</p>${x.e?`<p class="ge"><b>Exemple :</b> ${esc(x.e)}</p>`:""}`;p.hidden=false;p.querySelector(".gc").focus()}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const p=document.getElementById("glp");if(p)p.hidden=true}});
+let PLAY=null;
+function casDraw(){const box=document.getElementById("cas");if(!box||!C[st.cur])return;const i=st.cur,s=Math.min(st.step[i]||0,C[i].s.length),x=C[i].s[s]&&C[i].s[s].x;if(!x)return;const key=i+"-"+s,N=x.e.length;
+if(!PLAY||PLAY.key!==key)PLAY={key,k:0,p:[]};
+let h='<div class="ck">🎮 Cas pratique · à vous de jouer</div><h4>'+x.t+'</h4><p class="ctx">'+x.c+'</p>';
+h+='<div class="cdots" aria-hidden="true">'+x.e.map((e,j)=>'<i class="'+(PLAY.p[j]===undefined?"":e.o[PLAY.p[j]].ok?"g":"k")+(j===PLAY.k?" c":"")+'"></i>').join("")+'</div>';
+if(PLAY.k<N){const e=x.e[PLAY.k],a=PLAY.p[PLAY.k];
+h+='<p class="cq">'+(PLAY.k+1)+'/'+N+' · '+e.q+'</p><div class="co">'+e.o.map((o,k)=>'<button type="button" data-co="'+k+'" '+(a!==undefined?"disabled":"")+' class="'+(a!==undefined&&o.ok?"good":"")+(a===k&&!o.ok?" bad":"")+'">'+o.t+'</button>').join("")+'</div>';
+if(a!==undefined)h+='<div class="fb" role="status">'+(x.e[PLAY.k].o[a].ok?'<b class="g">Bon réflexe.</b> ':'<b class="k">Pas idéal.</b> ')+e.o[a].f+'</div><button type="button" class="cbtn" data-cn="1">'+(PLAY.k<N-1?"Suite de l’histoire ▶":"Voir le bilan")+'</button>';
+}else{const g=PLAY.p.filter((a,j)=>x.e[j].o[a].ok).length,best=(st.cas||{})[key]||0;
+h+='<div class="cend">'+g+' bon'+(g>1?"s":"")+' choix sur '+N+'</div><p>'+(g===N?x.w:"Relisez les explications, puis rejouez pour viser le sans-faute.")+'</p>'+(PLAY.gain?'<p><span class="xp" style="margin:0">+'+PLAY.gain+' XP</span></p>':best===N?'':'<p style="color:var(--mut)">Meilleur score gardé : '+best+'/'+N+'. Chaque bon choix de plus rapporte 5 XP.</p>')+'<button type="button" class="cbtn" data-cr="1">Rejouer</button>';}
+box.innerHTML=h}
+function casClick(b){const i=st.cur,s=Math.min(st.step[i]||0,C[i].s.length),x=C[i].s[s].x;
+if(b.dataset.co!==undefined){const k=+b.dataset.co;PLAY.p[PLAY.k]=k;casDraw();const ok=x.e[PLAY.k].o[k].ok,el=document.querySelector('#cas [data-co="'+k+'"]');ok?(pop(el,"Bien vu"),buzz(25)):(pop(el,"Aïe",true),buzz([40,40,40]));return}
+if(b.dataset.cn!==undefined){PLAY.k++;if(PLAY.k>=x.e.length){const g=PLAY.p.filter((a,j)=>x.e[j].o[a].ok).length,best=(st.cas||{})[PLAY.key]||0;PLAY.gain=0;if(g>best){st.cas={...(st.cas||{}),[PLAY.key]:g};PLAY.gain=(g-best)*5;save();progress()}if(g===x.e.length){confetti(false);buzz([60,40,120])}}casDraw();document.getElementById("cas").scrollIntoView({block:"nearest",behavior:calm?"auto":"smooth"});return}
+if(b.dataset.cr!==undefined){PLAY={key:PLAY.key,k:0,p:[]};casDraw()}}
+
+function progress(){
+  const n=C.filter((c,i)=>passed(i)).length;
+  const pct=Math.round(n/C.length*100);
+  document.getElementById("pct").textContent=pct+" %";
+  document.getElementById("pbar").style.width=pct+"%";
+  document.getElementById("pdet").innerHTML=esc(n+(n>1?" capsules validées":" capsule validée")+" sur "+C.length)+'<span class="xp">'+xpOf()+' XP</span>';
+  return n;
+}
+function drawMenu(){
+  menu.innerHTML=C.map((c,i)=>{
+    const lab=passed(i)?"validée":answered(i)?score(i)+"/4":c.d+" min";
+    return `<button id="m${i}" data-i="${i}" class="${st.cur===i?"on":""} ${passed(i)?"ok":""}"><span>${i+1}. ${c.t}</span><em>${c.obj[0]}</em><strong>${lab}</strong></button>`}).join("")
+   +`<button id="m${CERT}" data-i="${CERT}" class="cert ${st.cur===CERT?"on":""} ${progress()===C.length?"ok":""}"><span>Attestation</span><em>Après les ${C.length} quiz</em><strong>${progress()===C.length?"prête":"verrouillée"}</strong></button>`;
+}
+const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}};
+const refs=(l,title,cls)=>l&&l.length?`<div class="${cls}"><b>${title}</b><ul>${l.map(x=>`<li><a href="${x.u}" target="_blank" rel="noopener noreferrer">${x.t}</a> <span class="tag">${x.k}</span> <span class="dom">${dom(x.u)}</span></li>`).join("")}</ul></div>`:"";
+function drawCapsule(i){
+  const c=C[i],n=c.s.length,s=Math.min(st.step[i]||0,n);
+  const tabs=[...c.s.map(x=>x.h),"Quiz"];
+  let body;
+  if(s<n){
+    body=(s===0?`<div class="key"><b>Objectifs de la capsule</b>${c.obj.join(" · ")}</div>`+(c.pre&&c.pre.length?`<div class="pre"><b>📌 Ce qu’il faut savoir avant</b><ul>${c.pre.map(p=>"<li>"+p+"</li>").join("")}</ul></div>`:""):"")+`<h3 style="font-size:22px;margin-top:0">${c.s[s].h}</h3>`+c.s[s].b+(c.s[s].m?`<div class="myth">${c.s[s].m.map(x=>`<div class="mi"><p><span class="mf">❌ On croit souvent :</span> ${x[0]}</p><p><span class="mv">✅ En réalité :</span> ${x[1]}</p></div>`).join("")}</div>`:"")+(c.s[s].d||[]).map(d=>`<details class="deep"><summary><span>🔍</span><span>En détail : ${d.t}<small>${d.s||"Pour comprendre plus finement. Facultatif."}</small></span></summary><div class="db">${d.b}${refs(d.r,"Sources du détail","src")}</div></details>`).join("")+(c.s[s].x?`<div class="cas" id="cas"></div>`:"")+refs(c.s[s].r,"Sources de cet écran","src")+(s===n-1?refs(c.plus,"Pour aller plus loin : vidéos, podcasts, cours","src plus"):"");
+  }else{
+    body=`<h3 style="font-size:22px;margin-top:0">Quiz : ${c.t.toLowerCase()}</h3><p>Une seule réponse par question. La correction s’affiche tout de suite. Il faut 3 bonnes réponses sur 4 pour valider.</p>`+
+    c.q.map((q,j)=>{
+      const a=st.ans[i+"-"+j],done=a!==undefined;
+      return `<div class="q"><h3>${j+1}. ${q.q}</h3><div class="opts">${q.o.map((o,k)=>`<button id="q${i}-${j}-${k}" data-q="${j}" data-k="${k}" ${done?"disabled":""} class="${done&&k===q.a?"good":""} ${done&&k===a&&a!==q.a?"bad":""}">${o}</button>`).join("")}</div>${done?`<div class="ex"><b class="${a===q.a?"g":"k"}">${a===q.a?"Bonne réponse.":"Pas tout à fait."}</b> ${q.e}</div>`:""}</div>`}).join("")+
+    (answered(i)?`<div class="score">${score(i)}/4 · ${passed(i)?"capsule validée":"pas encore validée"}</div>${passed(i)?"":`<button class="btn" id="retry" style="margin-top:10px">Recommencer le quiz</button>`}`:"");
+  }
+  view.innerHTML=`<div class="kicker">Capsule ${i+1} sur ${C.length} · environ ${c.d} minutes</div><h2>${c.t}</h2>
+  <div class="steps" role="tablist">${tabs.map((t,k)=>`<button id="s${k}" data-s="${k}" role="tab" aria-selected="${k===s}" class="${k===s?"on":""} ${k<s?"seen":""}">${t}</button>`).join("")}</div>
+  ${body}
+  <div class="nav2"><button class="btn" id="prev" ${i===0&&s===0?"disabled":""}>Précédent</button>
+  <button class="btn main" id="next">${s<n-1?"Suivant":s===n-1?"Passer au quiz":i<C.length-1?"Capsule suivante":"Voir l’attestation"}</button></div>`;
+}
+function drawCert(){
+  const ok=progress()===C.length;
+  const d=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+  const tot=C.reduce((n,c,i)=>n+score(i),0);
+  view.innerHTML=`<div class="kicker">Fin du parcours</div><h2>Attestation de suivi</h2>`+(ok?
+  `<p>Bravo, les ${C.length} capsules sont validées. Saisissez votre nom pour compléter l’attestation.</p>
+  <div class="field"><label for="nm">Nom et prénom</label><input id="nm" value="${esc(st.name)}" autocomplete="name"></div>
+  <div class="cert-box"><div class="kicker">Attestation de suivi</div><h2>${NAME}</h2><div class="who" id="who">${esc(st.name)||"Votre nom"}</div>
+  <p style="margin:0 auto 8px">a suivi les ${C.length} capsules de la formation et réussi les quiz avec <strong>${tot} bonnes réponses sur ${C.length*4}</strong>.</p><p style="margin:0 auto;color:var(--mut)">Le ${d}</p></div>
+  <div class="nav2"><button class="btn" id="reset">Recommencer le parcours</button><button class="btn main" id="copy">Copier l’attestation</button></div><p id="cmsg" style="margin-top:10px;color:var(--mut)"></p>`
+  :`<p>L’attestation se débloque quand chaque quiz est réussi avec au moins 3 bonnes réponses sur 4.</p><table class="tbl"><thead><tr><th>Capsule</th><th>Résultat</th></tr></thead><tbody>${C.map((c,i)=>`<tr><td>${i+1}. ${c.t}</td><td>${passed(i)?"validée ("+score(i)+"/4)":answered(i)?score(i)+"/4, à refaire":"à faire"}</td></tr>`).join("")}</tbody></table>
+  <div class="nav2"><button class="btn main" id="first">Reprendre là où il reste à faire</button></div>`);
+}
+function draw(){
+  drawMenu();const gp=document.getElementById("glp");if(gp)gp.hidden=true;
+  st.cur===CERT?drawCert():(drawCapsule(st.cur),figs(),casDraw());
+  const h=st.cur===CERT?"attestation":"capsule-"+(st.cur+1);
+  if(location.hash!=="#"+h)history.replaceState(null,"","#"+h);
+  save();
+}
+function go(i,step){st.cur=i;if(step!==undefined&&i<CERT)st.step[i]=step;draw();view.scrollIntoView({block:"start",behavior:"smooth"})}
+function fromHash(){
+  const h=location.hash.slice(1);
+  if(h==="attestation")st.cur=CERT;
+  else{const m=h.match(/^capsule-(\d)$/);if(m&&+m[1]>=1&&+m[1]<=C.length)st.cur=+m[1]-1}
+}
+menu.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)go(+b.dataset.i)});
+view.addEventListener("click",e=>{
+  const g=e.target.closest(".gl");if(g){glShow(g.dataset.g);return}
+  const hs=e.target.closest(".fig .hot");if(hs){hot(hs);return}
+  const b=e.target.closest("button");if(!b)return;
+  const i=st.cur;
+  if(b.dataset.f!==undefined){const f=b.closest(".fig");figSet(f,+f.dataset.at+ +b.dataset.f);return}
+  if(b.closest("#cas")){casClick(b);return}
+  if(b.dataset.s!==undefined){st.step[i]=+b.dataset.s;draw();return}
+  if(b.dataset.q!==undefined){const was=passed(i),j=+b.dataset.q,k=+b.dataset.k;st.ans[i+"-"+j]=k;draw();try{afterAnswer(i,j,k,was)}catch(e){}return}
+  if(b.id==="retry"){C[i].q.forEach((q,j)=>delete st.ans[i+"-"+j]);draw();return}
+  if(b.id==="next"){const n=C[i].s.length,s=st.step[i]||0;s<n?go(i,s+1):go(i+1,0);return}
+  if(b.id==="prev"){const s=st.step[i]||0;s>0?go(i,s-1):i===CERT?go(C.length-1,C[C.length-1].s.length):go(i-1,C[i-1].s.length);return}
+  if(b.id==="first"){const k=C.findIndex((c,j)=>!passed(j));go(k<0?CERT:k);return}
+  if(b.id==="reset"){st={cur:0,step:{},ans:{},cas:{},name:st.name};PLAY=null;draw();return}
+  if(b.id==="copy"){
+    const tot=C.reduce((n,c,j)=>n+score(j),0);
+    const txt=`Attestation de suivi : ${NAME}\n${st.name||"(nom)"} a suivi les ${C.length} capsules et réussi les quiz (${tot}/${C.length*4}).\nLe ${new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}.`;
+    const m=document.getElementById("cmsg");
+    navigator.clipboard.writeText(txt).then(()=>m.textContent="Attestation copiée.",()=>m.textContent="La copie a été refusée par le navigateur.");
+  }
+});
+view.addEventListener("input",e=>{if(e.target.id==="nm"){st.name=e.target.value;document.getElementById("who").textContent=st.name||"Votre nom";save()}});
+view.addEventListener("keydown",e=>{const h=e.target.closest&&e.target.closest(".fig .hot");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();hot(h)}});
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input"))return;
+  if(e.key==="ArrowRight")document.getElementById("next")?.click();
+  if(e.key==="ArrowLeft")document.getElementById("prev")?.click();
+});
+window.addEventListener("hashchange",()=>{fromHash();draw()});
+window.claude?.hot?.snapshot?.(()=>st);
+const start=d=>{if(d&&d.ans)st={...st,...d};fromHash();draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

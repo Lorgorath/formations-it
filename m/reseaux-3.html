@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Formation Réseaux avancés (niveau 3)</title>
+<meta name="claude:search" content="E-learning réseaux niveau 3 : OSPF, aires, aire 0, backbone, LSA, LSDB, Dijkstra, SPF, coût, DR, BDR, voisinage, BGP, eBGP, iBGP, attributs, LOCAL_PREF, AS_PATH, prepend, MED, communautés, filtrage de préfixes, RPKI, ROA, validation d’origine, MANRS, 802.1X, EAP, supplicant, authentificateur, RADIUS, NAC, MAB, VLAN dynamique, IPv6, SLAAC, découverte des voisins, Router Advertisement, RA-Guard, ICMPv6, double pile, QoS, DSCP, EF 46, files d’attente, marquage.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--card:light-dark(#ffffff,#0c3344);--soft:light-dark(#eef8fb,#0a2b39);--mut:light-dark(#3b5866,#9cc2cf);--line:light-dark(#b9dbe6,#1d4a5c);--acc:#ff2e7e;--acc-ink:#ffffff;--ok:light-dark(#0a7a55,#4fd6a2);--ko:light-dark(#c0123f,#ff7aa3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+ul{margin:0 0 12px;padding-left:20px;max-width:68ch}
+li{margin:4px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+header p{color:var(--mut);margin:12px 0 0}
+.meter{min-width:260px}
+.meter b{font:700 40px/1 "Space Grotesk",sans-serif}
+.meter small{display:block;color:var(--mut);font-size:14px;margin-bottom:8px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+main .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+nav{display:grid;gap:8px;position:sticky;top:16px}
+nav button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;padding:12px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+nav button span{font-weight:600;line-height:1.3}
+nav button em{font-style:normal;font-size:13px;color:var(--mut);grid-column:1}
+nav button strong{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;padding:3px 8px;border-radius:20px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button.on em,nav button.on strong{color:var(--bg);border-color:var(--bg)}
+nav button.ok strong{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+nav button.cert{border-style:dashed}
+article{background:var(--card);border-radius:16px;padding:clamp(20px,3.5vw,40px);border:1px solid var(--line)}
+.kicker{color:var(--mut);font-size:14px;margin-bottom:8px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 26px}
+.steps button{flex:1 1 60px;min-height:44px;border:0;background:none;padding:0;display:grid;align-content:center;gap:6px;font-size:13px;color:var(--mut);text-align:left}
+.steps button::before{content:"";height:6px;border-radius:4px;background:var(--line)}
+.steps button.seen::before{background:var(--mut)}
+.steps button.on{color:var(--ink);font-weight:600}
+.steps button.on::before{background:var(--acc)}
+.key{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0;max-width:72ch}
+.key b{display:block;margin-bottom:4px}
+.case{border:1px dashed var(--mut);border-radius:12px;padding:16px 18px;margin:18px 0;max-width:72ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:16px 0}
+.grid2>div{background:var(--soft);border-radius:12px;padding:14px 16px}
+.grid2 h4{margin:0 0 6px;font:700 17px "Space Grotesk",sans-serif}
+.flow{display:grid;gap:8px;margin:16px 0;max-width:72ch}
+.flow div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;background:var(--soft);border-radius:10px;padding:10px 14px}
+.flow b{font-family:"Space Grotesk",sans-serif;color:var(--acc)}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--ink);background:none;font-weight:600}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.q{border-top:1px solid var(--line);padding:18px 0}
+.q h3{margin:0 0 12px;font-size:18px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.opts button.good{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.opts button.bad{border-color:var(--ko);box-shadow:inset 4px 0 0 var(--ko)}
+.opts button:disabled{cursor:default}
+.ex{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:15px}
+.ex b.g{color:var(--ok)}.ex b.k{color:var(--ko)}
+.score{font:700 22px "Space Grotesk",sans-serif;margin-top:10px}
+.cert-box{border:2px solid var(--ink);border-radius:14px;padding:clamp(20px,4vw,44px);margin-top:20px;text-align:center}
+.cert-box h2{margin:10px 0}
+.cert-box .who{font:700 clamp(24px,3.4vw,36px) "Space Grotesk",sans-serif;color:var(--acc);margin:14px 0}
+.field{display:grid;gap:6px;margin:16px 0;max-width:420px}
+.field input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.tbl td,.tbl th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:14px 0;max-width:80ch;white-space:pre}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:5px}
+pre code{background:none;padding:0}
+footer{color:var(--mut);font-size:14px}
+.src{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;max-width:80ch}
+.src b{font-family:"Space Grotesk",sans-serif;font-size:15px}
+.src ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.src a{color:var(--ink);text-underline-offset:3px;font-weight:600}
+.src a:hover{color:var(--acc)}
+.src .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:var(--soft);border:1px solid var(--line);margin-left:4px}
+.src .dom{color:var(--mut);font-size:13px}
+.src.plus{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}header .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.flow div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.fig{margin:20px 0;max-width:72ch;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px}
+.fig>b{display:block;font:700 15px "Space Grotesk",sans-serif;margin:0 0 8px}
+.fig svg{display:block;width:100%;max-width:520px;margin:0 auto;height:auto;font-family:Inter,system-ui,sans-serif}
+.fig svg text{fill:var(--ink);font-size:16px}
+.fig svg .mu{fill:var(--mut);font-size:14px}
+.fig svg .tt{font-weight:700;font-size:16px}
+.fig svg .ko{fill:var(--ko)}
+.fig svg .ac{fill:var(--acc)}
+.fig svg .bx{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+.fig svg .bxa{fill:var(--soft);stroke:var(--acc);stroke-width:2}
+.fig svg .ok{fill:var(--ok)}
+.fig svg .mua{fill:var(--mut)}
+.fig svg .okb{fill:color-mix(in srgb,var(--ok) 30%,var(--soft));stroke:var(--ok);stroke-width:1.5}
+.fig svg .acb{fill:color-mix(in srgb,var(--acc) 25%,var(--soft));stroke:var(--acc);stroke-width:1.5}
+.fig svg .nob{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+.fig svg .li{fill:none;stroke:var(--mut);stroke-width:2}
+.fig svg .la{fill:none;stroke:var(--acc);stroke-width:2.5}
+.fig svg .lo{fill:none;stroke:var(--ok);stroke-width:2.5}
+.fig svg .dash{stroke-dasharray:6 5}
+.fig svg .go{stroke-dasharray:6 6;animation:go 1.2s linear infinite}
+@keyframes go{to{stroke-dashoffset:-24}}
+.fig svg [data-k],.fig svg [data-x]{transition:opacity .35s}
+.fig svg .off{opacity:0}
+.fig .cap{min-height:3.2em;margin:10px 2px 0;font-size:15px}
+.fig .cap p{margin:0}
+.fig .cap p[data-c]{display:none}
+.fig .cap p.on{display:block}
+.fig .fnav{display:flex;gap:8px;align-items:center;margin-top:10px}
+.fig .fnav span{flex:1;white-space:nowrap;text-align:center;color:var(--mut);font-size:13px}
+.fig .fnav button{font:600 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.fig .fnav button.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.fig .fnav button:disabled{opacity:.4;cursor:default}
+.fig svg .hot{cursor:pointer;outline:none}
+.fig svg .hot:hover rect,.fig svg .hot:focus-visible rect{stroke:var(--acc);stroke-width:2.5}
+.fig svg .hot.on rect{stroke:var(--acc);stroke-width:3;fill:var(--card)}
+.fig .hint{color:var(--mut);font-size:13px;margin:6px 2px 0}
+.fig .out{margin:8px 2px 0;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px;min-height:2.6em}
+.cas{margin:22px 0;max-width:72ch;border:2px solid var(--acc);border-radius:16px;padding:16px 18px;background:var(--card)}
+.cas .ck{font:700 13px "Space Grotesk",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--acc)}
+.cas h4{margin:4px 0 8px;font:700 19px "Space Grotesk",sans-serif}
+.cas .ctx{color:var(--mut);margin:0 0 12px}
+.cas .cq{font-weight:600;margin:12px 0 8px}
+.cas .co{display:grid;gap:8px}
+.cas .co button{text-align:left;font:15px/1.4 Inter,system-ui,sans-serif;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.cas .co button:disabled{cursor:default}
+.cas .co button.good{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.cas .co button.bad{border-color:var(--ko);box-shadow:inset 4px 0 0 var(--ko)}
+.cas .fb{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft)}
+.cas .fb b.g{color:var(--ok)}.cas .fb b.k{color:var(--ko)}
+.cas .cdots{display:flex;gap:6px;margin:8px 0 0}
+.cas .cdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.cas .cdots i.g{background:var(--ok)}.cas .cdots i.k{background:var(--ko)}.cas .cdots i.c{outline:2px solid var(--acc);outline-offset:1px}
+.cas .cbtn{margin-top:12px;font:600 15px Inter,system-ui,sans-serif;padding:9px 16px;border-radius:10px;border:0;background:var(--acc);color:var(--acc-ink);cursor:pointer}
+.cas .cend{font:700 20px "Space Grotesk",sans-serif;margin:6px 0}
+@media(prefers-reduced-motion:reduce){.fig svg .go{animation:none}}
+.xp{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:20px;background:var(--acc);color:#fff;font:700 13px "Space Grotesk",sans-serif;vertical-align:middle}
+.pop{position:fixed;z-index:50;pointer-events:none;font:700 18px "Space Grotesk",sans-serif;color:var(--ok);text-shadow:0 1px 0 var(--bg);animation:pop 1.1s ease-out forwards}
+.pop.k{color:var(--ko)}
+@keyframes pop{0%{opacity:0;transform:translateY(6px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.1)}100%{opacity:0;transform:translateY(-46px) scale(1)}}
+.q.nope{animation:nope .35s}
+@keyframes nope{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.q.yes .opts button.good{animation:yes .5s}
+@keyframes yes{50%{transform:scale(1.03)}}
+.win{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:51;background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:16px 22px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25);animation:winin .4s ease-out;max-width:90vw}
+.win b{display:block;font:700 22px "Space Grotesk",sans-serif}
+.win span{color:var(--mut)}
+@keyframes winin{from{opacity:0;transform:translate(-50%,-12px) scale(.9)}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:49}
+@media(prefers-reduced-motion:reduce){.pop,.q.nope,.q.yes .opts button.good,.win{animation:none}.pop{opacity:0}
+*{transition:none!important;scroll-behavior:auto!important}}
+.pre{margin:0 0 18px;max-width:72ch;border-left:4px solid var(--acc);background:var(--soft);border-radius:0 12px 12px 0;padding:12px 16px}
+.pre b{display:block;font:700 15px "Space Grotesk",sans-serif;margin-bottom:4px}
+.pre ul{margin:4px 0 0;padding-left:20px}.pre li{margin:3px 0}
+.myth{margin:18px 0;max-width:72ch;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:6px 16px}
+.myth .mi{padding:10px 0;border-bottom:1px dashed var(--line)}.myth .mi:last-child{border-bottom:0}
+.myth p{margin:2px 0}.myth .mf{color:var(--ko);font-weight:700}.myth .mv{color:var(--ok);font-weight:700}
+details.deep{margin:18px 0;max-width:72ch;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+details.deep>summary{cursor:pointer;list-style:none;padding:14px 16px;font:700 16px "Space Grotesk",sans-serif;display:flex;gap:10px;align-items:center}
+details.deep>summary::-webkit-details-marker{display:none}
+details.deep>summary::after{content:"＋";margin-left:auto;color:var(--acc);font-size:20px}
+details.deep[open]>summary::after{content:"−"}
+details.deep>summary small{display:block;font:400 13px Inter,system-ui,sans-serif;color:var(--mut)}
+details.deep>.db{padding:0 16px 14px;border-top:1px solid var(--line)}
+details.deep .src{margin-top:12px}
+.gl{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:help;text-decoration:underline dotted var(--acc) 2px;text-underline-offset:3px}
+#glp{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;width:min(560px,calc(100vw - 24px));background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+#glp h4{margin:0 30px 2px 0;font:700 18px "Space Grotesk",sans-serif}#glp .gx{color:var(--mut);font-size:14px;margin:0 0 6px}
+#glp p{margin:6px 0}#glp .ge{color:var(--mut);font-size:15px}
+#glp .gc{position:absolute;top:8px;right:10px;background:none;border:0;font-size:22px;color:var(--mut);cursor:pointer}
+.fig .wk{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:15px}
+.fig .wk.off{display:none}.fig .wk.now{border-color:var(--acc)}
+.fig .wk code,.fig .wk pre{font:14px/1.45 ui-monospace,Consolas,monospace}.fig .wk pre{margin:6px 0 0;white-space:pre-wrap;word-break:break-word}
+.fig .wk b{font-family:"Space Grotesk",sans-serif}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#dff1f7;--ink:#06222e;--card:#ffffff;--soft:#eef8fb;--mut:#3b5866;--line:#b9dbe6;--ok:#0a7a55;--ko:#c0123f}@media (prefers-color-scheme:dark){:root{--bg:#06222e;--ink:#dff1f7;--card:#0c3344;--soft:#0a2b39;--mut:#9cc2cf;--line:#1d4a5c;--ok:#4fd6a2;--ko:#ff7aa3}}:root[data-theme=light]{--bg:#dff1f7;--ink:#06222e;--card:#ffffff;--soft:#eef8fb;--mut:#3b5866;--line:#b9dbe6;--ok:#0a7a55;--ko:#c0123f}:root[data-theme=dark]{--bg:#06222e;--ink:#dff1f7;--card:#0c3344;--soft:#0a2b39;--mut:#9cc2cf;--line:#1d4a5c;--ok:#4fd6a2;--ko:#ff7aa3}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Réseaux avancés : routage, contrôle d’accès, IPv6 et QoS</h1>
+      <p>4 capsules de 15 à 20 minutes, chacune suivie d’un quiz corrigé. Ce module de niveau 3 fait suite à « Réseaux, niveau 2 ». Il entre dans le détail des protocoles que manipulent l’expert réseaux-télécoms et l’architecte technique décrits par le Cigref : faire converger OSPF, choisir et sécuriser ses routes BGP, contrôler qui se branche au réseau, exploiter IPv6 sans ouvrir de failles, et donner la priorité aux flux sensibles. Obtenez au moins 3 bonnes réponses sur 4 à chaque quiz pour débloquer votre attestation.</p>
+    </div>
+    <div class="meter" aria-live="polite">
+      <small>Votre progression</small>
+      <b id="pct">0 %</b>
+      <div class="bar"><i id="pbar" style="width:0"></i></div>
+      <small id="pdet" style="margin-top:8px"></small>
+    </div>
+  </div>
+</header>
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <nav id="menu" aria-label="Capsules"></nav>
+    <article id="view" aria-live="polite"></article>
+  </div>
+</main>
+<footer class="band" style="padding-top:0">
+  <div class="wrap">Formation à visée pédagogique fondée sur les RFC de l’IETF et les guides de l’ANSSI ; les commandes varient selon les constructeurs. Votre progression est gardée dans ce navigateur seulement.</div>
+</footer>
+<script>
+{
+const C=[{"t":"OSPF en profondeur","d":18,"obj":["Comprendre le fonctionnement par état de liens","Découper un réseau en aires","Diagnostiquer un voisinage qui ne monte pas"],"s":[{"h":"État de liens et SPF","b":"<p><strong>OSPF</strong> (RFC 2328) est un protocole à <strong>état de liens</strong> : chaque <button type=\"button\" class=\"gl\" data-g=\"172\">routeur</button> décrit ses liens dans des annonces (LSA), toutes les annonces forment une base identique sur chaque routeur de l’aire (LSDB), et chacun calcule ses meilleurs chemins avec l’algorithme de Dijkstra (<button type=\"button\" class=\"gl\" data-g=\"167\">SPF</button>).</p>\n<div class=\"key\"><b>Le coût</b>Chaque lien a un coût, souvent déduit de son débit ; le chemin retenu est celui dont la somme des coûts est la plus faible.</div>","r":[{"t":"RFC 2328 : OSPF version 2 (IETF)","u":"https://www.rfc-editor.org/rfc/rfc2328","k":"norme"}]},{"h":"Les aires","b":"<table class=\"tbl\"><tbody>\n<tr><td><strong>Aire 0 (backbone)</strong></td><td>la colonne vertébrale : toutes les autres aires s’y rattachent</td></tr>\n<tr><td><strong><button type=\"button\" class=\"gl\" data-g=\"172\">Routeur</button> de bordure d’aire</strong></td><td>relie une aire à l’aire 0 et résume ses routes</td></tr>\n<tr><td><strong>Intérêt</strong></td><td>une panne dans une aire ne force pas tous les routeurs du réseau à recalculer ; les tables restent plus petites</td></tr></tbody></table>","r":[{"t":"RFC 2328 : OSPF version 2 (IETF)","u":"https://www.rfc-editor.org/rfc/rfc2328","k":"norme"}]},{"h":"Quand le voisinage ne monte pas","b":"<p>Deux <button type=\"button\" class=\"gl\" data-g=\"172\">routeurs</button> ne deviennent voisins que si plusieurs paramètres <strong>concordent</strong> :</p>\n<table class=\"tbl\"><tbody>\n<tr><td>Aire</td><td>même numéro d’aire sur le lien</td></tr>\n<tr><td>Minuteries</td><td>mêmes intervalles Hello et Dead</td></tr>\n<tr><td>Réseau</td><td>même sous-réseau et même masque</td></tr>\n<tr><td>Authentification</td><td>même méthode et même clé</td></tr>\n<tr><td>MTU</td><td>une différence bloque souvent l’échange des bases</td></tr></tbody></table>\n<div class=\"case\"><p><strong>Sur un réseau partagé (Ethernet)</strong>, un routeur désigné (DR) et son suppléant (BDR) centralisent les échanges pour éviter que chacun parle à tous.</p></div>","r":[{"t":"RFC 2328 : OSPF version 2 (IETF)","u":"https://www.rfc-editor.org/rfc/rfc2328","k":"norme"}]}],"plus":[{"t":"RFC 2328 : OSPF version 2 (IETF)","u":"https://www.rfc-editor.org/rfc/rfc2328","k":"norme"}],"q":[{"q":"Quel algorithme OSPF utilise-t-il pour calculer ses chemins ?","o":["Dijkstra (SPF)","Bellman-Ford","Aucun"],"a":0,"e":"Sur la base d’état de liens (LSDB)."},{"q":"À quelle aire toutes les autres doivent-elles se rattacher ?","o":["L’aire 0","L’aire 1","L’aire 255"],"a":0,"e":"Le backbone."},{"q":"Deux routeurs OSPF ne deviennent pas voisins. Que vérifier ?","o":["Aire, minuteries Hello/Dead, sous-réseau, authentification, MTU","La couleur des câbles","Le DNS"],"a":0,"e":"Ces paramètres doivent concorder."},{"q":"Pourquoi découper un grand réseau OSPF en aires ?","o":["Une panne locale ne fait pas tout recalculer et les tables restent petites","Pour payer moins de licences","Ce n’est pas utile"],"a":0,"e":"Les routeurs de bordure résument les routes."}]},{"t":"BGP : politique et sécurité","d":18,"obj":["Influencer l’entrée et la sortie du trafic","Filtrer ce qu’on annonce et ce qu’on accepte","Valider l’origine des routes avec RPKI"],"s":[{"h":"Choisir sa sortie, influencer son entrée","b":"<p>BGP (RFC 4271) choisit entre plusieurs chemins selon des <strong>attributs</strong>. Pour une entreprise reliée à deux opérateurs :</p>\n<table class=\"tbl\"><tbody>\n<tr><td><strong>LOCAL_PREF</strong></td><td>règle la <strong>sortie</strong> : la plus élevée gagne, dans tout votre réseau</td></tr>\n<tr><td><strong>AS_PATH</strong></td><td>le chemin le plus court en nombre de systèmes autonomes est préféré ; le rallonger (prepend) détourne une partie du trafic <strong>entrant</strong></td></tr>\n<tr><td><strong>MED</strong></td><td>suggère à un voisin l’entrée préférée, quand on a plusieurs liens avec lui</td></tr>\n<tr><td><strong>Communautés</strong></td><td>étiquettes que l’opérateur interprète (ne pas réannoncer, baisser la préférence…)</td></tr></tbody></table>","r":[{"t":"RFC 4271 : BGP-4 (IETF)","u":"https://www.rfc-editor.org/rfc/rfc4271","k":"norme"}]},{"h":"Filtrer","b":"<div class=\"grid2\"><div><h4>En sortie</h4>N’annoncer que vos propres préfixes : une erreur de configuration peut sinon détourner le trafic d’autres réseaux.</div><div><h4>En entrée</h4>Refuser les préfixes privés, réservés ou trop spécifiques, et limiter le nombre de préfixes acceptés par voisin.</div></div>\n<div class=\"key\"><b>MANRS</b>Cette initiative regroupe des engagements concrets : filtrage, lutte contre l’usurpation d’adresses, coordination, validation globale.</div>","r":[{"t":"MANRS : les bonnes pratiques de sécurité du routage","u":"https://manrs.org/","k":"site officiel"},{"t":"ANSSI : recommandations relatives à l’interconnexion d’un SI à Internet","u":"https://cyber.gouv.fr/publications/recommandations-relatives-linterconnexion-dun-si-internet","k":"guide officiel"}]},{"h":"RPKI et validation d’origine","b":"<p>Avec la <strong>RPKI</strong>, le titulaire d’un préfixe signe une <strong>ROA</strong> : « tel système autonome a le droit d’annoncer ce préfixe, jusqu’à telle longueur ». Les <button type=\"button\" class=\"gl\" data-g=\"172\">routeurs</button> qui font la <strong>validation d’origine</strong> (RFC 6811) classent chaque route :</p>\n<table class=\"tbl\"><tbody>\n<tr><td>Valid</td><td>l’origine correspond à une ROA</td></tr>\n<tr><td>Invalid</td><td>une ROA existe mais ne correspond pas : à rejeter</td></tr>\n<tr><td>NotFound</td><td>aucune ROA : accepté, faute de mieux</td></tr></tbody></table>","r":[{"t":"RFC 6811 : validation de l’origine des routes BGP (IETF)","u":"https://www.rfc-editor.org/rfc/rfc6811","k":"norme"},{"t":"Documentation RPKI (NLnet Labs)","u":"https://rpki.readthedocs.io/en/latest/","k":"guide officiel"}]}],"plus":[{"t":"Documentation RPKI (NLnet Labs)","u":"https://rpki.readthedocs.io/en/latest/","k":"guide officiel"},{"t":"MANRS : les bonnes pratiques de sécurité du routage","u":"https://manrs.org/","k":"site officiel"},{"t":"RFC 4271 : BGP-4 (IETF)","u":"https://www.rfc-editor.org/rfc/rfc4271","k":"norme"}],"q":[{"q":"Quel attribut règle la sortie du trafic dans votre réseau ?","o":["LOCAL_PREF","MED","TTL"],"a":0,"e":"La valeur la plus élevée gagne."},{"q":"À quoi sert le prepend d’AS_PATH ?","o":["Rendre un chemin moins attirant pour détourner du trafic entrant","Chiffrer les routes","Accélérer OSPF"],"a":0,"e":"Le chemin le plus court est préféré."},{"q":"Que faut-il annoncer à ses opérateurs ?","o":["Uniquement ses propres préfixes","Toutes les routes reçues","Les préfixes privés"],"a":0,"e":"Sinon on risque de détourner le trafic d’autres réseaux."},{"q":"Une route est « Invalid » en validation RPKI. On :","o":["La rejette","L’accepte en priorité","L’ignore sans rien faire"],"a":0,"e":"Une ROA existe mais ne correspond pas."}]},{"t":"Contrôler l’accès au réseau","d":17,"obj":["Comprendre les trois rôles de 802.1X","Configurer RADIUS et EAP","Gérer les équipements qui ne savent pas s’authentifier"],"s":[{"h":"Trois rôles","b":"<table class=\"tbl\"><tbody>\n<tr><td><strong>Supplicant</strong></td><td>le poste qui veut se connecter</td></tr>\n<tr><td><strong>Authentificateur</strong></td><td>le <button type=\"button\" class=\"gl\" data-g=\"171\">commutateur</button> ou la borne Wi-Fi, qui bloque le <button type=\"button\" class=\"gl\" data-g=\"156\">port</button> tant que l’authentification n’a pas réussi</td></tr>\n<tr><td><strong>Serveur d’authentification</strong></td><td>un serveur <strong>RADIUS</strong> qui décide, souvent en s’appuyant sur l’annuaire</td></tr></tbody></table>\n<p>Le poste et le serveur dialoguent en <strong>EAP</strong> ; le commutateur se contente de relayer (RFC 3580).</p>","r":[{"t":"RFC 3580 : 802.1X et RADIUS (IETF)","u":"https://www.rfc-editor.org/rfc/rfc3580","k":"norme"},{"t":"RFC 2865 : RADIUS (IETF)","u":"https://www.rfc-editor.org/rfc/rfc2865","k":"norme"}]},{"h":"Méthodes et décisions","b":"<div class=\"grid2\"><div><h4>Méthodes EAP</h4>Par <button type=\"button\" class=\"gl\" data-g=\"170\">certificat</button> (EAP-TLS, la plus robuste) ou par identifiant et mot de passe dans un tunnel chiffré (PEAP).</div><div><h4>Décisions</h4>Le serveur RADIUS peut renvoyer un <button type=\"button\" class=\"gl\" data-g=\"173\">VLAN</button> : salariés, invités, quarantaine pour un poste non conforme.</div></div>\n<div class=\"key\"><b>Vérifier le serveur</b>Le poste doit vérifier le certificat du serveur RADIUS, sinon un faux point d’accès peut récupérer les identifiants.</div>","r":[{"t":"RFC 3580 : 802.1X et RADIUS (IETF)","u":"https://www.rfc-editor.org/rfc/rfc3580","k":"norme"},{"t":"RFC 2865 : RADIUS (IETF)","u":"https://www.rfc-editor.org/rfc/rfc2865","k":"norme"}]},{"h":"Les équipements sans 802.1X","b":"<p>Imprimantes, caméras ou automates ne savent souvent pas s’authentifier. On les accepte par leur <strong>adresse MAC</strong> (MAB), dans un <button type=\"button\" class=\"gl\" data-g=\"173\">VLAN</button> restreint et filtré.</p>\n<div class=\"case\"><p><strong>Limite.</strong> Une adresse MAC se copie facilement : le MAB ne vaut que s’il est combiné au cloisonnement et à la surveillance.</p></div>","r":[{"t":"RFC 3580 : 802.1X et RADIUS (IETF)","u":"https://www.rfc-editor.org/rfc/rfc3580","k":"norme"},{"t":"ANSSI : recommandations relatives à l’administration sécurisée des SI","u":"https://cyber.gouv.fr/publications/recommandations-relatives-ladministration-securisee-des-si","k":"guide officiel"}]}],"plus":[{"t":"RFC 3580 : 802.1X et RADIUS (IETF)","u":"https://www.rfc-editor.org/rfc/rfc3580","k":"norme"},{"t":"RFC 2865 : RADIUS (IETF)","u":"https://www.rfc-editor.org/rfc/rfc2865","k":"norme"}],"q":[{"q":"Dans 802.1X, quel rôle joue le commutateur ?","o":["Authentificateur","Supplicant","Serveur d’authentification"],"a":0,"e":"Il bloque le port et relaie l’échange EAP."},{"q":"Quelle méthode EAP est la plus robuste ?","o":["EAP-TLS, par certificat","Pas d’authentification","Le mot de passe en clair"],"a":0,"e":"PEAP utilise un mot de passe dans un tunnel."},{"q":"Pourquoi le poste doit-il vérifier le certificat du serveur RADIUS ?","o":["Pour ne pas livrer ses identifiants à un faux point d’accès","Pour aller plus vite","Ce n’est pas utile"],"a":0,"e":"Un réglage souvent oublié."},{"q":"Une imprimante ne sait pas faire 802.1X. On :","o":["L’accepte par son adresse MAC dans un VLAN restreint","Désactive 802.1X partout","La met dans le VLAN des administrateurs"],"a":0,"e":"Combiné au cloisonnement et à la surveillance."}]},{"t":"IPv6 en production et qualité de service","d":17,"obj":["Comprendre l’autoconfiguration et la découverte des voisins","Protéger le réseau des fausses annonces de routeur","Marquer et prioriser les flux avec DSCP"],"s":[{"h":"IPv6 : autoconfiguration et voisins","b":"<p>En <button type=\"button\" class=\"gl\" data-g=\"158\">IPv6</button> (RFC 8200), il n’y a plus d’ARP : la <strong>découverte des voisins</strong> (RFC 4861) passe par ICMPv6. Les <button type=\"button\" class=\"gl\" data-g=\"172\">routeurs</button> envoient des <strong>annonces de routeur</strong> (RA) qui permettent aux postes de s’autoconfigurer (SLAAC).</p>\n<div class=\"key\"><b>ICMPv6 indispensable</b>Le bloquer entièrement casse IPv6 : on filtre finement, sans tout couper.</div>","r":[{"t":"RFC 8200 : IPv6 (IETF)","u":"https://www.rfc-editor.org/rfc/rfc8200","k":"norme"},{"t":"RFC 4861 : découverte des voisins IPv6 (IETF)","u":"https://www.rfc-editor.org/rfc/rfc4861","k":"norme"}]},{"h":"IPv6, même si vous ne l’utilisez pas","b":"<p>Les systèmes récents activent <button type=\"button\" class=\"gl\" data-g=\"158\">IPv6</button> par défaut. Un attaquant sur le réseau local peut envoyer de <strong>fausses annonces de <button type=\"button\" class=\"gl\" data-g=\"172\">routeur</button></strong> et faire passer le trafic par sa machine.</p>\n<table class=\"tbl\"><tbody>\n<tr><td><strong>RA-Guard</strong> (RFC 6105)</td><td>le <button type=\"button\" class=\"gl\" data-g=\"171\">commutateur</button> n’accepte les annonces de routeur que sur les <button type=\"button\" class=\"gl\" data-g=\"156\">ports</button> des vrais routeurs</td></tr>\n<tr><td><strong>Filtrage</strong></td><td><button type=\"button\" class=\"gl\" data-g=\"175\">pare-feu</button> et règles aussi en IPv6, pas seulement en IPv4</td></tr>\n<tr><td><strong>Supervision</strong></td><td>adresses et voisins IPv6 suivis comme en IPv4</td></tr></tbody></table>\n<p>L’ANSSI publie des recommandations pour un usage sécurisé d’IPv6.</p>","r":[{"t":"RFC 6105 : RA-Guard (IETF)","u":"https://www.rfc-editor.org/rfc/rfc6105","k":"norme"},{"t":"ANSSI : recommandations pour un usage sécurisé d’IPv6","u":"https://cyber.gouv.fr/publications/recommandations-pour-un-usage-securise-dipv6","k":"guide officiel"}]},{"h":"La qualité de service","b":"<p>Quand un lien sature, la <strong>QoS</strong> décide qui passe d’abord. On marque chaque paquet avec une valeur <strong>DSCP</strong> (RFC 2474) ; la RFC 4594 propose des classes types :</p>\n<table class=\"tbl\"><tbody>\n<tr><td><strong>EF (46)</strong></td><td>voix : faible délai, file prioritaire, avec un plafond</td></tr>\n<tr><td><strong>AF4x, AF3x…</strong></td><td>vidéo, applications métier sensibles</td></tr>\n<tr><td><strong>Par défaut (0)</strong></td><td>le reste</td></tr></tbody></table>\n<div class=\"case\"><p><strong>Cohérence.</strong> Le marquage doit être respecté de bout en bout, et remis à zéro à l’entrée pour les flux non fiables : sinon n’importe quel poste se déclare prioritaire.</p></div>","r":[{"t":"RFC 2474 : le champ DS (DSCP) (IETF)","u":"https://www.rfc-editor.org/rfc/rfc2474","k":"norme"},{"t":"RFC 4594 : classes de service DiffServ (IETF)","u":"https://www.rfc-editor.org/rfc/rfc4594","k":"norme"}]}],"plus":[{"t":"ANSSI : recommandations pour un usage sécurisé d’IPv6","u":"https://cyber.gouv.fr/publications/recommandations-pour-un-usage-securise-dipv6","k":"guide officiel"},{"t":"RFC 4861 : découverte des voisins IPv6 (IETF)","u":"https://www.rfc-editor.org/rfc/rfc4861","k":"norme"},{"t":"RFC 4594 : classes de service DiffServ (IETF)","u":"https://www.rfc-editor.org/rfc/rfc4594","k":"norme"}],"q":[{"q":"En IPv6, quel mécanisme remplace ARP ?","o":["La découverte des voisins (ICMPv6)","DHCP","DNS"],"a":0,"e":"RFC 4861."},{"q":"Que fait RA-Guard ?","o":["N’accepte les annonces de routeur que sur les ports des vrais routeurs","Chiffre IPv6","Bloque tout ICMPv6"],"a":0,"e":"Contre les fausses annonces de routeur."},{"q":"Quelle valeur DSCP est classiquement utilisée pour la voix ?","o":["EF (46)","0","AF11"],"a":0,"e":"File prioritaire à faible délai."},{"q":"Pourquoi remettre à zéro le marquage DSCP des flux non fiables ?","o":["Pour qu’un poste ne se déclare pas prioritaire tout seul","Pour accélérer Internet","Ce n’est pas utile"],"a":0,"e":"Le marquage se respecte de bout en bout."}]}];
+const GL={"156":{"n":"Port","l":"","d":"Numéro qui indique à quel programme d’une machine livrer les données.","e":"443 pour HTTPS, 53 pour DNS, 3389 pour le bureau à distance."},"158":{"n":"IPv6","l":"","d":"Nouvelle version du protocole IP, avec des adresses de 128 bits, assez nombreuses pour chaque appareil.","e":"2001:db8:85a3::8a2e:370:7334."},"167":{"n":"SPF / DKIM / DMARC","l":"","d":"Trois réglages DNS qui protègent un domaine de messagerie : serveurs autorisés (SPF), signature des messages (DKIM), conduite à tenir et rapports (DMARC).","e":"DMARC en mode « rejet » empêche un fraudeur d’envoyer des mails au nom du client."},"170":{"n":"Certificat","l":"certificat TLS","d":"Fichier signé par une autorité de certification qui lie un nom de domaine à une clé publique, avec une date d’expiration.","e":"Un certificat expiré affiche « Votre connexion n’est pas privée »."},"171":{"n":"Commutateur","l":"switch","d":"Équipement qui relie les appareils d’un même réseau local et transmet chaque trame au bon port.","e":"Le switch de l’étage relie 24 postes et 2 imprimantes."},"172":{"n":"Routeur","l":"","d":"Équipement qui relie des réseaux différents et choisit la route de chaque paquet.","e":"Le routeur relie le réseau du bureau à Internet."},"173":{"n":"VLAN","l":"réseau local virtuel","d":"Découpage d’un même équipement réseau en plusieurs réseaux séparés.","e":"VLAN « Invités » qui n’a accès qu’à Internet."},"175":{"n":"Pare-feu","l":"firewall","d":"Équipement ou logiciel qui filtre les flux réseau selon des règles.","e":"Seul le port 443 du serveur web est ouvert depuis Internet."}};
+const NAME="Réseaux avancés : routage, contrôle d’accès, IPv6 et QoS";
+const KEY="elearning-reseaux-3-v1";
+const SHIFT=null;
+let st={cur:0,step:{},ans:{},cas:{},name:""};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")st={...st,...s}}catch(e){}
+if(SHIFT&&(st.v||1)<SHIFT.v){const mv=o=>{const r={};for(const k in o){const[x,y]=String(k).split("-");const n=+x>=SHIFT.from?+x+SHIFT.by:+x;r[y===undefined?n:n+"-"+y]=o[k]}return r};st.ans=mv(st.ans||{});st.step=mv(st.step||{});if(st.cur>=SHIFT.from)st.cur+=SHIFT.by}
+if(SHIFT)st.v=SHIFT.v;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const score=i=>C[i].q.reduce((n,q,j)=>n+(st.ans[i+"-"+j]===q.a?1:0),0);
+const answered=i=>C[i].q.every((q,j)=>st.ans[i+"-"+j]!==undefined);
+const passed=i=>answered(i)&&score(i)>=3;
+const CERT=C.length;
+// Game layer: XP, combos, confetti. Same XP rule as the mobile app.
+const xpOf=()=>{let x=0;C.forEach((c,i)=>{x+=10*score(i);if(passed(i))x+=50});if(C.every((c,i)=>passed(i)))x+=200;return x+casXp()};
+const calm=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return true}})();
+function pop(el,txt,bad){if(!el)return;const r=el.getBoundingClientRect(),d=document.createElement("div");d.className="pop"+(bad?" k":"");d.textContent=txt;d.style.left=Math.min(innerWidth-140,r.right-110)+"px";d.style.top=(r.top-6)+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}
+function win(title,sub){const d=document.createElement("div");d.className="win";d.setAttribute("role","status");d.innerHTML="<b>"+esc(title)+"</b><span>"+esc(sub)+"</span>";document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function confetti(big){if(calm)return;const c=document.createElement("canvas");c.id="confetti";document.body.appendChild(c);const x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight;const cols=["#ff2e7e","#4fd6a2","#ffd23f","#3fa9ff","#ffffff"];
+const P=Array.from({length:big?220:120},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:Math.random()*7+4,r:Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+let t0=performance.now();const step=t=>{const k=(t-t0)/1000;x.clearRect(0,0,W,H);for(const p of P){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-k/2.2);x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}k<2.2?requestAnimationFrame(step):c.remove()};requestAnimationFrame(step)}
+function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+function afterAnswer(i,j,k,was){const ok=C[i].q[j].a===k;st.combo=ok?(st.combo||0)+1:0;save();
+const q=document.getElementById("q"+i+"-"+j+"-"+k),box=q&&q.closest(".q");
+if(ok){pop(q,st.combo>=2?"+10 XP · "+st.combo+" d’affilée":"+10 XP");box&&box.classList.add("yes");buzz(25)}else{pop(q,"Raté !",true);box&&box.classList.add("nope");buzz([40,40,40])}
+if(!was&&passed(i)){const perfect=score(i)===4,all=C.every((c,n)=>passed(n));setTimeout(()=>{confetti(all);buzz([60,40,120]);win(all?"Parcours terminé !":perfect?"Sans faute !":"Capsule validée !",all?"+50 XP et +200 XP de fin de parcours. Votre attestation est prête.":"+50 XP"+(perfect?" · 4 bonnes réponses sur 4":""))},350)}}
+const menu=document.getElementById("menu"),view=document.getElementById("view");
+// Diagrams (step by step, or tap a part to read about it) and practical cases (5 XP per good choice, best run kept).
+function casXp(){return Object.values(st.cas||{}).reduce((n,v)=>n+(+v||0),0)*5}
+function figSet(f,k){const n=+f.dataset.n;k=Math.max(0,Math.min(n-1,k));f.dataset.at=k;
+f.querySelectorAll(".wk[data-k]").forEach(e=>{e.classList.toggle("off",+e.dataset.k>k);e.classList.toggle("now",+e.dataset.k===k)});f.querySelectorAll("svg [data-k],svg [data-x]").forEach(e=>e.classList.toggle("off",(e.dataset.k!==undefined&&+e.dataset.k>k)||(e.dataset.x!==undefined&&k>=+e.dataset.x)));
+f.querySelectorAll(".cap p[data-c]").forEach(p=>p.classList.toggle("on",+p.dataset.c===k));
+const pv=f.querySelector("[data-f='-1']"),nx=f.querySelector("[data-f='1']"),sp=f.querySelector(".fnav span");
+if(pv)pv.disabled=k===0;if(nx)nx.disabled=k===n-1;if(sp)sp.textContent=(k+1)+" / "+n}
+function figs(){view.querySelectorAll(".fig[data-n]").forEach(f=>{if(!f.querySelector(".fnav"))f.insertAdjacentHTML("beforeend",'<div class="fnav"><button type="button" data-f="-1">◀ Retour</button><span></span><button type="button" class="main" data-f="1">Suite ▶</button></div>');figSet(f,0)});
+view.querySelectorAll(".fig .hot").forEach(h=>{h.setAttribute("tabindex","0");h.setAttribute("role","button");if(h.dataset.h)h.setAttribute("aria-label",h.dataset.h)})}
+function hot(h){const f=h.closest(".fig");f.querySelectorAll(".hot.on").forEach(x=>x.classList.remove("on"));h.classList.add("on");const o=f.querySelector(".out"),hh=h.dataset.h||"",tt=h.dataset.t||"";if(o)o.innerHTML=tt.toLowerCase().startsWith(hh.toLowerCase().slice(0,8))?esc(tt):"<b>"+esc(hh)+"</b> "+esc(tt)}
+function glShow(id){const x=GL[id];if(!x)return;let p=document.getElementById("glp");if(!p){p=document.createElement("div");p.id="glp";p.setAttribute("role","dialog");p.setAttribute("aria-live","polite");document.body.appendChild(p);p.addEventListener("click",e=>{if(e.target.closest(".gc"))p.hidden=true})}
+p.innerHTML=`<button class="gc" type="button" aria-label="Fermer">×</button><h4>📖 ${esc(x.n)}</h4>${x.l?`<p class="gx">${esc(x.l)}</p>`:""}<p>${esc(x.d)}</p>${x.e?`<p class="ge"><b>Exemple :</b> ${esc(x.e)}</p>`:""}`;p.hidden=false;p.querySelector(".gc").focus()}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const p=document.getElementById("glp");if(p)p.hidden=true}});
+let PLAY=null;
+function casDraw(){const box=document.getElementById("cas");if(!box||!C[st.cur])return;const i=st.cur,s=Math.min(st.step[i]||0,C[i].s.length),x=C[i].s[s]&&C[i].s[s].x;if(!x)return;const key=i+"-"+s,N=x.e.length;
+if(!PLAY||PLAY.key!==key)PLAY={key,k:0,p:[]};
+let h='<div class="ck">🎮 Cas pratique · à vous de jouer</div><h4>'+x.t+'</h4><p class="ctx">'+x.c+'</p>';
+h+='<div class="cdots" aria-hidden="true">'+x.e.map((e,j)=>'<i class="'+(PLAY.p[j]===undefined?"":e.o[PLAY.p[j]].ok?"g":"k")+(j===PLAY.k?" c":"")+'"></i>').join("")+'</div>';
+if(PLAY.k<N){const e=x.e[PLAY.k],a=PLAY.p[PLAY.k];
+h+='<p class="cq">'+(PLAY.k+1)+'/'+N+' · '+e.q+'</p><div class="co">'+e.o.map((o,k)=>'<button type="button" data-co="'+k+'" '+(a!==undefined?"disabled":"")+' class="'+(a!==undefined&&o.ok?"good":"")+(a===k&&!o.ok?" bad":"")+'">'+o.t+'</button>').join("")+'</div>';
+if(a!==undefined)h+='<div class="fb" role="status">'+(x.e[PLAY.k].o[a].ok?'<b class="g">Bon réflexe.</b> ':'<b class="k">Pas idéal.</b> ')+e.o[a].f+'</div><button type="button" class="cbtn" data-cn="1">'+(PLAY.k<N-1?"Suite de l’histoire ▶":"Voir le bilan")+'</button>';
+}else{const g=PLAY.p.filter((a,j)=>x.e[j].o[a].ok).length,best=(st.cas||{})[key]||0;
+h+='<div class="cend">'+g+' bon'+(g>1?"s":"")+' choix sur '+N+'</div><p>'+(g===N?x.w:"Relisez les explications, puis rejouez pour viser le sans-faute.")+'</p>'+(PLAY.gain?'<p><span class="xp" style="margin:0">+'+PLAY.gain+' XP</span></p>':best===N?'':'<p style="color:var(--mut)">Meilleur score gardé : '+best+'/'+N+'. Chaque bon choix de plus rapporte 5 XP.</p>')+'<button type="button" class="cbtn" data-cr="1">Rejouer</button>';}
+box.innerHTML=h}
+function casClick(b){const i=st.cur,s=Math.min(st.step[i]||0,C[i].s.length),x=C[i].s[s].x;
+if(b.dataset.co!==undefined){const k=+b.dataset.co;PLAY.p[PLAY.k]=k;casDraw();const ok=x.e[PLAY.k].o[k].ok,el=document.querySelector('#cas [data-co="'+k+'"]');ok?(pop(el,"Bien vu"),buzz(25)):(pop(el,"Aïe",true),buzz([40,40,40]));return}
+if(b.dataset.cn!==undefined){PLAY.k++;if(PLAY.k>=x.e.length){const g=PLAY.p.filter((a,j)=>x.e[j].o[a].ok).length,best=(st.cas||{})[PLAY.key]||0;PLAY.gain=0;if(g>best){st.cas={...(st.cas||{}),[PLAY.key]:g};PLAY.gain=(g-best)*5;save();progress()}if(g===x.e.length){confetti(false);buzz([60,40,120])}}casDraw();document.getElementById("cas").scrollIntoView({block:"nearest",behavior:calm?"auto":"smooth"});return}
+if(b.dataset.cr!==undefined){PLAY={key:PLAY.key,k:0,p:[]};casDraw()}}
+
+function progress(){
+  const n=C.filter((c,i)=>passed(i)).length;
+  const pct=Math.round(n/C.length*100);
+  document.getElementById("pct").textContent=pct+" %";
+  document.getElementById("pbar").style.width=pct+"%";
+  document.getElementById("pdet").innerHTML=esc(n+(n>1?" capsules validées":" capsule validée")+" sur "+C.length)+'<span class="xp">'+xpOf()+' XP</span>';
+  return n;
+}
+function drawMenu(){
+  menu.innerHTML=C.map((c,i)=>{
+    const lab=passed(i)?"validée":answered(i)?score(i)+"/4":c.d+" min";
+    return `<button id="m${i}" data-i="${i}" class="${st.cur===i?"on":""} ${passed(i)?"ok":""}"><span>${i+1}. ${c.t}</span><em>${c.obj[0]}</em><strong>${lab}</strong></button>`}).join("")
+   +`<button id="m${CERT}" data-i="${CERT}" class="cert ${st.cur===CERT?"on":""} ${progress()===C.length?"ok":""}"><span>Attestation</span><em>Après les ${C.length} quiz</em><strong>${progress()===C.length?"prête":"verrouillée"}</strong></button>`;
+}
+const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}};
+const refs=(l,title,cls)=>l&&l.length?`<div class="${cls}"><b>${title}</b><ul>${l.map(x=>`<li><a href="${x.u}" target="_blank" rel="noopener noreferrer">${x.t}</a> <span class="tag">${x.k}</span> <span class="dom">${dom(x.u)}</span></li>`).join("")}</ul></div>`:"";
+function drawCapsule(i){
+  const c=C[i],n=c.s.length,s=Math.min(st.step[i]||0,n);
+  const tabs=[...c.s.map(x=>x.h),"Quiz"];
+  let body;
+  if(s<n){
+    body=(s===0?`<div class="key"><b>Objectifs de la capsule</b>${c.obj.join(" · ")}</div>`+(c.pre&&c.pre.length?`<div class="pre"><b>📌 Ce qu’il faut savoir avant</b><ul>${c.pre.map(p=>"<li>"+p+"</li>").join("")}</ul></div>`:""):"")+`<h3 style="font-size:22px;margin-top:0">${c.s[s].h}</h3>`+c.s[s].b+(c.s[s].m?`<div class="myth">${c.s[s].m.map(x=>`<div class="mi"><p><span class="mf">❌ On croit souvent :</span> ${x[0]}</p><p><span class="mv">✅ En réalité :</span> ${x[1]}</p></div>`).join("")}</div>`:"")+(c.s[s].d||[]).map(d=>`<details class="deep"><summary><span>🔍</span><span>En détail : ${d.t}<small>${d.s||"Pour comprendre plus finement. Facultatif."}</small></span></summary><div class="db">${d.b}${refs(d.r,"Sources du détail","src")}</div></details>`).join("")+(c.s[s].x?`<div class="cas" id="cas"></div>`:"")+refs(c.s[s].r,"Sources de cet écran","src")+(s===n-1?refs(c.plus,"Pour aller plus loin : vidéos, podcasts, cours","src plus"):"");
+  }else{
+    body=`<h3 style="font-size:22px;margin-top:0">Quiz : ${c.t.toLowerCase()}</h3><p>Une seule réponse par question. La correction s’affiche tout de suite. Il faut 3 bonnes réponses sur 4 pour valider.</p>`+
+    c.q.map((q,j)=>{
+      const a=st.ans[i+"-"+j],done=a!==undefined;
+      return `<div class="q"><h3>${j+1}. ${q.q}</h3><div class="opts">${q.o.map((o,k)=>`<button id="q${i}-${j}-${k}" data-q="${j}" data-k="${k}" ${done?"disabled":""} class="${done&&k===q.a?"good":""} ${done&&k===a&&a!==q.a?"bad":""}">${o}</button>`).join("")}</div>${done?`<div class="ex"><b class="${a===q.a?"g":"k"}">${a===q.a?"Bonne réponse.":"Pas tout à fait."}</b> ${q.e}</div>`:""}</div>`}).join("")+
+    (answered(i)?`<div class="score">${score(i)}/4 · ${passed(i)?"capsule validée":"pas encore validée"}</div>${passed(i)?"":`<button class="btn" id="retry" style="margin-top:10px">Recommencer le quiz</button>`}`:"");
+  }
+  view.innerHTML=`<div class="kicker">Capsule ${i+1} sur ${C.length} · environ ${c.d} minutes</div><h2>${c.t}</h2>
+  <div class="steps" role="tablist">${tabs.map((t,k)=>`<button id="s${k}" data-s="${k}" role="tab" aria-selected="${k===s}" class="${k===s?"on":""} ${k<s?"seen":""}">${t}</button>`).join("")}</div>
+  ${body}
+  <div class="nav2"><button class="btn" id="prev" ${i===0&&s===0?"disabled":""}>Précédent</button>
+  <button class="btn main" id="next">${s<n-1?"Suivant":s===n-1?"Passer au quiz":i<C.length-1?"Capsule suivante":"Voir l’attestation"}</button></div>`;
+}
+function drawCert(){
+  const ok=progress()===C.length;
+  const d=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+  const tot=C.reduce((n,c,i)=>n+score(i),0);
+  view.innerHTML=`<div class="kicker">Fin du parcours</div><h2>Attestation de suivi</h2>`+(ok?
+  `<p>Bravo, les ${C.length} capsules sont validées. Saisissez votre nom pour compléter l’attestation.</p>
+  <div class="field"><label for="nm">Nom et prénom</label><input id="nm" value="${esc(st.name)}" autocomplete="name"></div>
+  <div class="cert-box"><div class="kicker">Attestation de suivi</div><h2>${NAME}</h2><div class="who" id="who">${esc(st.name)||"Votre nom"}</div>
+  <p style="margin:0 auto 8px">a suivi les ${C.length} capsules de la formation et réussi les quiz avec <strong>${tot} bonnes réponses sur ${C.length*4}</strong>.</p><p style="margin:0 auto;color:var(--mut)">Le ${d}</p></div>
+  <div class="nav2"><button class="btn" id="reset">Recommencer le parcours</button><button class="btn main" id="copy">Copier l’attestation</button></div><p id="cmsg" style="margin-top:10px;color:var(--mut)"></p>`
+  :`<p>L’attestation se débloque quand chaque quiz est réussi avec au moins 3 bonnes réponses sur 4.</p><table class="tbl"><thead><tr><th>Capsule</th><th>Résultat</th></tr></thead><tbody>${C.map((c,i)=>`<tr><td>${i+1}. ${c.t}</td><td>${passed(i)?"validée ("+score(i)+"/4)":answered(i)?score(i)+"/4, à refaire":"à faire"}</td></tr>`).join("")}</tbody></table>
+  <div class="nav2"><button class="btn main" id="first">Reprendre là où il reste à faire</button></div>`);
+}
+function draw(){
+  drawMenu();const gp=document.getElementById("glp");if(gp)gp.hidden=true;
+  st.cur===CERT?drawCert():(drawCapsule(st.cur),figs(),casDraw());
+  const h=st.cur===CERT?"attestation":"capsule-"+(st.cur+1);
+  if(location.hash!=="#"+h)history.replaceState(null,"","#"+h);
+  save();
+}
+function go(i,step){st.cur=i;if(step!==undefined&&i<CERT)st.step[i]=step;draw();view.scrollIntoView({block:"start",behavior:"smooth"})}
+function fromHash(){
+  const h=location.hash.slice(1);
+  if(h==="attestation")st.cur=CERT;
+  else{const m=h.match(/^capsule-(\d)$/);if(m&&+m[1]>=1&&+m[1]<=C.length)st.cur=+m[1]-1}
+}
+menu.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)go(+b.dataset.i)});
+view.addEventListener("click",e=>{
+  const g=e.target.closest(".gl");if(g){glShow(g.dataset.g);return}
+  const hs=e.target.closest(".fig .hot");if(hs){hot(hs);return}
+  const b=e.target.closest("button");if(!b)return;
+  const i=st.cur;
+  if(b.dataset.f!==undefined){const f=b.closest(".fig");figSet(f,+f.dataset.at+ +b.dataset.f);return}
+  if(b.closest("#cas")){casClick(b);return}
+  if(b.dataset.s!==undefined){st.step[i]=+b.dataset.s;draw();return}
+  if(b.dataset.q!==undefined){const was=passed(i),j=+b.dataset.q,k=+b.dataset.k;st.ans[i+"-"+j]=k;draw();try{afterAnswer(i,j,k,was)}catch(e){}return}
+  if(b.id==="retry"){C[i].q.forEach((q,j)=>delete st.ans[i+"-"+j]);draw();return}
+  if(b.id==="next"){const n=C[i].s.length,s=st.step[i]||0;s<n?go(i,s+1):go(i+1,0);return}
+  if(b.id==="prev"){const s=st.step[i]||0;s>0?go(i,s-1):i===CERT?go(C.length-1,C[C.length-1].s.length):go(i-1,C[i-1].s.length);return}
+  if(b.id==="first"){const k=C.findIndex((c,j)=>!passed(j));go(k<0?CERT:k);return}
+  if(b.id==="reset"){st={cur:0,step:{},ans:{},cas:{},name:st.name};PLAY=null;draw();return}
+  if(b.id==="copy"){
+    const tot=C.reduce((n,c,j)=>n+score(j),0);
+    const txt=`Attestation de suivi : ${NAME}\n${st.name||"(nom)"} a suivi les ${C.length} capsules et réussi les quiz (${tot}/${C.length*4}).\nLe ${new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}.`;
+    const m=document.getElementById("cmsg");
+    navigator.clipboard.writeText(txt).then(()=>m.textContent="Attestation copiée.",()=>m.textContent="La copie a été refusée par le navigateur.");
+  }
+});
+view.addEventListener("input",e=>{if(e.target.id==="nm"){st.name=e.target.value;document.getElementById("who").textContent=st.name||"Votre nom";save()}});
+view.addEventListener("keydown",e=>{const h=e.target.closest&&e.target.closest(".fig .hot");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();hot(h)}});
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input"))return;
+  if(e.key==="ArrowRight")document.getElementById("next")?.click();
+  if(e.key==="ArrowLeft")document.getElementById("prev")?.click();
+});
+window.addEventListener("hashchange",()=>{fromHash();draw()});
+window.claude?.hot?.snapshot?.(()=>st);
+const start=d=>{if(d&&d.ans)st={...st,...d};fromHash();draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
