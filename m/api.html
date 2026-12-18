@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Formation API</title>
+<meta name="claude:search" content="E-learning API : interface de programmation, contrat, client et serveur, REST, HTTP, méthodes GET POST PUT PATCH DELETE, codes de statut, JSON, pagination, OpenAPI, Swagger, curl, clé d’API, OAuth 2.0, jeton, portée, 429, limitation de débit, OWASP API Security Top 10, BOLA, CORS, webhook, signature HMAC, idempotence, versionnage, GraphQL, gRPC.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--card:light-dark(#ffffff,#0c3344);--soft:light-dark(#eef8fb,#0a2b39);--mut:light-dark(#3b5866,#9cc2cf);--line:light-dark(#b9dbe6,#1d4a5c);--acc:#ff2e7e;--acc-ink:#ffffff;--ok:light-dark(#0a7a55,#4fd6a2);--ko:light-dark(#c0123f,#ff7aa3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+ul{margin:0 0 12px;padding-left:20px;max-width:68ch}
+li{margin:4px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+header p{color:var(--mut);margin:12px 0 0}
+.meter{min-width:260px}
+.meter b{font:700 40px/1 "Space Grotesk",sans-serif}
+.meter small{display:block;color:var(--mut);font-size:14px;margin-bottom:8px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+main .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+nav{display:grid;gap:8px;position:sticky;top:16px}
+nav button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;padding:12px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+nav button span{font-weight:600;line-height:1.3}
+nav button em{font-style:normal;font-size:13px;color:var(--mut);grid-column:1}
+nav button strong{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;padding:3px 8px;border-radius:20px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button.on em,nav button.on strong{color:var(--bg);border-color:var(--bg)}
+nav button.ok strong{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+nav button.cert{border-style:dashed}
+article{background:var(--card);border-radius:16px;padding:clamp(20px,3.5vw,40px);border:1px solid var(--line)}
+.kicker{color:var(--mut);font-size:14px;margin-bottom:8px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 26px}
+.steps button{flex:1 1 60px;min-height:44px;border:0;background:none;padding:0;display:grid;align-content:center;gap:6px;font-size:13px;color:var(--mut);text-align:left}
+.steps button::before{content:"";height:6px;border-radius:4px;background:var(--line)}
+.steps button.seen::before{background:var(--mut)}
+.steps button.on{color:var(--ink);font-weight:600}
+.steps button.on::before{background:var(--acc)}
+.key{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0;max-width:72ch}
+.key b{display:block;margin-bottom:4px}
+.case{border:1px dashed var(--mut);border-radius:12px;padding:16px 18px;margin:18px 0;max-width:72ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:16px 0}
+.grid2>div{background:var(--soft);border-radius:12px;padding:14px 16px}
+.grid2 h4{margin:0 0 6px;font:700 17px "Space Grotesk",sans-serif}
+.flow{display:grid;gap:8px;margin:16px 0;max-width:72ch}
+.flow div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;background:var(--soft);border-radius:10px;padding:10px 14px}
+.flow b{font-family:"Space Grotesk",sans-serif;color:var(--acc)}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--ink);background:none;font-weight:600}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.q{border-top:1px solid var(--line);padding:18px 0}
+.q h3{margin:0 0 12px;font-size:18px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.opts button.good{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.opts button.bad{border-color:var(--ko);box-shadow:inset 4px 0 0 var(--ko)}
+.opts button:disabled{cursor:default}
+.ex{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:15px}
+.ex b.g{color:var(--ok)}.ex b.k{color:var(--ko)}
+.score{font:700 22px "Space Grotesk",sans-serif;margin-top:10px}
+.cert-box{border:2px solid var(--ink);border-radius:14px;padding:clamp(20px,4vw,44px);margin-top:20px;text-align:center}
+.cert-box h2{margin:10px 0}
+.cert-box .who{font:700 clamp(24px,3.4vw,36px) "Space Grotesk",sans-serif;color:var(--acc);margin:14px 0}
+.field{display:grid;gap:6px;margin:16px 0;max-width:420px}
+.field input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.tbl td,.tbl th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:14px 0;max-width:80ch;white-space:pre}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:5px}
+pre code{background:none;padding:0}
+footer{color:var(--mut);font-size:14px}
+.src{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;max-width:80ch}
+.src b{font-family:"Space Grotesk",sans-serif;font-size:15px}
+.src ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.src a{color:var(--ink);text-underline-offset:3px;font-weight:600}
+.src a:hover{color:var(--acc)}
+.src .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:var(--soft);border:1px solid var(--line);margin-left:4px}
+.src .dom{color:var(--mut);font-size:13px}
+.src.plus{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}header .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.flow div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.fig{margin:20px 0;max-width:72ch;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px}
+.fig>b{display:block;font:700 15px "Space Grotesk",sans-serif;margin:0 0 8px}
+.fig svg{display:block;width:100%;max-width:520px;margin:0 auto;height:auto;font-family:Inter,system-ui,sans-serif}
+.fig svg text{fill:var(--ink);font-size:16px}
+.fig svg .mu{fill:var(--mut);font-size:14px}
+.fig svg .tt{font-weight:700;font-size:16px}
+.fig svg .ko{fill:var(--ko)}
+.fig svg .ac{fill:var(--acc)}
+.fig svg .bx{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+.fig svg .bxa{fill:var(--soft);stroke:var(--acc);stroke-width:2}
+.fig svg .ok{fill:var(--ok)}
+.fig svg .mua{fill:var(--mut)}
+.fig svg .okb{fill:color-mix(in srgb,var(--ok) 30%,var(--soft));stroke:var(--ok);stroke-width:1.5}
+.fig svg .acb{fill:color-mix(in srgb,var(--acc) 25%,var(--soft));stroke:var(--acc);stroke-width:1.5}
+.fig svg .nob{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+.fig svg .li{fill:none;stroke:var(--mut);stroke-width:2}
+.fig svg .la{fill:none;stroke:var(--acc);stroke-width:2.5}
+.fig svg .lo{fill:none;stroke:var(--ok);stroke-width:2.5}
+.fig svg .dash{stroke-dasharray:6 5}
+.fig svg .go{stroke-dasharray:6 6;animation:go 1.2s linear infinite}
+@keyframes go{to{stroke-dashoffset:-24}}
+.fig svg [data-k],.fig svg [data-x]{transition:opacity .35s}
+.fig svg .off{opacity:0}
+.fig .cap{min-height:3.2em;margin:10px 2px 0;font-size:15px}
+.fig .cap p{margin:0}
+.fig .cap p[data-c]{display:none}
+.fig .cap p.on{display:block}
+.fig .fnav{display:flex;gap:8px;align-items:center;margin-top:10px}
+.fig .fnav span{flex:1;white-space:nowrap;text-align:center;color:var(--mut);font-size:13px}
+.fig .fnav button{font:600 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.fig .fnav button.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.fig .fnav button:disabled{opacity:.4;cursor:default}
+.fig svg .hot{cursor:pointer;outline:none}
+.fig svg .hot:hover rect,.fig svg .hot:focus-visible rect{stroke:var(--acc);stroke-width:2.5}
+.fig svg .hot.on rect{stroke:var(--acc);stroke-width:3;fill:var(--card)}
+.fig .hint{color:var(--mut);font-size:13px;margin:6px 2px 0}
+.fig .out{margin:8px 2px 0;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px;min-height:2.6em}
+.cas{margin:22px 0;max-width:72ch;border:2px solid var(--acc);border-radius:16px;padding:16px 18px;background:var(--card)}
+.cas .ck{font:700 13px "Space Grotesk",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--acc)}
+.cas h4{margin:4px 0 8px;font:700 19px "Space Grotesk",sans-serif}
+.cas .ctx{color:var(--mut);margin:0 0 12px}
+.cas .cq{font-weight:600;margin:12px 0 8px}
+.cas .co{display:grid;gap:8px}
+.cas .co button{text-align:left;font:15px/1.4 Inter,system-ui,sans-serif;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.cas .co button:disabled{cursor:default}
+.cas .co button.good{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.cas .co button.bad{border-color:var(--ko);box-shadow:inset 4px 0 0 var(--ko)}
+.cas .fb{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft)}
+.cas .fb b.g{color:var(--ok)}.cas .fb b.k{color:var(--ko)}
+.cas .cdots{display:flex;gap:6px;margin:8px 0 0}
+.cas .cdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.cas .cdots i.g{background:var(--ok)}.cas .cdots i.k{background:var(--ko)}.cas .cdots i.c{outline:2px solid var(--acc);outline-offset:1px}
+.cas .cbtn{margin-top:12px;font:600 15px Inter,system-ui,sans-serif;padding:9px 16px;border-radius:10px;border:0;background:var(--acc);color:var(--acc-ink);cursor:pointer}
+.cas .cend{font:700 20px "Space Grotesk",sans-serif;margin:6px 0}
+@media(prefers-reduced-motion:reduce){.fig svg .go{animation:none}}
+.xp{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:20px;background:var(--acc);color:#fff;font:700 13px "Space Grotesk",sans-serif;vertical-align:middle}
+.pop{position:fixed;z-index:50;pointer-events:none;font:700 18px "Space Grotesk",sans-serif;color:var(--ok);text-shadow:0 1px 0 var(--bg);animation:pop 1.1s ease-out forwards}
+.pop.k{color:var(--ko)}
+@keyframes pop{0%{opacity:0;transform:translateY(6px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.1)}100%{opacity:0;transform:translateY(-46px) scale(1)}}
+.q.nope{animation:nope .35s}
+@keyframes nope{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.q.yes .opts button.good{animation:yes .5s}
+@keyframes yes{50%{transform:scale(1.03)}}
+.win{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:51;background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:16px 22px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25);animation:winin .4s ease-out;max-width:90vw}
+.win b{display:block;font:700 22px "Space Grotesk",sans-serif}
+.win span{color:var(--mut)}
+@keyframes winin{from{opacity:0;transform:translate(-50%,-12px) scale(.9)}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:49}
+@media(prefers-reduced-motion:reduce){.pop,.q.nope,.q.yes .opts button.good,.win{animation:none}.pop{opacity:0}
+*{transition:none!important;scroll-behavior:auto!important}}
+.pre{margin:0 0 18px;max-width:72ch;border-left:4px solid var(--acc);background:var(--soft);border-radius:0 12px 12px 0;padding:12px 16px}
+.pre b{display:block;font:700 15px "Space Grotesk",sans-serif;margin-bottom:4px}
+.pre ul{margin:4px 0 0;padding-left:20px}.pre li{margin:3px 0}
+.myth{margin:18px 0;max-width:72ch;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:6px 16px}
+.myth .mi{padding:10px 0;border-bottom:1px dashed var(--line)}.myth .mi:last-child{border-bottom:0}
+.myth p{margin:2px 0}.myth .mf{color:var(--ko);font-weight:700}.myth .mv{color:var(--ok);font-weight:700}
+details.deep{margin:18px 0;max-width:72ch;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+details.deep>summary{cursor:pointer;list-style:none;padding:14px 16px;font:700 16px "Space Grotesk",sans-serif;display:flex;gap:10px;align-items:center}
+details.deep>summary::-webkit-details-marker{display:none}
+details.deep>summary::after{content:"＋";margin-left:auto;color:var(--acc);font-size:20px}
+details.deep[open]>summary::after{content:"−"}
+details.deep>summary small{display:block;font:400 13px Inter,system-ui,sans-serif;color:var(--mut)}
+details.deep>.db{padding:0 16px 14px;border-top:1px solid var(--line)}
+details.deep .src{margin-top:12px}
+.gl{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:help;text-decoration:underline dotted var(--acc) 2px;text-underline-offset:3px}
+#glp{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;width:min(560px,calc(100vw - 24px));background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+#glp h4{margin:0 30px 2px 0;font:700 18px "Space Grotesk",sans-serif}#glp .gx{color:var(--mut);font-size:14px;margin:0 0 6px}
+#glp p{margin:6px 0}#glp .ge{color:var(--mut);font-size:15px}
+#glp .gc{position:absolute;top:8px;right:10px;background:none;border:0;font-size:22px;color:var(--mut);cursor:pointer}
+.fig .wk{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:15px}
+.fig .wk.off{display:none}.fig .wk.now{border-color:var(--acc)}
+.fig .wk code,.fig .wk pre{font:14px/1.45 ui-monospace,Consolas,monospace}.fig .wk pre{margin:6px 0 0;white-space:pre-wrap;word-break:break-word}
+.fig .wk b{font-family:"Space Grotesk",sans-serif}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#dff1f7;--ink:#06222e;--card:#ffffff;--soft:#eef8fb;--mut:#3b5866;--line:#b9dbe6;--ok:#0a7a55;--ko:#c0123f}@media (prefers-color-scheme:dark){:root{--bg:#06222e;--ink:#dff1f7;--card:#0c3344;--soft:#0a2b39;--mut:#9cc2cf;--line:#1d4a5c;--ok:#4fd6a2;--ko:#ff7aa3}}:root[data-theme=light]{--bg:#dff1f7;--ink:#06222e;--card:#ffffff;--soft:#eef8fb;--mut:#3b5866;--line:#b9dbe6;--ok:#0a7a55;--ko:#c0123f}:root[data-theme=dark]{--bg:#06222e;--ink:#dff1f7;--card:#0c3344;--soft:#0a2b39;--mut:#9cc2cf;--line:#1d4a5c;--ok:#4fd6a2;--ko:#ff7aa3}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Les API : comprendre, utiliser, intégrer</h1>
+      <p>5 capsules de 10 à 15 minutes, chacune suivie d’un quiz corrigé. Les API relient aujourd’hui presque tous les logiciels entre eux : un CRM qui parle à la facturation, une application mobile à son serveur, une IA à vos outils. Ce parcours explique ce qu’elles sont, comment les lire, les tester, les sécuriser et les brancher, sans exiger de savoir programmer. Il complète « Les bases du Backend », qui montre comment on en construit une. Obtenez au moins 3 bonnes réponses sur 4 à chaque quiz pour débloquer votre attestation.</p>
+    </div>
+    <div class="meter" aria-live="polite">
+      <small>Votre progression</small>
+      <b id="pct">0 %</b>
+      <div class="bar"><i id="pbar" style="width:0"></i></div>
+      <small id="pdet" style="margin-top:8px"></small>
+    </div>
+  </div>
+</header>
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <nav id="menu" aria-label="Capsules"></nav>
+    <article id="view" aria-live="polite"></article>
+  </div>
+</main>
+<footer class="band" style="padding-top:0">
+  <div class="wrap">Formation à visée pédagogique ; les définitions et recommandations viennent des sources indiquées sous chaque écran. Votre progression est gardée dans ce navigateur seulement.</div>
+</footer>
+<script>
+{
+const C=[{"t":"Ce qu’est une API","d":12,"obj":["Définir une API comme un contrat entre deux logiciels","Distinguer client et serveur","Reconnaître les API dans les outils du quotidien"],"s":[{"h":"Un contrat entre deux logiciels","b":"<p>Une <strong><button type=\"button\" class=\"gl\" data-g=\"114\">API</button></strong> (Application Programming Interface, interface de programmation) est la façon dont un logiciel propose ses services à un autre. Elle fixe un <strong>contrat</strong> : quelles demandes on peut faire, sous quelle forme, et ce qu’on reçoit en retour.</p>\n<div class=\"grid2\"><div><h4>L’image du restaurant</h4>Vous ne rentrez pas en cuisine : vous choisissez sur la carte et le serveur transmet. La carte est le contrat, la cuisine reste cachée.</div><div><h4>En informatique</h4>Le logiciel qui demande ne connaît pas le code de l’autre : il suit seulement le contrat. L’autre peut changer son fonctionnement interne tant qu’il respecte ce contrat.</div></div>\n<div class=\"key\"><b>À retenir</b>Une API cache la complexité et rend deux logiciels indépendants : chacun évolue de son côté, tant que le contrat tient.</div>","r":[{"t":"IBM : qu’est-ce qu’une API ?","u":"https://www.ibm.com/fr-fr/think/topics/api","k":"article"},{"t":"Red Hat : qu’est-ce qu’une API ?","u":"https://www.redhat.com/fr/topics/api/what-are-application-programming-interfaces","k":"article"}]},{"h":"Client et serveur","b":"<p>Les <button type=\"button\" class=\"gl\" data-g=\"114\">API</button> dont on parle le plus sont les <strong>API web</strong> : elles fonctionnent sur Internet, avec le protocole <button type=\"button\" class=\"gl\" data-g=\"116\">HTTP</button>.</p>\n<table class=\"tbl\"><thead><tr><th>Rôle</th><th>Ce qu’il fait</th><th>Exemple</th></tr></thead><tbody>\n<tr><td><strong>Client</strong></td><td>envoie une requête</td><td>l’application mobile de votre banque</td></tr>\n<tr><td><strong>Serveur</strong></td><td>traite la requête et renvoie une réponse</td><td>le système de la banque, qui donne votre solde</td></tr></tbody></table>\n<p>Il existe aussi des API qui ne passent pas par le réseau : celles d’un système d’exploitation ou d’un navigateur (par exemple pour accéder à la géolocalisation), utilisées directement par un programme.</p>","r":[{"t":"MDN : présentation client-serveur","u":"https://developer.mozilla.org/fr/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview","k":"doc"},{"t":"MDN : introduction aux API web","u":"https://developer.mozilla.org/fr/docs/Learn_web_development/Extensions/Client-side_APIs/Introduction","k":"doc"}]},{"h":"Partout autour de vous","b":"<div class=\"case\"><p><strong>Une journée ordinaire.</strong> La carte affichée sur le site d’un magasin vient de l’<button type=\"button\" class=\"gl\" data-g=\"114\">API</button> d’un service de cartographie. Le paiement en ligne passe par l’API d’un prestataire de paiement. Votre outil de tickets crée une conversation dans la messagerie d’équipe grâce à l’API de celle-ci. Un assistant d’IA consulte votre agenda grâce à une API.</p></div>\n<div class=\"grid2\"><div><h4>Pour un prestataire</h4>Intégrer deux outils d’un client, c’est presque toujours faire dialoguer leurs API.</div><div><h4>Les questions à poser</h4>L’outil a-t-il une API ? Est-elle documentée ? Comment s’authentifie-t-on ? Combien de requêtes sont autorisées ? Y a-t-il un coût ?</div></div>","r":[{"t":"IBM : qu’est-ce qu’une API ?","u":"https://www.ibm.com/fr-fr/think/topics/api","k":"article"},{"t":"Red Hat : qu’est-ce qu’une API ?","u":"https://www.redhat.com/fr/topics/api/what-are-application-programming-interfaces","k":"article"}]}],"plus":[{"t":"IBM : qu’est-ce qu’une API ?","u":"https://www.ibm.com/fr-fr/think/topics/api","k":"article"},{"t":"MDN : introduction aux API web","u":"https://developer.mozilla.org/fr/docs/Learn_web_development/Extensions/Client-side_APIs/Introduction","k":"doc"},{"t":"Fireship : RESTful APIs in 100 Seconds","u":"https://www.youtube.com/watch?v=-MTSQjw5DrM","k":"vidéo"}],"q":[{"q":"Qu’est-ce qu’une API ?","o":["Un langage de programmation","Le contrat qui permet à un logiciel d’utiliser les services d’un autre","Un type de base de données"],"a":1,"e":"Elle dit quelles demandes faire et ce qu’on reçoit, sans montrer le code interne."},{"q":"Dans une API web, qui envoie la requête ?","o":["Le client","Le serveur","Le DNS"],"a":0,"e":"Le client demande, le serveur traite et répond."},{"q":"Pourquoi une API rend-elle deux logiciels indépendants ?","o":["Parce qu’ils partagent le même code","Parce que chacun peut évoluer tant que le contrat est respecté","Parce qu’ils sont sur le même serveur"],"a":1,"e":"Le fonctionnement interne peut changer ; seul le contrat compte."},{"q":"Quelle question n’est PAS utile avant d’intégrer l’API d’un outil ?","o":["Comment s’authentifie-t-on ?","Combien de requêtes sont autorisées ?","Quelle est la couleur du logo de l’éditeur ?"],"a":2,"e":"Authentification, limites, documentation et coût sont les vraies questions."}]},{"t":"REST, HTTP et JSON","d":15,"obj":["Lire une requête et une réponse HTTP","Associer les méthodes aux actions et les codes aux résultats","Comprendre le format JSON et la pagination"],"s":[{"h":"Ressources et méthodes","b":"<p>Le style <strong><button type=\"button\" class=\"gl\" data-g=\"115\">REST</button></strong>, décrit par Roy Fielding en 2000, organise une <button type=\"button\" class=\"gl\" data-g=\"114\">API</button> autour de <strong>ressources</strong> désignées par des adresses, sur lesquelles on applique les méthodes de <button type=\"button\" class=\"gl\" data-g=\"116\">HTTP</button> :</p>\n<table class=\"tbl\"><thead><tr><th>Méthode</th><th>Action</th><th>Exemple</th></tr></thead><tbody>\n<tr><td><code>GET</code></td><td>lire</td><td><code>GET /clients/42</code></td></tr>\n<tr><td><code>POST</code></td><td>créer</td><td><code>POST /clients</code></td></tr>\n<tr><td><code>PUT</code> / <code>PATCH</code></td><td>remplacer / modifier en partie</td><td><code>PATCH /clients/42</code></td></tr>\n<tr><td><code>DELETE</code></td><td>supprimer</td><td><code>DELETE /clients/42</code></td></tr></tbody></table>\n<div class=\"key\"><b>Idempotence</b>GET, PUT et DELETE sont idempotents : les répéter donne le même résultat. POST ne l’est pas : deux POST créent deux clients.</div>","r":[{"t":"Roy Fielding (2000) : le style d’architecture REST","u":"https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm","k":"article"},{"t":"MDN : méthodes de requête HTTP","u":"https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Methods","k":"doc"},{"t":"RFC 9110 : HTTP Semantics (IETF)","u":"https://www.rfc-editor.org/rfc/rfc9110","k":"norme"}]},{"h":"Les codes de statut","b":"<p>Chaque réponse commence par un code à trois chiffres. La première dit tout de suite de quel côté chercher :</p>\n<table class=\"tbl\"><tbody>\n<tr><td><strong>2xx</strong></td><td>succès : <code>200 OK</code>, <code>201 Created</code>, <code>204 No Content</code></td></tr>\n<tr><td><strong>3xx</strong></td><td>redirection : la ressource est ailleurs</td></tr>\n<tr><td><strong>4xx</strong></td><td>erreur du client : <code>400</code> requête invalide, <code>401</code> non authentifié, <code>403</code> interdit, <code>404</code> introuvable, <code>429</code> trop de requêtes</td></tr>\n<tr><td><strong>5xx</strong></td><td>erreur du serveur : <code>500</code>, <code>503</code> indisponible</td></tr></tbody></table>\n<div class=\"case\"><p><strong>Au support.</strong> Une intégration renvoie 401 : le jeton est absent ou expiré. Elle renvoie 403 : le compte utilisé n’a pas le droit. Elle renvoie 503 : c’est l’éditeur qui est en difficulté, pas votre configuration.</p></div>","r":[{"t":"MDN : codes de statut HTTP","u":"https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Status","k":"doc"},{"t":"RFC 9110 : HTTP Semantics (IETF)","u":"https://www.rfc-editor.org/rfc/rfc9110","k":"norme"}]},{"h":"JSON et pagination","b":"<p>Les <button type=\"button\" class=\"gl\" data-g=\"114\">API</button> web échangent le plus souvent du <strong><button type=\"button\" class=\"gl\" data-g=\"118\">JSON</button></strong>, un format texte lisible fait d’objets (accolades), de listes (crochets), de textes, de nombres, de booléens et de <code>null</code> :</p>\n<pre><code>{ \"id\": 42, \"nom\": \"Durand SA\", \"actif\": true,\n  \"contacts\": [ { \"nom\": \"Léa\", \"mail\": \"lea@exemple.fr\" } ] }</code></pre>\n<div class=\"grid2\"><div><h4>La pagination</h4>Une liste de 50 000 clients n’est jamais renvoyée d’un coup : on demande des pages, par exemple <code>GET /clients?page=2&amp;limit=100</code>, ou avec un curseur fourni dans la réponse précédente.</div><div><h4>Le filtrage</h4>Les paramètres de l’adresse servent aussi à filtrer et trier : <code>?actif=true&amp;tri=nom</code>.</div></div>","r":[{"t":"JSON.org (en français)","u":"https://www.json.org/json-fr.html","k":"norme"},{"t":"Microsoft : bonnes pratiques de conception d’API web","u":"https://learn.microsoft.com/fr-fr/azure/architecture/best-practices/api-design","k":"guide officiel"}]}],"plus":[{"t":"Microsoft : bonnes pratiques de conception d’API web","u":"https://learn.microsoft.com/fr-fr/azure/architecture/best-practices/api-design","k":"guide officiel"},{"t":"Fireship : RESTful APIs in 100 Seconds","u":"https://www.youtube.com/watch?v=-MTSQjw5DrM","k":"vidéo"},{"t":"MDN : codes de statut HTTP","u":"https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Status","k":"doc"}],"q":[{"q":"Quelle méthode utilise-t-on pour créer une nouvelle ressource ?","o":["GET","POST","DELETE"],"a":1,"e":"POST crée ; la réponse est souvent 201 Created."},{"q":"Un code 4xx indique :","o":["Une erreur côté client (requête, droits, ressource)","Une erreur du serveur","Un succès"],"a":0,"e":"4xx : la demande pose problème. 5xx : le serveur a un problème."},{"q":"Pourquoi une API pagine-t-elle ses listes ?","o":["Pour faire joli","Pour ne pas renvoyer des milliers d’éléments en une seule réponse","Parce que JSON l’exige"],"a":1,"e":"On demande des pages successives, par numéro ou par curseur."},{"q":"Quelle méthode n’est PAS idempotente ?","o":["GET","PUT","POST"],"a":2,"e":"Répéter un POST crée plusieurs ressources."}]},{"t":"Lire une documentation et tester","d":14,"obj":["Reconnaître une description OpenAPI","Faire un premier appel avec curl","Tester une API sans écrire de code"],"s":[{"h":"La documentation, un contrat lisible","b":"<p>Une bonne <button type=\"button\" class=\"gl\" data-g=\"114\">API</button> se décrit souvent au format <strong><button type=\"button\" class=\"gl\" data-g=\"119\">OpenAPI</button></strong> (anciennement Swagger) : un fichier YAML ou <button type=\"button\" class=\"gl\" data-g=\"118\">JSON</button> qui liste chaque route, ses paramètres, les réponses possibles et la méthode d’authentification.</p>\n<pre><code>paths:\n  /clients/{id}:\n    get:\n      summary: Lire un client\n      responses:\n        \"200\": { description: Le client }\n        \"404\": { description: Client introuvable }</code></pre>\n<div class=\"key\"><b>Pourquoi c’est utile</b>À partir de ce fichier, des outils génèrent une documentation interactive, des exemples, des tests et même du code client. C’est le premier document à demander à un éditeur.</div>","r":[{"t":"OpenAPI Initiative : qu’est-ce qu’OpenAPI ?","u":"https://www.openapis.org/what-is-openapi","k":"guide officiel"},{"t":"Spécification OpenAPI (dernière version)","u":"https://spec.openapis.org/oas/latest.html","k":"norme"},{"t":"Swagger Editor : écrire et visualiser une description OpenAPI","u":"https://editor.swagger.io/","k":"outil"}]},{"h":"Un premier appel avec curl","b":"<p><code>curl</code>, installé sur Windows 10 et 11, macOS et Linux, envoie une requête <button type=\"button\" class=\"gl\" data-g=\"116\">HTTP</button> depuis un terminal :</p>\n<pre><code>curl -i https://jsonplaceholder.typicode.com/users/1</code></pre>\n<div class=\"grid2\"><div><h4>Ce que vous voyez</h4>Avec <code>-i</code> : la ligne de statut (<code>200</code>), les en-têtes (<code>Content-Type: application/json</code>), puis le corps <button type=\"button\" class=\"gl\" data-g=\"118\">JSON</button>.</div><div><h4>Envoyer des données</h4><code>curl -X POST -H \"Content-Type: application/json\" -d '{\"name\":\"Léa\"}' URL</code> crée une ressource.</div></div>\n<div class=\"case\"><p><strong>Le bon réflexe.</strong> Avant d’accuser un connecteur, rejouez sa requête avec curl : si curl obtient la même erreur, le problème est côté <button type=\"button\" class=\"gl\" data-g=\"114\">API</button> ou compte, pas côté connecteur.</p></div>","r":[{"t":"curl : le manuel","u":"https://curl.se/docs/manual.html","k":"doc"},{"t":"JSONPlaceholder : fausse API REST gratuite pour s’entraîner","u":"https://jsonplaceholder.typicode.com/","k":"outil"}]},{"h":"Tester sans coder","b":"<p>Des outils graphiques (clients d’<button type=\"button\" class=\"gl\" data-g=\"114\">API</button>) permettent de composer des requêtes, d’enregistrer des collections et de partager des tests avec l’équipe. La documentation interactive générée depuis <button type=\"button\" class=\"gl\" data-g=\"119\">OpenAPI</button> offre souvent un bouton « Essayer ».</p>\n<table class=\"tbl\"><tbody>\n<tr><td><strong>Environnement de test</strong></td><td>utilisez toujours le « bac à sable » de l’éditeur quand il existe, jamais la production pour un essai</td></tr>\n<tr><td><strong>Secrets</strong></td><td>ne collez jamais une clé d’API dans un ticket, un mail ou une collection partagée</td></tr>\n<tr><td><strong>Traces</strong></td><td>gardez la requête, la réponse et l’heure : l’éditeur vous les demandera</td></tr></tbody></table>","r":[{"t":"OpenAPI Initiative : qu’est-ce qu’OpenAPI ?","u":"https://www.openapis.org/what-is-openapi","k":"guide officiel"},{"t":"JSONPlaceholder : fausse API REST gratuite pour s’entraîner","u":"https://jsonplaceholder.typicode.com/","k":"outil"}]}],"plus":[{"t":"Swagger Editor : écrire et visualiser une description OpenAPI","u":"https://editor.swagger.io/","k":"outil"},{"t":"curl : le manuel","u":"https://curl.se/docs/manual.html","k":"doc"},{"t":"JSONPlaceholder : fausse API REST gratuite pour s’entraîner","u":"https://jsonplaceholder.typicode.com/","k":"outil"}],"q":[{"q":"Que décrit un fichier OpenAPI ?","o":["La charte graphique d’une application","Les routes, paramètres, réponses et l’authentification d’une API","La base de données de l’API"],"a":1,"e":"C’est le contrat de l’API, dans un format lisible par les outils."},{"q":"Que fait l’option -i de curl ?","o":["Elle affiche aussi les en-têtes de la réponse","Elle installe curl","Elle ignore les erreurs"],"a":0,"e":"On voit le code de statut et les en-têtes en plus du corps."},{"q":"Un connecteur échoue. Curl obtient la même erreur avec les mêmes paramètres. Où chercher ?","o":["Dans le connecteur","Du côté de l’API ou du compte utilisé","Dans le navigateur"],"a":1,"e":"Le connecteur n’y est pour rien si l’appel direct échoue pareil."},{"q":"Où faire vos essais quand l’éditeur en propose un ?","o":["En production","Dans le bac à sable (environnement de test)","Sur le poste d’un client"],"a":1,"e":"On n’essaie jamais sur des données réelles."}]},{"t":"Sécuriser l’accès à une API","d":15,"obj":["Distinguer clé d’API et jeton OAuth","Comprendre les limites de débit","Connaître les principaux risques de l’OWASP API Security Top 10"],"s":[{"h":"Prouver qui appelle","b":"<div class=\"grid2\"><div><h4>La clé d’API</h4>Un long secret envoyé dans un en-tête. Simple, mais souvent puissante et sans date de fin : elle se range dans un coffre-fort de secrets, jamais dans le code.</div><div><h4>OAuth 2.0</h4>L’utilisateur autorise une application à agir pour lui, avec des <strong>portées</strong> limitées (« lire l’agenda » mais pas « supprimer »). L’application reçoit un <strong>jeton d’accès</strong> à durée courte.</div></div>\n<div class=\"key\"><b>Bon réflexe</b>Demandez seulement les portées nécessaires. Un connecteur qui ne fait que lire n’a pas besoin du droit d’écrire.</div>\n<p>Une requête sans preuve valide reçoit <code>401</code> ; une requête authentifiée mais sans le droit reçoit <code>403</code>.</p>","r":[{"t":"RFC 6749 : OAuth 2.0 (IETF)","u":"https://www.rfc-editor.org/rfc/rfc6749","k":"norme"},{"t":"MDN : 401 Unauthorized","u":"https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Status/401","k":"doc"},{"t":"MDN : 403 Forbidden","u":"https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Status/403","k":"doc"}]},{"h":"Les limites de débit","b":"<p>Pour se protéger, une <button type=\"button\" class=\"gl\" data-g=\"114\">API</button> limite le nombre de requêtes par minute ou par jour. Au-delà, elle répond <code>429 Too Many Requests</code>, souvent avec un en-tête <code>Retry-After</code> qui dit quand réessayer.</p>\n<div class=\"case\"><p><strong>Le piège classique.</strong> Un script de synchronisation relance aussitôt chaque requête refusée : il reste bloqué et peut faire suspendre le compte. Il faut attendre le délai indiqué, espacer les essais et regrouper les demandes.</p></div>","r":[{"t":"MDN : 429 Too Many Requests","u":"https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Status/429","k":"doc"},{"t":"RFC 6585 : codes HTTP supplémentaires, dont 429 (IETF)","u":"https://www.rfc-editor.org/rfc/rfc6585","k":"norme"},{"t":"MDN : l’en-tête Retry-After","u":"https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Headers/Retry-After","k":"doc"}]},{"h":"Les risques à connaître","b":"<p>L’<button type=\"button\" class=\"gl\" data-g=\"122\">OWASP</button> publie le classement des risques les plus fréquents des <button type=\"button\" class=\"gl\" data-g=\"114\">API</button> (édition 2023). Les deux premiers :</p>\n<table class=\"tbl\"><tbody>\n<tr><td><strong>API1 : autorisation au niveau objet défaillante</strong></td><td>changer <code>/factures/1001</code> en <code>/factures/1002</code> donne la facture d’un autre client, parce que le serveur ne vérifie pas à qui elle appartient</td></tr>\n<tr><td><strong>API2 : authentification défaillante</strong></td><td>jetons mal vérifiés, mots de passe sans limite d’essais</td></tr>\n<tr><td><strong>API4 : consommation de ressources sans limite</strong></td><td>pas de limite de débit ni de taille, d’où des coûts et des pannes</td></tr>\n<tr><td><strong>API9 : inventaire mal tenu</strong></td><td>de vieilles versions ou des API de test oubliées restent en ligne</td></tr></tbody></table>\n<p>Côté navigateur, le mécanisme <strong>CORS</strong> décide quels sites ont le droit d’appeler une API depuis une page web ; ce n’est pas une protection contre un script lancé ailleurs.</p>","r":[{"t":"OWASP : API Security Top 10 (2023)","u":"https://owasp.org/API-Security/editions/2023/en/0x11-t10/","k":"référentiel"},{"t":"MDN : le partage de ressources entre origines (CORS)","u":"https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/CORS","k":"doc"}]}],"plus":[{"t":"OWASP : API Security Top 10 (2023)","u":"https://owasp.org/API-Security/editions/2023/en/0x11-t10/","k":"référentiel"},{"t":"RFC 6749 : OAuth 2.0 (IETF)","u":"https://www.rfc-editor.org/rfc/rfc6749","k":"norme"},{"t":"MDN : 429 Too Many Requests","u":"https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Status/429","k":"doc"}],"q":[{"q":"Quel code renvoie une API quand on dépasse sa limite de requêtes ?","o":["404","429","500"],"a":1,"e":"429 Too Many Requests, souvent avec Retry-After."},{"q":"Pourquoi demander seulement les portées OAuth nécessaires ?","o":["Pour aller plus vite","Pour limiter les dégâts si le jeton est volé ou mal utilisé","Parce que c’est gratuit"],"a":1,"e":"C’est le moindre privilège appliqué aux connecteurs."},{"q":"Changer l’identifiant dans l’adresse donne la facture d’un autre client. C’est :","o":["Une autorisation au niveau objet défaillante (API1)","Un problème de pagination","Une erreur CORS"],"a":0,"e":"Le serveur doit vérifier que l’objet appartient bien à celui qui le demande."},{"q":"Où ranger une clé d’API ?","o":["Dans le code source","Dans un coffre-fort de secrets","Dans le ticket du client"],"a":1,"e":"Une clé dans le code ou dans un ticket finit tôt ou tard par fuiter."}]},{"t":"Intégrer des systèmes","d":15,"obj":["Choisir entre interrogation régulière et webhook","Vérifier la signature d’un webhook","Gérer idempotence et versions, et situer GraphQL et gRPC"],"s":[{"h":"Interroger ou être prévenu","b":"<div class=\"grid2\"><div><h4>L’interrogation (polling)</h4>Votre outil demande toutes les 5 minutes « quoi de neuf ? ». Simple, mais beaucoup de requêtes pour rien, et jusqu’à 5 minutes de retard.</div><div><h4>Le webhook</h4>L’autre système vous <strong>appelle</strong> quand un évènement se produit (« paiement reçu ») en envoyant une requête POST à une adresse que vous avez donnée.</div></div>\n<div class=\"key\"><b>Exemple</b>GitHub peut envoyer un webhook à chaque push ou <button type=\"button\" class=\"gl\" data-g=\"135\">pull request</button> ; un prestataire de paiement, à chaque paiement réussi.</div>","r":[{"t":"GitHub : à propos des webhooks","u":"https://docs.github.com/fr/webhooks/about-webhooks","k":"doc"}]},{"h":"Faire confiance à un webhook","b":"<p>L’adresse d’un webhook est publique : n’importe qui pourrait y envoyer un faux évènement. Les éditeurs signent donc chaque envoi avec un secret partagé (signature HMAC). GitHub, par exemple, met la signature dans l’en-tête <code>X-Hub-Signature-256</code>.</p>\n<table class=\"tbl\"><tbody>\n<tr><td>1</td><td>recalculer la signature avec le secret et le contenu reçu</td></tr>\n<tr><td>2</td><td>la comparer à celle de l’en-tête ; différente = rejeter</td></tr>\n<tr><td>3</td><td>répondre vite (2xx) et traiter ensuite, en arrière-plan</td></tr>\n<tr><td>4</td><td>prévoir qu’un même évènement arrive deux fois</td></tr></tbody></table>","r":[{"t":"GitHub : valider les livraisons de webhooks","u":"https://docs.github.com/fr/webhooks/using-webhooks/validating-webhook-deliveries","k":"doc"},{"t":"GitHub : à propos des webhooks","u":"https://docs.github.com/fr/webhooks/about-webhooks","k":"doc"}]},{"h":"Idempotence, versions et autres styles","b":"<div class=\"grid2\"><div><h4>La clé d’idempotence</h4>Pour ne jamais payer deux fois, le client envoie une clé unique avec sa demande ; si elle est rejouée, l’<button type=\"button\" class=\"gl\" data-g=\"114\">API</button> renvoie le premier résultat. Stripe, par exemple, garde ces clés au moins 24 heures.</div><div><h4>Les versions</h4>Une API change : les éditeurs publient des versions (<code>/v2/</code> ou un en-tête) et annoncent la fin des anciennes. Surveillez ces annonces pour vos intégrations.</div></div>\n<table class=\"tbl\"><tbody>\n<tr><td><strong>GraphQL</strong></td><td>le client décrit exactement les champs voulus dans une seule requête ; pratique pour les interfaces riches</td></tr>\n<tr><td><strong>gRPC</strong></td><td>appels très rapides entre services, avec un contrat strict ; fréquent entre microservices</td></tr></tbody></table>","r":[{"t":"Stripe : les requêtes idempotentes","u":"https://docs.stripe.com/api/idempotent_requests","k":"doc"},{"t":"Microsoft : bonnes pratiques de conception d’API web","u":"https://learn.microsoft.com/fr-fr/azure/architecture/best-practices/api-design","k":"guide officiel"},{"t":"GraphQL : apprendre GraphQL","u":"https://graphql.org/learn/","k":"doc"},{"t":"gRPC : introduction","u":"https://grpc.io/docs/what-is-grpc/introduction/","k":"doc"}]}],"plus":[{"t":"GitHub : à propos des webhooks","u":"https://docs.github.com/fr/webhooks/about-webhooks","k":"doc"},{"t":"Stripe : les requêtes idempotentes","u":"https://docs.stripe.com/api/idempotent_requests","k":"doc"},{"t":"GraphQL : apprendre GraphQL","u":"https://graphql.org/learn/","k":"doc"},{"t":"If This Then Dev (podcast francophone)","u":"https://ifttd.io/","k":"podcast"}],"q":[{"q":"Quel est l’avantage d’un webhook sur l’interrogation régulière ?","o":["Il est prévenu dès que l’évènement se produit, sans requêtes inutiles","Il ne demande aucune sécurité","Il fonctionne sans Internet"],"a":0,"e":"L’autre système appelle votre adresse au moment de l’évènement."},{"q":"Pourquoi vérifier la signature d’un webhook ?","o":["Pour le traduire","Pour s’assurer qu’il vient bien de l’éditeur et n’a pas été modifié","Pour le compresser"],"a":1,"e":"L’adresse est publique : sans signature, n’importe qui pourrait envoyer un faux évènement."},{"q":"À quoi sert une clé d’idempotence ?","o":["À chiffrer la requête","À éviter qu’une même demande rejouée soit exécutée deux fois","À accélérer la réponse"],"a":1,"e":"Une requête rejouée renvoie le premier résultat au lieu de recommencer."},{"q":"Quel style permet au client de choisir exactement les champs reçus ?","o":["GraphQL","FTP","SMTP"],"a":0,"e":"Une seule requête décrit les données voulues."}]}];
+const GL={"114":{"n":"API","l":"Application Programming Interface","d":"Porte d’entrée qu’un logiciel offre à d’autres logiciels, avec des règles précises pour demander et recevoir des données.","e":"L’outil de tickets crée automatiquement un ticket via l’API de la supervision."},"115":{"n":"REST","l":"","d":"Style d’architecture d’API web : des ressources désignées par des adresses (/clients/42) et manipulées par les méthodes HTTP.","e":"GET /tickets/981 lit le ticket 981 ; DELETE le supprime."},"116":{"n":"HTTP","l":"HyperText Transfer Protocol","d":"Protocole de communication du web : le client envoie une requête, le serveur renvoie une réponse avec un code de statut.","e":"Le navigateur demande une page, le serveur répond 200 et le contenu."},"118":{"n":"JSON","l":"JavaScript Object Notation","d":"Format texte simple pour échanger des données structurées entre programmes.","e":"{ “id”: 981, “statut”: “ouvert” }"},"119":{"n":"OpenAPI","l":"","d":"Format standard pour décrire une API (adresses, paramètres, réponses), lisible par les humains et les outils.","e":"Le fichier OpenAPI génère automatiquement la documentation et des tests."},"122":{"n":"OWASP","l":"Open Worldwide Application Security Project","d":"Communauté ouverte qui publie des références de sécurité applicative, dont le célèbre Top 10 des risques.","e":"Le contrôle d’accès défaillant est en tête du Top 10 OWASP 2025."},"135":{"n":"Pull request","l":"demande de fusion","d":"Proposition de faire entrer une branche dans la branche principale, avec relecture et vérifications automatiques.","e":"Une collègue relit le changement et l’approuve une fois le pipeline vert."}};
+const NAME="Les API : comprendre, utiliser, intégrer";
+const KEY="elearning-api-v1";
+const SHIFT=null;
+let st={cur:0,step:{},ans:{},cas:{},name:""};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")st={...st,...s}}catch(e){}
+if(SHIFT&&(st.v||1)<SHIFT.v){const mv=o=>{const r={};for(const k in o){const[x,y]=String(k).split("-");const n=+x>=SHIFT.from?+x+SHIFT.by:+x;r[y===undefined?n:n+"-"+y]=o[k]}return r};st.ans=mv(st.ans||{});st.step=mv(st.step||{});if(st.cur>=SHIFT.from)st.cur+=SHIFT.by}
+if(SHIFT)st.v=SHIFT.v;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const score=i=>C[i].q.reduce((n,q,j)=>n+(st.ans[i+"-"+j]===q.a?1:0),0);
+const answered=i=>C[i].q.every((q,j)=>st.ans[i+"-"+j]!==undefined);
+const passed=i=>answered(i)&&score(i)>=3;
+const CERT=C.length;
+// Game layer: XP, combos, confetti. Same XP rule as the mobile app.
+const xpOf=()=>{let x=0;C.forEach((c,i)=>{x+=10*score(i);if(passed(i))x+=50});if(C.every((c,i)=>passed(i)))x+=200;return x+casXp()};
+const calm=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return true}})();
+function pop(el,txt,bad){if(!el)return;const r=el.getBoundingClientRect(),d=document.createElement("div");d.className="pop"+(bad?" k":"");d.textContent=txt;d.style.left=Math.min(innerWidth-140,r.right-110)+"px";d.style.top=(r.top-6)+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}
+function win(title,sub){const d=document.createElement("div");d.className="win";d.setAttribute("role","status");d.innerHTML="<b>"+esc(title)+"</b><span>"+esc(sub)+"</span>";document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function confetti(big){if(calm)return;const c=document.createElement("canvas");c.id="confetti";document.body.appendChild(c);const x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight;const cols=["#ff2e7e","#4fd6a2","#ffd23f","#3fa9ff","#ffffff"];
+const P=Array.from({length:big?220:120},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:Math.random()*7+4,r:Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+let t0=performance.now();const step=t=>{const k=(t-t0)/1000;x.clearRect(0,0,W,H);for(const p of P){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-k/2.2);x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}k<2.2?requestAnimationFrame(step):c.remove()};requestAnimationFrame(step)}
+function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+function afterAnswer(i,j,k,was){const ok=C[i].q[j].a===k;st.combo=ok?(st.combo||0)+1:0;save();
+const q=document.getElementById("q"+i+"-"+j+"-"+k),box=q&&q.closest(".q");
+if(ok){pop(q,st.combo>=2?"+10 XP · "+st.combo+" d’affilée":"+10 XP");box&&box.classList.add("yes");buzz(25)}else{pop(q,"Raté !",true);box&&box.classList.add("nope");buzz([40,40,40])}
+if(!was&&passed(i)){const perfect=score(i)===4,all=C.every((c,n)=>passed(n));setTimeout(()=>{confetti(all);buzz([60,40,120]);win(all?"Parcours terminé !":perfect?"Sans faute !":"Capsule validée !",all?"+50 XP et +200 XP de fin de parcours. Votre attestation est prête.":"+50 XP"+(perfect?" · 4 bonnes réponses sur 4":""))},350)}}
+const menu=document.getElementById("menu"),view=document.getElementById("view");
+// Diagrams (step by step, or tap a part to read about it) and practical cases (5 XP per good choice, best run kept).
+function casXp(){return Object.values(st.cas||{}).reduce((n,v)=>n+(+v||0),0)*5}
+function figSet(f,k){const n=+f.dataset.n;k=Math.max(0,Math.min(n-1,k));f.dataset.at=k;
+f.querySelectorAll(".wk[data-k]").forEach(e=>{e.classList.toggle("off",+e.dataset.k>k);e.classList.toggle("now",+e.dataset.k===k)});f.querySelectorAll("svg [data-k],svg [data-x]").forEach(e=>e.classList.toggle("off",(e.dataset.k!==undefined&&+e.dataset.k>k)||(e.dataset.x!==undefined&&k>=+e.dataset.x)));
+f.querySelectorAll(".cap p[data-c]").forEach(p=>p.classList.toggle("on",+p.dataset.c===k));
+const pv=f.querySelector("[data-f='-1']"),nx=f.querySelector("[data-f='1']"),sp=f.querySelector(".fnav span");
+if(pv)pv.disabled=k===0;if(nx)nx.disabled=k===n-1;if(sp)sp.textContent=(k+1)+" / "+n}
+function figs(){view.querySelectorAll(".fig[data-n]").forEach(f=>{if(!f.querySelector(".fnav"))f.insertAdjacentHTML("beforeend",'<div class="fnav"><button type="button" data-f="-1">◀ Retour</button><span></span><button type="button" class="main" data-f="1">Suite ▶</button></div>');figSet(f,0)});
+view.querySelectorAll(".fig .hot").forEach(h=>{h.setAttribute("tabindex","0");h.setAttribute("role","button");if(h.dataset.h)h.setAttribute("aria-label",h.dataset.h)})}
+function hot(h){const f=h.closest(".fig");f.querySelectorAll(".hot.on").forEach(x=>x.classList.remove("on"));h.classList.add("on");const o=f.querySelector(".out"),hh=h.dataset.h||"",tt=h.dataset.t||"";if(o)o.innerHTML=tt.toLowerCase().startsWith(hh.toLowerCase().slice(0,8))?esc(tt):"<b>"+esc(hh)+"</b> "+esc(tt)}
+function glShow(id){const x=GL[id];if(!x)return;let p=document.getElementById("glp");if(!p){p=document.createElement("div");p.id="glp";p.setAttribute("role","dialog");p.setAttribute("aria-live","polite");document.body.appendChild(p);p.addEventListener("click",e=>{if(e.target.closest(".gc"))p.hidden=true})}
+p.innerHTML=`<button class="gc" type="button" aria-label="Fermer">×</button><h4>📖 ${esc(x.n)}</h4>${x.l?`<p class="gx">${esc(x.l)}</p>`:""}<p>${esc(x.d)}</p>${x.e?`<p class="ge"><b>Exemple :</b> ${esc(x.e)}</p>`:""}`;p.hidden=false;p.querySelector(".gc").focus()}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const p=document.getElementById("glp");if(p)p.hidden=true}});
+let PLAY=null;
+function casDraw(){const box=document.getElementById("cas");if(!box||!C[st.cur])return;const i=st.cur,s=Math.min(st.step[i]||0,C[i].s.length),x=C[i].s[s]&&C[i].s[s].x;if(!x)return;const key=i+"-"+s,N=x.e.length;
+if(!PLAY||PLAY.key!==key)PLAY={key,k:0,p:[]};
+let h='<div class="ck">🎮 Cas pratique · à vous de jouer</div><h4>'+x.t+'</h4><p class="ctx">'+x.c+'</p>';
+h+='<div class="cdots" aria-hidden="true">'+x.e.map((e,j)=>'<i class="'+(PLAY.p[j]===undefined?"":e.o[PLAY.p[j]].ok?"g":"k")+(j===PLAY.k?" c":"")+'"></i>').join("")+'</div>';
+if(PLAY.k<N){const e=x.e[PLAY.k],a=PLAY.p[PLAY.k];
+h+='<p class="cq">'+(PLAY.k+1)+'/'+N+' · '+e.q+'</p><div class="co">'+e.o.map((o,k)=>'<button type="button" data-co="'+k+'" '+(a!==undefined?"disabled":"")+' class="'+(a!==undefined&&o.ok?"good":"")+(a===k&&!o.ok?" bad":"")+'">'+o.t+'</button>').join("")+'</div>';
+if(a!==undefined)h+='<div class="fb" role="status">'+(x.e[PLAY.k].o[a].ok?'<b class="g">Bon réflexe.</b> ':'<b class="k">Pas idéal.</b> ')+e.o[a].f+'</div><button type="button" class="cbtn" data-cn="1">'+(PLAY.k<N-1?"Suite de l’histoire ▶":"Voir le bilan")+'</button>';
+}else{const g=PLAY.p.filter((a,j)=>x.e[j].o[a].ok).length,best=(st.cas||{})[key]||0;
+h+='<div class="cend">'+g+' bon'+(g>1?"s":"")+' choix sur '+N+'</div><p>'+(g===N?x.w:"Relisez les explications, puis rejouez pour viser le sans-faute.")+'</p>'+(PLAY.gain?'<p><span class="xp" style="margin:0">+'+PLAY.gain+' XP</span></p>':best===N?'':'<p style="color:var(--mut)">Meilleur score gardé : '+best+'/'+N+'. Chaque bon choix de plus rapporte 5 XP.</p>')+'<button type="button" class="cbtn" data-cr="1">Rejouer</button>';}
+box.innerHTML=h}
+function casClick(b){const i=st.cur,s=Math.min(st.step[i]||0,C[i].s.length),x=C[i].s[s].x;
+if(b.dataset.co!==undefined){const k=+b.dataset.co;PLAY.p[PLAY.k]=k;casDraw();const ok=x.e[PLAY.k].o[k].ok,el=document.querySelector('#cas [data-co="'+k+'"]');ok?(pop(el,"Bien vu"),buzz(25)):(pop(el,"Aïe",true),buzz([40,40,40]));return}
+if(b.dataset.cn!==undefined){PLAY.k++;if(PLAY.k>=x.e.length){const g=PLAY.p.filter((a,j)=>x.e[j].o[a].ok).length,best=(st.cas||{})[PLAY.key]||0;PLAY.gain=0;if(g>best){st.cas={...(st.cas||{}),[PLAY.key]:g};PLAY.gain=(g-best)*5;save();progress()}if(g===x.e.length){confetti(false);buzz([60,40,120])}}casDraw();document.getElementById("cas").scrollIntoView({block:"nearest",behavior:calm?"auto":"smooth"});return}
+if(b.dataset.cr!==undefined){PLAY={key:PLAY.key,k:0,p:[]};casDraw()}}
+
+function progress(){
+  const n=C.filter((c,i)=>passed(i)).length;
+  const pct=Math.round(n/C.length*100);
+  document.getElementById("pct").textContent=pct+" %";
+  document.getElementById("pbar").style.width=pct+"%";
+  document.getElementById("pdet").innerHTML=esc(n+(n>1?" capsules validées":" capsule validée")+" sur "+C.length)+'<span class="xp">'+xpOf()+' XP</span>';
+  return n;
+}
+function drawMenu(){
+  menu.innerHTML=C.map((c,i)=>{
+    const lab=passed(i)?"validée":answered(i)?score(i)+"/4":c.d+" min";
+    return `<button id="m${i}" data-i="${i}" class="${st.cur===i?"on":""} ${passed(i)?"ok":""}"><span>${i+1}. ${c.t}</span><em>${c.obj[0]}</em><strong>${lab}</strong></button>`}).join("")
+   +`<button id="m${CERT}" data-i="${CERT}" class="cert ${st.cur===CERT?"on":""} ${progress()===C.length?"ok":""}"><span>Attestation</span><em>Après les ${C.length} quiz</em><strong>${progress()===C.length?"prête":"verrouillée"}</strong></button>`;
+}
+const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}};
+const refs=(l,title,cls)=>l&&l.length?`<div class="${cls}"><b>${title}</b><ul>${l.map(x=>`<li><a href="${x.u}" target="_blank" rel="noopener noreferrer">${x.t}</a> <span class="tag">${x.k}</span> <span class="dom">${dom(x.u)}</span></li>`).join("")}</ul></div>`:"";
+function drawCapsule(i){
+  const c=C[i],n=c.s.length,s=Math.min(st.step[i]||0,n);
+  const tabs=[...c.s.map(x=>x.h),"Quiz"];
+  let body;
+  if(s<n){
+    body=(s===0?`<div class="key"><b>Objectifs de la capsule</b>${c.obj.join(" · ")}</div>`+(c.pre&&c.pre.length?`<div class="pre"><b>📌 Ce qu’il faut savoir avant</b><ul>${c.pre.map(p=>"<li>"+p+"</li>").join("")}</ul></div>`:""):"")+`<h3 style="font-size:22px;margin-top:0">${c.s[s].h}</h3>`+c.s[s].b+(c.s[s].m?`<div class="myth">${c.s[s].m.map(x=>`<div class="mi"><p><span class="mf">❌ On croit souvent :</span> ${x[0]}</p><p><span class="mv">✅ En réalité :</span> ${x[1]}</p></div>`).join("")}</div>`:"")+(c.s[s].d||[]).map(d=>`<details class="deep"><summary><span>🔍</span><span>En détail : ${d.t}<small>${d.s||"Pour comprendre plus finement. Facultatif."}</small></span></summary><div class="db">${d.b}${refs(d.r,"Sources du détail","src")}</div></details>`).join("")+(c.s[s].x?`<div class="cas" id="cas"></div>`:"")+refs(c.s[s].r,"Sources de cet écran","src")+(s===n-1?refs(c.plus,"Pour aller plus loin : vidéos, podcasts, cours","src plus"):"");
+  }else{
+    body=`<h3 style="font-size:22px;margin-top:0">Quiz : ${c.t.toLowerCase()}</h3><p>Une seule réponse par question. La correction s’affiche tout de suite. Il faut 3 bonnes réponses sur 4 pour valider.</p>`+
+    c.q.map((q,j)=>{
+      const a=st.ans[i+"-"+j],done=a!==undefined;
+      return `<div class="q"><h3>${j+1}. ${q.q}</h3><div class="opts">${q.o.map((o,k)=>`<button id="q${i}-${j}-${k}" data-q="${j}" data-k="${k}" ${done?"disabled":""} class="${done&&k===q.a?"good":""} ${done&&k===a&&a!==q.a?"bad":""}">${o}</button>`).join("")}</div>${done?`<div class="ex"><b class="${a===q.a?"g":"k"}">${a===q.a?"Bonne réponse.":"Pas tout à fait."}</b> ${q.e}</div>`:""}</div>`}).join("")+
+    (answered(i)?`<div class="score">${score(i)}/4 · ${passed(i)?"capsule validée":"pas encore validée"}</div>${passed(i)?"":`<button class="btn" id="retry" style="margin-top:10px">Recommencer le quiz</button>`}`:"");
+  }
+  view.innerHTML=`<div class="kicker">Capsule ${i+1} sur ${C.length} · environ ${c.d} minutes</div><h2>${c.t}</h2>
+  <div class="steps" role="tablist">${tabs.map((t,k)=>`<button id="s${k}" data-s="${k}" role="tab" aria-selected="${k===s}" class="${k===s?"on":""} ${k<s?"seen":""}">${t}</button>`).join("")}</div>
+  ${body}
+  <div class="nav2"><button class="btn" id="prev" ${i===0&&s===0?"disabled":""}>Précédent</button>
+  <button class="btn main" id="next">${s<n-1?"Suivant":s===n-1?"Passer au quiz":i<C.length-1?"Capsule suivante":"Voir l’attestation"}</button></div>`;
+}
+function drawCert(){
+  const ok=progress()===C.length;
+  const d=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+  const tot=C.reduce((n,c,i)=>n+score(i),0);
+  view.innerHTML=`<div class="kicker">Fin du parcours</div><h2>Attestation de suivi</h2>`+(ok?
+  `<p>Bravo, les ${C.length} capsules sont validées. Saisissez votre nom pour compléter l’attestation.</p>
+  <div class="field"><label for="nm">Nom et prénom</label><input id="nm" value="${esc(st.name)}" autocomplete="name"></div>
+  <div class="cert-box"><div class="kicker">Attestation de suivi</div><h2>${NAME}</h2><div class="who" id="who">${esc(st.name)||"Votre nom"}</div>
+  <p style="margin:0 auto 8px">a suivi les ${C.length} capsules de la formation et réussi les quiz avec <strong>${tot} bonnes réponses sur ${C.length*4}</strong>.</p><p style="margin:0 auto;color:var(--mut)">Le ${d}</p></div>
+  <div class="nav2"><button class="btn" id="reset">Recommencer le parcours</button><button class="btn main" id="copy">Copier l’attestation</button></div><p id="cmsg" style="margin-top:10px;color:var(--mut)"></p>`
+  :`<p>L’attestation se débloque quand chaque quiz est réussi avec au moins 3 bonnes réponses sur 4.</p><table class="tbl"><thead><tr><th>Capsule</th><th>Résultat</th></tr></thead><tbody>${C.map((c,i)=>`<tr><td>${i+1}. ${c.t}</td><td>${passed(i)?"validée ("+score(i)+"/4)":answered(i)?score(i)+"/4, à refaire":"à faire"}</td></tr>`).join("")}</tbody></table>
+  <div class="nav2"><button class="btn main" id="first">Reprendre là où il reste à faire</button></div>`);
+}
+function draw(){
+  drawMenu();const gp=document.getElementById("glp");if(gp)gp.hidden=true;
+  st.cur===CERT?drawCert():(drawCapsule(st.cur),figs(),casDraw());
+  const h=st.cur===CERT?"attestation":"capsule-"+(st.cur+1);
+  if(location.hash!=="#"+h)history.replaceState(null,"","#"+h);
+  save();
+}
+function go(i,step){st.cur=i;if(step!==undefined&&i<CERT)st.step[i]=step;draw();view.scrollIntoView({block:"start",behavior:"smooth"})}
+function fromHash(){
+  const h=location.hash.slice(1);
+  if(h==="attestation")st.cur=CERT;
+  else{const m=h.match(/^capsule-(\d)$/);if(m&&+m[1]>=1&&+m[1]<=C.length)st.cur=+m[1]-1}
+}
+menu.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)go(+b.dataset.i)});
+view.addEventListener("click",e=>{
+  const g=e.target.closest(".gl");if(g){glShow(g.dataset.g);return}
+  const hs=e.target.closest(".fig .hot");if(hs){hot(hs);return}
+  const b=e.target.closest("button");if(!b)return;
+  const i=st.cur;
+  if(b.dataset.f!==undefined){const f=b.closest(".fig");figSet(f,+f.dataset.at+ +b.dataset.f);return}
+  if(b.closest("#cas")){casClick(b);return}
+  if(b.dataset.s!==undefined){st.step[i]=+b.dataset.s;draw();return}
+  if(b.dataset.q!==undefined){const was=passed(i),j=+b.dataset.q,k=+b.dataset.k;st.ans[i+"-"+j]=k;draw();try{afterAnswer(i,j,k,was)}catch(e){}return}
+  if(b.id==="retry"){C[i].q.forEach((q,j)=>delete st.ans[i+"-"+j]);draw();return}
+  if(b.id==="next"){const n=C[i].s.length,s=st.step[i]||0;s<n?go(i,s+1):go(i+1,0);return}
+  if(b.id==="prev"){const s=st.step[i]||0;s>0?go(i,s-1):i===CERT?go(C.length-1,C[C.length-1].s.length):go(i-1,C[i-1].s.length);return}
+  if(b.id==="first"){const k=C.findIndex((c,j)=>!passed(j));go(k<0?CERT:k);return}
+  if(b.id==="reset"){st={cur:0,step:{},ans:{},cas:{},name:st.name};PLAY=null;draw();return}
+  if(b.id==="copy"){
+    const tot=C.reduce((n,c,j)=>n+score(j),0);
+    const txt=`Attestation de suivi : ${NAME}\n${st.name||"(nom)"} a suivi les ${C.length} capsules et réussi les quiz (${tot}/${C.length*4}).\nLe ${new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}.`;
+    const m=document.getElementById("cmsg");
+    navigator.clipboard.writeText(txt).then(()=>m.textContent="Attestation copiée.",()=>m.textContent="La copie a été refusée par le navigateur.");
+  }
+});
+view.addEventListener("input",e=>{if(e.target.id==="nm"){st.name=e.target.value;document.getElementById("who").textContent=st.name||"Votre nom";save()}});
+view.addEventListener("keydown",e=>{const h=e.target.closest&&e.target.closest(".fig .hot");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();hot(h)}});
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input"))return;
+  if(e.key==="ArrowRight")document.getElementById("next")?.click();
+  if(e.key==="ArrowLeft")document.getElementById("prev")?.click();
+});
+window.addEventListener("hashchange",()=>{fromHash();draw()});
+window.claude?.hot?.snapshot?.(()=>st);
+const start=d=>{if(d&&d.ans)st={...st,...d};fromHash();draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
