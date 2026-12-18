@@ -1,7 +1,7 @@
 // Offline cache: app files first, then fonts as they are used.
 // Also: AI news notifications (periodic background sync, or Web Push sent by the GitHub robot).
 importScripts("veille-regles.js");
-const V = "formations-it-8c46ae43f8";
+const V = "formations-it-3eeef20fcf";
 const RK = "formations-it-reglages";
 const readJ = async (k, d) => { try { const r = await (await caches.open(RK)).match(k); return r ? await r.json() : d; } catch (e) { return d; } };
 const writeJ = async (k, v) => (await caches.open(RK)).put(k, new Response(JSON.stringify(v), { headers: { "content-type": "application/json" } }));
@@ -35,7 +35,7 @@ self.addEventListener("notificationclick", (e) => {
     return clients.openWindow(url);
   }));
 });
-const FILES = ["./","index.html","glossaire.html","manifest.webmanifest","icone-192.png","icone-512.png","veille-regles.js","m/metiers-it.html","m/cloud.html","m/reseaux.html","m/scripts.html","m/identites.html","m/serveurs.html","m/supervision.html","m/rgpd.html","m/reglementations.html","m/iso27001.html","m/numerique-responsable.html","m/ia-entreprise.html","m/connecteurs-ia.html","m/cyber-ia.html","m/itil.html","m/relation-client.html","m/documentation.html","m/poste-travail.html","m/ia-support.html","m/agile.html","m/projet.html","m/donnees.html","m/frontend.html","m/backend.html","m/api.html","m/github.html","m/devops.html","m/reseaux-2.html","m/donnees-2.html","m/backend-2.html","m/devops-2.html","m/cyber-ops.html","m/architecture.html","m/pilotage-dsi.html","m/ad-avance.html","m/reseaux-3.html","m/reponse-incident.html","m/kubernetes.html"];
+const FILES = ["./","index.html","glossaire.html","manifest.webmanifest","icone-192.png","icone-512.png","veille-regles.js","m/metiers-it.html","m/reseaux.html","m/serveurs.html","m/identites.html","m/cloud.html","m/poste-travail.html","m/supervision.html","m/scripts.html","m/itil.html","m/relation-client.html","m/documentation.html","m/ia-entreprise.html","m/ia-support.html","m/connecteurs-ia.html","m/cyber-ia.html","m/iso27001.html","m/rgpd.html","m/reglementations.html","m/numerique-responsable.html","m/agile.html","m/projet.html","m/donnees.html","m/frontend.html","m/backend.html","m/api.html","m/github.html","m/devops.html","m/reseaux-2.html","m/architecture.html","m/cyber-ops.html","m/pilotage-dsi.html","m/donnees-2.html","m/backend-2.html","m/devops-2.html","m/reseaux-3.html","m/ad-avance.html","m/reponse-incident.html","m/kubernetes.html"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V && k !== RK).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", (e) => {
