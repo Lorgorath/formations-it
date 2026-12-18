@@ -223,6 +223,13 @@ body.inmod .tabs{display:none}body.inmod .view{display:none}
 .ranks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .ranks li{display:flex;justify-content:space-between;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);opacity:.6}
 .ranks li.on{opacity:1;border-color:var(--acc)}
+.fopts .idk{background:transparent;font-weight:400;color:var(--mut)}
+.score{display:flex;gap:16px;align-items:center}.score .big{font-size:44px;font-weight:800;line-height:1;color:var(--acc)}.score .big small{font-size:18px;color:var(--mut)}
+.grid2b{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.grid2b h4{margin:0 0 6px}.grid2b ul,.fcard ul{margin:0;padding-left:20px}
+.jnotes{list-style:none;margin:0;padding:0;display:grid;gap:10px}.jnotes li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.jtop{display:flex;justify-content:space-between;gap:10px}
+.bar.jb{margin:6px 0}.bar.jb.ok i{background:var(--ok)}.bar.jb.mid i{background:#e8a317}.bar.jb.low i{background:#e0245e}
+.vd{font-weight:700}.vd.ok{color:var(--ok)}.vd.mid{color:#b77a00}.vd.low{color:#e0245e}.jact{margin-top:4px}
+details.fcard{margin:14px 0}details.fcard summary{cursor:pointer;font-weight:600;min-height:32px}.corr{padding-left:20px}.corr li{margin:10px 0}
 @media(prefers-reduced-motion:reduce){.cbox{animation:none}}
 @media(prefers-reduced-motion:reduce){.ring .fg{transition:none}}
 :root{--ld0:light-dark(#b34700,#ffb27a);--ld1:light-dark(#dff7ec,#0d3b2c)}
@@ -236,6 +243,7 @@ body.inmod .tabs{display:none}body.inmod .view{display:none}
 <div class="view" id="defis" hidden></div>
 <div class="view" id="actus" hidden></div>
 <div class="view" id="inst" hidden></div>
+<div class="view" id="bilan" hidden></div>
 <div class="frame" id="frame" hidden><iframe id="fr" title="Contenu"></iframe></div>
 <nav class="tabs" aria-label="Navigation">
 <a href="#accueil" data-v="accueil"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
@@ -295,7 +303,8 @@ const BADGES=[
 ["lexique","Lexicologue","Jouer 10 quiz éclair","book",x=>x.g.plays>=10],
 ["veille","Veilleur","Lire 10 articles de la veille IA","news",x=>(x.g.lus||[]).length>=10]];
 // One badge per track with a fixed list of modules (job tracks, essentials, 360°).
-TRACKS.filter(t=>t.badge&&t.mods).forEach(t=>BADGES.push(["parcours-"+t.id,t.badge,(t.k==="metier"?"Terminer le parcours métier « ":"Terminer le parcours « ")+t.n+" »","medal",x=>allDone(x,t.mods),t.id]));
+const examOk=id=>{try{const e=JSON.parse(localStorage.getItem("formations-it-examens")||"{}")[id];return !!(e&&e.ok)}catch(e){return false}};
+TRACKS.filter(t=>t.badge&&t.mods).forEach(t=>BADGES.push(["parcours-"+t.id,t.badge,t.k==="metier"?"Terminer le parcours métier « "+t.n+" » et réussir son examen final (40/50)":"Terminer le parcours « "+t.n+" »","medal",t.k==="metier"?x=>allDone(x,t.mods)&&examOk(t.id):x=>allDone(x,t.mods),t.id]));
 function snapshot(){const g=loadG();const prog=MODS.map(prog2);
 const answers=prog.reduce((n,p)=>n+p.a,0);
 if(answers>g.answers&&!g.days.includes(today()))g.days.push(today());
@@ -458,6 +467,122 @@ card.querySelector(".exs").hidden=false;card.classList.toggle("ok",!!g.ex[id]);
 try{navigator.vibrate&&navigator.vibrate(ok?25:[40,40,40])}catch(e){}
 if(ok){const x=snapshot();celebrate(x)}}
 function exRetry(id){const card=document.querySelector('[data-ex="'+id+'"]');if(!card)return;card.querySelectorAll("[data-xo]").forEach(b=>{b.disabled=false;b.classList.remove("good","bad")});card.querySelector(".exr").innerHTML="";card.querySelector(".exs").hidden=true}
+
+
+const bilan=document.getElementById("bilan");
+const BK="formations-it-bilan",XK="formations-it-examens",RUNK="formations-it-questionnaire-encours";
+const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}};
+const sv=(k,v)=>{try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const JOBS=TRACKS.filter(t=>t.k==="metier");
+const EXAM_N=50,EXAM_PASS=40;
+// Difficulty = level of the module the question comes from (1 easy, 2 intermediate, 3 advanced); weight in the score.
+const DIFF=["","facile","intermédiaire","avancé"],WEIGHT=[0,1,2,3];
+const lvMod=id=>{const m=MODS.find(z=>z.id===id);return m?(m.n3?3:m.n2?2:1):1};
+const modName=id=>{const m=MODS.find(z=>z.id===id);return m?m.t:id};
+const modOver=id=>{const m=MODS.find(z=>z.id===id);if(!m)return false;const p=prog(m);return p.d===p.n};
+const trackOver=t=>t.mods.every(modOver);
+const fmt=n=>String(Math.round(n*10)/10).replace(".",",");
+let QB=null,RUN=null;
+function loadQB(){if(QB)return Promise.resolve(QB);return fetch("questions.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>QB=j)}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a};
+// A question in a run: m = module, i = index in its bank, o = order of the choices, r = chosen choice (original index, -1 = "je ne sais pas").
+const mkQ=(m,i)=>({m,i,o:shuf(QB[m][i][1].map((_,k)=>k)),r:null});
+const good=q=>q.r===QB[q.m][q.i][2];
+// Placement test (32 to 39 questions, at least 6 per job): for each job, at least 4 easy questions, 2 intermediate and 1 advanced (when the track has that level),
+// taken from modules not used yet; a question counts for every job whose track contains its module.
+function buildTest(){const pick=[],used=new Set();
+const count=(j,l)=>pick.filter(q=>j.mods.includes(q.m)&&lvMod(q.m)===l).length;
+for(const j of shuf(JOBS)){const lvls=new Set(j.mods.map(lvMod));for(const [l,n] of [[1,4],[2,2],[3,1]]){if(!lvls.has(l))continue;
+let guard=0;while(count(j,l)<n&&guard++<10){const cand=j.mods.filter(m=>lvMod(m)===l&&QB[m]);const fresh=cand.filter(m=>!pick.some(q=>q.m===m));const m=shuf(fresh.length?fresh:cand)[0];if(!m)break;
+const free=QB[m].map((_,i)=>i).filter(i=>!used.has(m+"-"+i));if(!free.length)break;const i=shuf(free)[0];used.add(m+"-"+i);pick.push(mkQ(m,i))}}}
+return shuf(pick).sort((a,b)=>lvMod(a.m)-lvMod(b.m))}
+// Final exam: 50 questions spread evenly over the modules of the track.
+function buildExam(t){const ms=t.mods.filter(m=>QB[m]&&QB[m].length);const pools={};ms.forEach(m=>pools[m]=shuf(QB[m].map((_,i)=>i)));const out=[];let k=0;
+while(out.length<EXAM_N&&ms.some(m=>pools[m].length)){const m=ms[k++%ms.length];if(pools[m].length)out.push(mkQ(m,pools[m].pop()))}return shuf(out)}
+function scoreTest(qs){const notes=JOBS.map(j=>{const mine=qs.filter(q=>j.mods.includes(q.m));const w=mine.reduce((s,q)=>s+WEIGHT[lvMod(q.m)],0),g=mine.reduce((s,q)=>s+(good(q)?WEIGHT[lvMod(q.m)]:0),0);
+return{id:j.id,note:w?Math.round(g/w*20)/2:0,n:mine.length,ok:mine.filter(good).length}});
+return{notes,global:notes.reduce((s,n)=>s+n.note,0)/notes.length}}
+const saveRun=()=>sv(RUNK,RUN?{k:RUN.k,t:RUN.t,pos:RUN.pos,qs:RUN.qs}:null);
+function start(kind,t){RUN={k:kind,t:t?t.id:"",pos:0,qs:kind==="test"?buildTest():buildExam(t)};saveRun();showRun()}
+function showRun(){const q=RUN.qs[RUN.pos],b=QB[q.m][q.i],n=RUN.qs.length,l=lvMod(q.m),t=TRACKS.find(z=>z.id===RUN.t);
+bilan.innerHTML='<div class="wrap"><h2 class="sec" style="margin-top:20px">'+(RUN.k==="test"?'Questionnaire de positionnement':'Examen final · '+esc(t?t.n:""))+'</h2>'
++'<div class="fcard"><div class="fhead"><span>Question '+(RUN.pos+1)+' sur '+n+'</span><span class="chip">'+DIFF[l]+'</span></div><div class="bar" style="margin-top:8px"><i style="width:'+Math.round(RUN.pos/n*100)+'%"></i></div>'
++'<p class="fq"><b>'+esc(b[0])+'</b></p><div class="fopts">'+q.o.map(k=>'<button type="button" data-ans="'+k+'">'+esc(b[1][k])+'</button>').join("")
++'<button type="button" data-ans="-1" class="idk">Je ne sais pas</button></div></div>'
++'<p class="note">'+(RUN.k==="test"?'Répondez sans chercher : « Je ne sais pas » vaut mieux qu’une réponse au hasard pour un bilan juste.':'Il faut '+EXAM_PASS+' bonnes réponses sur '+EXAM_N+' pour valider le badge.')+' Vos réponses sont gardées : vous pouvez quitter et reprendre plus tard.</p>'
++'<p>'+(RUN.pos?'<button type="button" class="linkb" data-prev="1">← Question précédente</button> · ':'')+'<button type="button" class="linkb" data-quit="1">Abandonner ce '+(RUN.k==="test"?'questionnaire':'examen')+'</button></p></div>';
+const f=bilan.querySelector(".fopts button");if(f)f.focus({preventScroll:true});bilan.scrollTop=0}
+function answer(r){const q=RUN.qs[RUN.pos];q.r=r;if(RUN.pos<RUN.qs.length-1){RUN.pos++;saveRun();showRun();return}finish()}
+function finish(){const done=RUN;RUN=null;saveRun();
+if(done.k==="test"){const s=scoreTest(done.qs);sv(BK,{date:today(),g:s.global,notes:s.notes,qs:done.qs.map(q=>[q.m,q.i,q.r])});location.hash="bilan";renderBilan("bilan");return}
+const ok=done.qs.filter(good).length,all=ld(XK,{}),prev=all[done.t]||{};
+all[done.t]={best:Math.max(prev.best||0,ok),last:ok,ok:!!prev.ok||ok>=EXAM_PASS,date:ok>=EXAM_PASS&&!prev.ok?today():prev.date||"",tries:(prev.tries||0)+1,qs:done.qs.map(q=>[q.m,q.i,q.r])};sv(XK,all);renderExam(done.t);celebrate(snapshot())}
+// Correction list (wrong answers first), shared by the test and the exam.
+function corrections(qs){const wrong=qs.filter(q=>!good(q));if(!wrong.length)return '<p class="note">Aucune erreur.</p>';
+return '<ol class="corr">'+wrong.map(q=>{const b=QB[q.m][q.i];return '<li><b>'+esc(b[0])+'</b><br><small>'+(q.r<0?'Vous avez répondu « Je ne sais pas ».':'Votre réponse : '+esc(b[1][q.r]))+'</small><br>Bonne réponse : <b>'+esc(b[1][b[2]])+'</b><br><small>'+esc(b[3])+'</small><br><small>Module : '+(isLocked(MODS.find(m=>m.id===q.m))?esc(modName(q.m)):'<a href="#m-'+q.m+'">'+esc(modName(q.m))+'</a>')+' · capsule « '+esc(b[4])+' »</small></li>'}).join("")+'</ol>'}
+const revive=a=>a.map(x=>({m:x[0],i:x[1],r:x[2]})).filter(q=>QB[q.m]&&QB[q.m][q.i]);
+const verdict=n=>n>=8?["ok","Bien maîtrisé"]:n>=5?["mid","En partie"]:["low","À construire"];
+function renderBilan(){const r=ld(BK,null);
+if(!r){const est=JOBS.length*2+8;bilan.innerHTML='<div class="wrap"><h2 class="sec" style="margin-top:20px">Faire le point sur vos connaissances</h2>'
++'<div class="fcard"><p style="margin-top:0">Environ 30 à 40 questions tirées des quiz des modules, pour les '+JOBS.length+' métiers de l’appli, de difficulté croissante :</p><ul><li><b>facile</b> : modules de niveau 1 (compte 1 point) ;</li><li><b>intermédiaire</b> : niveau 2 (2 points) ;</li><li><b>avancé</b> : niveau 3 (3 points).</li></ul>'
++'<p>Vous obtenez une note sur 10 par métier, une note globale (la moyenne des notes des métiers), un résumé de vos acquis et de vos lacunes, et un conseil : parcours à la carte ou parcours métier complet.</p><p style="margin-bottom:0">Durée : 10 à 15 minutes. Rien n’est envoyé : tout reste sur cet appareil.</p>'
++'<p style="margin:14px 0 0"><button type="button" class="go" data-start="test">Commencer le questionnaire</button></p></div></div>';return}
+const qs=revive(r.qs),notes=r.notes.map(n=>Object.assign({},n,{t:JOBS.find(j=>j.id===n.id)})).filter(n=>n.t).sort((a,b)=>b.note-a.note);
+const per={};qs.forEach(q=>{const p=per[q.m]=per[q.m]||{ok:0,n:0};p.n++;if(good(q))p.ok++});
+const ids=Object.keys(per).sort((a,b)=>MODS.findIndex(m=>m.id===a)-MODS.findIndex(m=>m.id===b));
+const strong=ids.filter(m=>per[m].ok===per[m].n),gaps=ids.filter(m=>per[m].ok<per[m].n);
+const byL=[1,2,3].map(l=>{const z=qs.filter(q=>lvMod(q.m)===l);return[l,z.filter(good).length,z.length]}).filter(z=>z[2]);
+const g=r.g,lvl=g>=8?"Confirmé":g>=5?"Intermédiaire":g>=2.5?"Débutant avancé":"Débutant";
+const topJobs=notes.filter(n=>n.note<8).slice(0,3);
+const advice=g>=8||(g>=5&&gaps.length<=8)
+?'<p><b>Conseil : un parcours à la carte.</b> Vous avez déjà de bonnes bases'+(g>=8?'':' dans plusieurs métiers')+'. Concentrez-vous sur les '+gaps.length+' module'+(gaps.length>1?'s':'')+' où vous avez fait des erreurs, plutôt que de tout reprendre.</p>'+(gaps.length?'<p><button type="button" class="go" data-carte-set="'+gaps.join(" ")+'">Créer ce parcours à la carte</button></p>':'')
+:'<p><b>Conseil : un parcours métier complet.</b> '+(g<5?'Vos réponses montrent des lacunes dans la plupart des domaines : mieux vaut suivre un parcours entier, module après module.':'Vos lacunes touchent trop de modules pour un parcours à la carte.')+' Voici les métiers où vous partez avec le plus d’avance :</p><div class="tgrid">'+topJobs.map(n=>'<button type="button" class="tcard" data-follow="'+n.id+'"><span class="tic">'+n.t.ic+'</span><span class="ttx"><b>'+esc(n.t.n)+'</b><small>'+fmt(n.note)+'/10 · '+n.t.mods.length+' modules</small></span></button>').join("")+'</div>'
++'<p class="note">Pour découvrir les métiers avant de choisir, le parcours « Acculturation 360° » est un bon point de départ.</p>';
+bilan.innerHTML='<div class="wrap"><h2 class="sec" style="margin-top:20px">Votre bilan</h2><p class="note" style="margin-top:0">Questionnaire du '+r.date.split("-").reverse().join("/")+' · '+qs.length+' questions</p>'
++'<div class="fcard score"><div class="big">'+fmt(g)+'<small>/10</small></div><div><b>Note globale · niveau '+lvl+'</b><br><small>Moyenne des notes des '+notes.length+' métiers. '+byL.map(z=>DIFF[z[0]]+' : '+z[1]+'/'+z[2]).join(' · ')+'</small></div></div>'
++'<h3 class="sec2h">Ce que vous savez, ce qui vous manque</h3><div class="grid2b"><div class="fcard"><h4>✅ Acquis ('+strong.length+')</h4>'+(strong.length?'<ul>'+strong.map(m=>'<li>'+esc(modName(m))+' <small>· '+per[m].ok+'/'+per[m].n+'</small></li>').join("")+'</ul>':'<p class="note">Aucun module sans erreur pour l’instant.</p>')+'</div>'
++'<div class="fcard"><h4>📌 Lacunes ('+gaps.length+')</h4>'+(gaps.length?'<ul>'+gaps.map(m=>'<li>'+esc(modName(m))+' <small>· '+per[m].ok+'/'+per[m].n+'</small></li>').join("")+'</ul>':'<p class="note">Aucune erreur : bravo.</p>')+'</div></div>'
++'<h3 class="sec2h">Notre conseil</h3><div class="fcard">'+advice+'</div>'
++'<h3 class="sec2h">Note par métier</h3><ul class="jnotes">'+notes.map(n=>{const v=verdict(n.note),jg=gaps.filter(m=>n.t.mods.includes(m));
+return '<li><div class="jtop"><span>'+n.t.ic+' <b>'+esc(n.t.n)+'</b></span><strong>'+fmt(n.note)+'/10</strong></div><div class="bar jb '+v[0]+'"><i style="width:'+n.note*10+'%"></i></div><small><span class="vd '+v[0]+'">'+v[1]+'</span> · '+n.ok+'/'+n.n+' bonnes réponses'+(jg.length?' · à revoir : '+jg.map(m=>esc(modName(m))).join(', '):'')+'</small><div class="jact">'
++(n.note>=5&&jg.length?'<button type="button" class="linkb" data-carte-set="'+jg.join(" ")+'">À la carte : '+jg.length+' module'+(jg.length>1?'s':'')+'</button> · ':'')+'<button type="button" class="linkb" data-follow="'+n.id+'">Parcours complet ('+n.t.mods.length+' modules)</button></div></li>'}).join("")+'</ul>'
++'<details class="fcard"><summary>Voir les corrections ('+qs.filter(q=>!good(q)).length+' erreur'+(qs.filter(q=>!good(q)).length>1?'s':'')+')</summary>'+corrections(qs)+'</details>'
++'<p class="note">Les questions viennent des quiz des modules ; leur difficulté est celle du niveau du module. Une note donne une tendance, pas une certification : elle repose sur quelques questions par métier.</p>'
++'<p><button type="button" class="go" data-start="test">Refaire le questionnaire</button></p></div>'}
+function renderExam(id){const t=JOBS.find(z=>z.id===id);if(!t){location.hash="parcours";return}
+const e=ld(XK,{})[id],left=t.mods.filter(m=>!modOver(m));
+let h='<div class="wrap"><h2 class="sec" style="margin-top:20px">'+t.ic+' Examen final : '+esc(t.n)+'</h2>';
+if(left.length&&!(e&&e.ok)){h+='<div class="fcard"><p style="margin-top:0">🔒 L’examen s’ouvre quand les '+t.mods.length+' modules du parcours sont terminés. Il en reste '+left.length+' :</p><ul>'+left.map(m=>'<li>'+esc(modName(m))+'</li>').join("")+'</ul><p style="margin-bottom:0"><button type="button" class="go" data-follow="'+t.id+'">Suivre ce parcours</button></p></div></div>';bilan.innerHTML=h;return}
+if(e&&e.last!=null){const qs=revive(e.qs||[]),ok=e.last>=EXAM_PASS;const per={};qs.forEach(q=>{const p=per[q.m]=per[q.m]||{ok:0,n:0};p.n++;if(good(q))p.ok++});
+h+='<div class="fcard score"><div class="big">'+e.last+'<small>/'+EXAM_N+'</small></div><div><b>'+(e.ok?'🏅 Badge « '+esc(t.badge)+' » validé'+(e.date?' le '+e.date.split("-").reverse().join("/"):''):'Pas encore : il faut '+EXAM_PASS+' bonnes réponses')+'</b><br><small>'+(ok?'Dernier essai réussi.':'Dernier essai : '+e.last+'/'+EXAM_N+'.')+' Meilleur score : '+e.best+'/'+EXAM_N+' · '+e.tries+' essai'+(e.tries>1?'s':'')+'</small></div></div>'
++'<h3 class="sec2h">Résultat par module</h3><ul class="jnotes">'+Object.keys(per).map(m=>{const p=per[m],v=p.ok/p.n;return '<li><div class="jtop"><span>'+esc(modName(m))+'</span><strong>'+p.ok+'/'+p.n+'</strong></div><div class="bar jb '+(v>=.8?'ok':v>=.5?'mid':'low')+'"><i style="width:'+Math.round(v*100)+'%"></i></div></li>'}).join("")+'</ul>'
++'<details class="fcard"'+(ok?'':' open')+'><summary>Corrections ('+qs.filter(q=>!good(q)).length+' erreurs)</summary>'+corrections(qs)+'</details>'}
+h+='<div class="fcard"><p style="margin-top:0">'+EXAM_N+' questions tirées au hasard parmi les quiz des '+t.mods.length+' modules du parcours, réparties entre eux. Il faut <b>'+EXAM_PASS+' bonnes réponses sur '+EXAM_N+'</b> (80 %) pour valider définitivement le badge « '+esc(t.badge)+' ». Durée : 25 à 35 minutes ; vous pouvez quitter et reprendre. Chaque essai tire de nouvelles questions.</p>'
++'<p style="margin-bottom:0"><button type="button" class="go" data-start="exam" data-t="'+t.id+'">'+(e&&e.last!=null?'Repasser l’examen':'Commencer l’examen')+'</button></p></div></div>';bilan.innerHTML=h}
+function renderBilanView(h){const saved=ld(RUNK,null);
+bilan.innerHTML='<div class="wrap"><p class="note" style="margin-top:24px">Chargement des questions…</p></div>';
+loadQB().then(()=>{if(saved&&!RUN){RUN=saved;RUN.qs=RUN.qs.filter(q=>QB[q.m]&&QB[q.m][q.i]);if(!RUN.qs.length)RUN=null}
+const want=h.startsWith("examen-")?["exam",h.slice(7)]:["test",""];
+if(RUN&&RUN.k===want[0]&&RUN.t===want[1]){if(RUN.pos>=RUN.qs.length)RUN.pos=RUN.qs.length-1;showRun();return}
+if(want[0]==="exam")renderExam(want[1]);else renderBilan()}).catch(()=>{bilan.innerHTML='<div class="wrap"><p class="note" style="margin-top:24px">Impossible de charger les questions. Vérifiez la connexion puis rouvrez cette page.</p></div>'})}
+bilan.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.ans!==undefined&&RUN){answer(+b.dataset.ans);return}
+if(b.dataset.prev&&RUN&&RUN.pos){RUN.pos--;saveRun();showRun();return}
+if(b.dataset.quit&&RUN){const k=RUN.k,t=RUN.t;ask("Abandonner ?","Les réponses de cet essai seront perdues.","Abandonner",()=>{RUN=null;saveRun();if(k==="exam")renderExam(t);else renderBilan()});return}
+if(b.dataset.start){const go=()=>{RUN=null;start(b.dataset.start,b.dataset.t?JOBS.find(z=>z.id===b.dataset.t):null)};if(RUN)ask("Remplacer l’essai en cours ?","Un autre questionnaire ou examen n’est pas terminé ; ses réponses seront perdues.","Remplacer",go);else go();return}
+if(b.dataset.carteSet){setCarte(b.dataset.carteSet.split(" "));setTrack("carte");location.hash="parcours";return}
+if(b.dataset.follow){setTrack(b.dataset.follow);location.hash="accueil"}});
+function ask(title,text,yes,go){const d=document.createElement("div");d.className="cele";d.setAttribute("role","dialog");d.setAttribute("aria-label",title);
+d.innerHTML='<div class="cbox"><h2>'+esc(title)+'</h2><p>'+esc(text)+'</p><button class="go" type="button" data-y="1">'+esc(yes)+'</button> <button class="linkb" type="button">Annuler</button></div>';
+document.body.appendChild(d);d.addEventListener("click",ev=>{const x=ev.target.closest("button");if(!x)return;d.remove();if(x.dataset.y)go()});d.querySelector("button").focus()}
+// Cards used on the home page and the track list.
+function bilanCard(){const r=ld(BK,null),run=ld(RUNK,null);
+if(run&&run.k==="test")return '<a class="trk" href="#bilan"><span class="tic">📝</span><span><small>Questionnaire de positionnement</small><b>Reprendre : question '+(run.pos+1)+' sur '+run.qs.length+'</b></span><span class="tch">Reprendre</span></a>';
+if(r)return '<a class="trk" href="#bilan"><span class="tic">📝</span><span><small>Votre bilan du '+r.date.split("-").reverse().join("/")+'</small><b>Note globale : '+fmt(r.g)+'/10</b></span><span class="tch">Voir</span></a>';
+return '<a class="trk" href="#bilan"><span class="tic">📝</span><span><small>Questionnaire de positionnement · 10 à 15 min</small><b>Faites le point sur vos connaissances</b></span><span class="tch">Commencer</span></a>'}
+function examCard(t){if(!t||t.k!=="metier")return "";const e=ld(XK,{})[t.id],left=t.mods.filter(m=>!modOver(m)).length;
+const s=e&&e.ok?'Badge validé · meilleur score '+e.best+'/'+EXAM_N:left?'S’ouvre quand le parcours est terminé · encore '+left+' module'+(left>1?'s':''):e?'À repasser · meilleur score '+e.best+'/'+EXAM_N:'Prêt : '+EXAM_N+' questions, '+EXAM_PASS+' bonnes réponses pour le badge';
+return '<a class="trk" href="#examen-'+t.id+'"><span class="tic">'+(e&&e.ok?'🏅':left?'🔒':'🎓')+'</span><span><small>Examen final du parcours</small><b>'+s+'</b></span><span class="tch">'+(left&&!(e&&e.ok)?'Détails':'Ouvrir')+'</span></a>'}
 
 
 const SITE="https://lorgorath.github.io/formations-it/";
@@ -649,14 +774,14 @@ const head=t.k==="base"?'Se former à l’informatique, pas à pas':esc(t.n);
 home.innerHTML='<section class="hero"><div class="wrap"><svg class="ring" viewBox="0 0 132 132" role="img" aria-label="'+pct+' % des capsules du parcours validées"><circle class="bg" cx="66" cy="66" r="54"/><circle class="fg" cx="66" cy="66" r="54" stroke-dasharray="'+(C*pct/100)+' '+C+'" transform="rotate(-90 66 66)"/><text x="66" y="76">'+pct+'%</text></svg><div><h1>'+head+'</h1><p>'+intro+'</p></div></div></section><div class="wrap">'
 +(!T.length?'<a class="next" href="#parcours"><small>Parcours à la carte</small><h2>Choisissez vos modules</h2><small>Votre parcours est vide : cochez les modules qui vous intéressent dans l’onglet Parcours.</small><p style="margin:12px 0 0"><span class="go">Composer mon parcours</span></p></a>'
 :m?'<a class="next" href="#m-'+m.id+'"><small>'+(p.started?'Reprendre':'Commencer')+' · '+(l>1?'niveau '+l+' · ':'')+'étape '+(pos+1)+' sur '+T.length+'</small><h2>'+esc(m.t)+'</h2><small>Prochaine capsule : '+esc(m.caps[p.next]||m.caps[0])+'</small><p style="margin:12px 0 0"><span class="go">'+(p.started?'Continuer':'Commencer')+'</span></p></a>'
-:'<div class="next"><h2>Bravo, parcours terminé</h2><small>Les '+T.length+' modules de « '+esc(t.n)+' » sont validés'+(t.badge?' : badge « '+esc(t.badge)+' » obtenu':'')+'. Choisissez un autre parcours dans l’onglet Parcours.</small></div>')
-+'<a class="trk" href="#parcours"><span class="tic">'+t.ic+'</span><span><small>Parcours suivi</small><b>'+esc(t.n)+'</b></span><span class="tch">Changer</span></a>'
+:t.k==="metier"&&!examOk(t.id)?'<a class="next" href="#examen-'+t.id+'"><small>Parcours terminé · dernière étape</small><h2>Examen final : '+esc(t.n)+'</h2><small>50 questions sur les modules du parcours ; 40 bonnes réponses valident définitivement le badge « '+esc(t.badge)+' ».</small><p style="margin:12px 0 0"><span class="go">Passer l’examen</span></p></a>':'<div class="next"><h2>Bravo, parcours terminé</h2><small>Les '+T.length+' modules de « '+esc(t.n)+' » sont validés'+(t.badge?' : badge « '+esc(t.badge)+' » obtenu':'')+'. Choisissez un autre parcours dans l’onglet Parcours.</small></div>')
++'<a class="trk" href="#parcours"><span class="tic">'+t.ic+'</span><span><small>Parcours suivi</small><b>'+esc(t.n)+'</b></span><span class="tch">Changer</span></a>'+examCard(t)+bilanCard()
 +levelCard(x)+(T.length?'<h2 class="sec">Votre parcours</h2><p class="note" style="margin-top:0">'+(t.k==="base"?'Chaque étoile est un niveau : on les atteint en validant les capsules. ':t.badge?'Au bout du chemin, le badge « '+esc(t.badge)+' ». ':'')+'Touchez un module pour l’ouvrir.</p>'+roadmap(x,ps,ni,t,T):'')
 +'<div class="stats"><div><b>'+done+'/'+tcaps+'</b><span>capsules du parcours</span></div><div><b>'+fin+'/'+T.length+'</b><span>modules terminés</span></div><div><b>≈ '+Math.round(tmin/60)+' h</b><span>de formation</span></div></div>'
 +installCard()+vHomeCard()
 +'<p class="note">Une capsule est validée avec au moins 3 bonnes réponses sur 4. La progression est gardée sur cet appareil et compte pour tous les parcours. Une fois installée, l’appli fonctionne aussi sans réseau ; les liens « pour aller plus loin » demandent une connexion.</p></div>';if(T.length)animateRoad();celebrate(x)}
 function trackCard(t,cur,ps,x){const st=trackStat(t,ps),won=t.badge&&x.badges.includes("parcours-"+t.id),on=t.id===cur.id;
-return '<button type="button" class="tcard'+(on?' on':'')+'" data-track="'+t.id+'" aria-pressed="'+on+'"><span class="tic">'+t.ic+'</span><span class="ttx"><b>'+esc(t.n)+'</b><small>'+(t.k==="carte"&&!st.n?'À composer':st.done+'/'+st.n+' modules')+(t.cigref?' · Cigref '+t.cigref:'')+'</small>'+(st.n?'<i class="rbar"><i style="width:'+Math.round(st.done/st.n*100)+'%"></i></i>':'')+'</span>'+(won?'<span class="tbadge" title="Badge obtenu">🏅</span>':on?'<span class="tbadge">✓</span>':'')+'</button>'}
+return '<button type="button" class="tcard'+(on?' on':'')+'" data-track="'+t.id+'" aria-pressed="'+on+'"><span class="tic">'+t.ic+'</span><span class="ttx"><b>'+esc(t.n)+'</b><small>'+(t.k==="carte"&&!st.n?'À composer':st.done+'/'+st.n+' modules')+(t.cigref?' · Cigref '+t.cigref:'')+'</small>'+(st.n?'<i class="rbar"><i style="width:'+Math.round(st.done/st.n*100)+'%"></i></i>':'')+'</span>'+(won?'<span class="tbadge" title="Badge obtenu">🏅</span>':t.k==="metier"&&st.n&&st.done===st.n?'<span class="tbadge" title="Examen final à passer">🎓</span>':on?'<span class="tbadge">✓</span>':'')+'</button>'}
 // Modules of a track, with a heading per theme (level 1) and per level (2 and 3) when the track is long enough.
 function groupKey(m){return m.n3?"n3":m.n2?"n2":m.th}
 function groupName(k){if(k==="n2")return "Niveau 2 : approfondir";if(k==="n3")return "Niveau 3 : expertise technique";const t=THEMES.find(z=>z[0]===k);return t?t[1]+" "+t[2]:""}
@@ -668,10 +793,10 @@ return '<div class="carte"><p class="note" style="margin-top:0">Cochez les modul
 +'<p><button type="button" class="linkb" data-carte-clear="1">Tout décocher</button></p></div>'}
 function renderList(keep){const x=snapshot();celebrate(x);const ps=MODS.map(prog),t=curTrack(),T=trackIdx(t),y=list.scrollTop;
 const gen=TRACKS.filter(z=>z.k!=="metier"),job=TRACKS.filter(z=>z.k==="metier");
-list.innerHTML='<div class="wrap"><h2 class="sec" style="margin-top:20px">Choisir un parcours</h2><p class="note" style="margin-top:0">Votre progression compte partout : un module validé l’est dans tous les parcours qui le contiennent.</p>'
-+'<div class="tgrid">'+gen.map(z=>trackCard(z,t,ps,x)).join("")+'</div><h3 class="sec2h">Parcours par métier <small>· un badge chacun</small></h3><div class="tgrid">'+job.map(z=>trackCard(z,t,ps,x)).join("")+'</div>'
+list.innerHTML='<div class="wrap"><h2 class="sec" style="margin-top:20px">Choisir un parcours</h2><p class="note" style="margin-top:0">Votre progression compte partout : un module validé l’est dans tous les parcours qui le contiennent.</p>'+bilanCard()
++'<div class="tgrid">'+gen.map(z=>trackCard(z,t,ps,x)).join("")+'</div><h3 class="sec2h">Parcours par métier <small>· un badge chacun, validé par un examen final</small></h3><div class="tgrid">'+job.map(z=>trackCard(z,t,ps,x)).join("")+'</div>'
 +'<h2 class="sec" id="tmods">'+t.ic+' '+esc(t.n)+'</h2><p class="note" style="margin-top:0">'+esc(t.d)+(t.badge?' Badge à gagner : « '+esc(t.badge)+' ».':'')+'</p>'
-+(t.k==="carte"?carteEditor():'')
++examCard(t)+(t.k==="carte"?carteEditor():'')
 +(T.length?modList(T,t,ps):'<p class="note">Aucun module pour l’instant.</p>')
 +'<p class="note">Les parcours de niveau 2 et 3 s’ouvrent quand leur parcours de base est terminé.</p></div>';
 if(keep)list.scrollTop=y}
@@ -684,12 +809,13 @@ fr.addEventListener("load",syncTheme);
 new MutationObserver(syncTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 let shown="";
 function open(src,title){document.body.classList.add("inmod");frame.hidden=false;ttl.textContent=title;if(shown!==src){fr.src=src;shown=src}}
-function route(){const h=location.hash.slice(1);const v=h.startsWith("m-")?"mod":h==="parcours"||h==="glossaire"||h==="defis"||h==="actus"||h==="installer"?h:"accueil";
+function route(){const h=location.hash.slice(1);const v=h.startsWith("m-")?"mod":h==="parcours"||h==="glossaire"||h==="defis"||h==="actus"||h==="installer"?h:h==="bilan"||h.startsWith("examen-")?"bilan":"accueil";
 if(v!=="defis"){clearTimeout(timer);F=null}
 for(const a of document.querySelectorAll(".tabs a")){if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}
-back.hidden=true;
+back.hidden=true;bilan.hidden=v!=="bilan";
 if(v==="mod"){const m=MODS.find(x=>"m-"+x.id===h);if(!m||isLocked(m)){location.hash="parcours";return}back.hidden=false;open("m/"+m.id+".html",m.t);return}
 defis.hidden=v!=="defis";actus.hidden=v!=="actus";inst.hidden=v!=="installer";vBadge();
+if(v==="bilan"){document.body.classList.remove("inmod");home.hidden=list.hidden=frame.hidden=true;back.hidden=false;ttl.textContent=h==="bilan"?"Positionnement":"Examen final";renderBilanView(h);return}
 if(v==="installer"){document.body.classList.remove("inmod");home.hidden=list.hidden=frame.hidden=true;ttl.textContent="Installer";renderInstall();window.scrollTo(0,0);return}
 if(v==="actus"){document.body.classList.remove("inmod");home.hidden=list.hidden=frame.hidden=true;ttl.textContent="Veille IA";renderActus();window.scrollTo(0,0);return}
 if(v==="defis"){document.body.classList.remove("inmod");home.hidden=list.hidden=frame.hidden=true;ttl.textContent="Défis";renderDefis();defis.scrollTop=0;return}
