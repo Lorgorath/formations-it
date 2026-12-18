@@ -89,6 +89,8 @@ body.inmod .frame{padding-bottom:0}
 .ameta .nw{background:var(--acc);color:#fff;border-radius:6px;padding:1px 6px;font-weight:700}
 .vcats .chip{white-space:nowrap}
 .vcats .chip small{opacity:.75;font-weight:600;margin-left:2px}
+.vcats .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
+.vcats .chip[aria-pressed=true] small{opacity:.9}
 .acats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
 .acat{font:inherit;font-size:12px;font-weight:700;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 9px;cursor:pointer}
 .acat.sec2{font-weight:500;color:var(--mut)}
