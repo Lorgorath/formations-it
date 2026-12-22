@@ -157,7 +157,10 @@ export async function run({ file = "actus.json", force = false, now = new Date()
   const items = [...known.values()].filter((x) => x.vu >= limit)
     .sort((a, b) => (b.vu + b.d).localeCompare(a.vu + a.d)).slice(0, MAX_ITEMS);
   await categorize(items, SOURCES);
-  const out = { maj: now.toISOString(), sources: SOURCES.map(({ flux, crossref, ...s }) => ({ ...s, ...(etat[s.id] || {}) })), items };
+  // Words added by scripts/mots.mjs: kept while an article uses them.
+  const used = new Set(items.flatMap((x) => x.m || []));
+  const lex = Object.fromEntries(Object.entries(old.lex || {}).filter(([k]) => used.has(k)));
+  const out = { maj: now.toISOString(), lex, lexNon: old.lexNon || [], sources: SOURCES.map(({ flux, crossref, ...s }) => ({ ...s, ...(etat[s.id] || {}) })), items };
   writeFileSync(file, JSON.stringify(out));
   console.log(`${added} nouveaux articles, ${items.length} gardés.`);
   return true;

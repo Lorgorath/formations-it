@@ -41,8 +41,9 @@ async function main() {
   const data = JSON.parse(readFileSync(FILE, "utf8"));
   const todo = waiting(data.items);
   if (process.argv.includes("--compter")) {
-    console.log(todo.length + " article(s) à résumer en français");
-    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, "a_faire=" + todo.length + "\n");
+    const words = data.items.filter((x) => x.tf && x.rf && x.m === undefined).length; // scripts/mots.mjs
+    console.log(todo.length + " article(s) à résumer en français, " + words + " dont les mots sont à expliquer");
+    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, "a_faire=" + (todo.length + words) + "\n");
     return;
   }
   const start = Date.now(), save = () => writeFileSync(FILE, JSON.stringify(data));

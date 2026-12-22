@@ -1,0 +1,18 @@
+name: Essai mots scientifiques
+on: { push: { branches: [essai-mots] } }
+permissions: { contents: read }
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:11434/ >/dev/null && break; sleep 1; done
+          ollama pull gemma3:4b
+          node scripts/mots.mjs
+          node -e 'const d=require("./actus.json");console.log(JSON.stringify(d.lex,null,1));console.log("REFUS",(d.lexNon||[]).join(" ; "));console.log("OCTETS",JSON.stringify(d.lex).length)'
+        env: { MOTS_MINUTES: 5 }
