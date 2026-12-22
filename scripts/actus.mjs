@@ -23,7 +23,9 @@ export const SOURCES = [
   { id: "natcompsci", nom: "Nature Computational Science", editeur: "Springer Nature", site: "https://www.nature.com/natcomputsci/", flux: "https://www.nature.com/natcomputsci.rss", ia: false },
   { id: "npjdm", nom: "npj Digital Medicine", editeur: "Springer Nature", site: "https://www.nature.com/npjdigitalmed/", flux: "https://www.nature.com/npjdigitalmed.rss", ia: false },
   { id: "lancet-dh", nom: "The Lancet Digital Health", editeur: "Elsevier", site: "https://www.thelancet.com/journals/landig/home", flux: "https://www.thelancet.com/rssfeed/landig_current.xml", ia: false },
-  { id: "csur", nom: "ACM Computing Surveys", editeur: "ACM", site: "https://dl.acm.org/journal/csur", flux: "https://dl.acm.org/action/showFeed?type=etoc&feed=rss&jc=csur", ia: false },
+  { id: "csur", nom: "ACM Computing Surveys", editeur: "ACM", site: "https://dl.acm.org/journal/csur", flux: "https://dl.acm.org/action/showFeed?type=etoc&feed=rss&jc=csur", ia: false,
+    // Since 21/12/2026 ACM answers robots with an anti-bot page: Crossref as a fallback.
+    crossref: { issn: "1557-7341", lien: "https://dl.acm.org/doi/" } },
 ];
 
 const AI = /\b(artificial intelligence|machine[- ]learning|deep[- ]learning|neural networks?|language models?|LLMs?|generative|transformers?|reinforcement learning|computer vision|natural language|chatbots?|foundation models?|large models?|autonomous agents?|robot learning)\b|\bAI\b/i;
