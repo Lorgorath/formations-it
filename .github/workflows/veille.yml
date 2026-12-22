@@ -64,6 +64,7 @@ jobs:
         timeout-minutes: 25
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:11434/ >/dev/null && break; sleep 1; done
           ollama pull gemma3:4b
           node scripts/resumes.mjs
         env:
