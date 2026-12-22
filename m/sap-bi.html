@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Formation : des données SAP jusqu’au tableau de bord (extraction CDS, Snowflake, Datasphere, Power BI, rapprochement)</title>
+<meta name="claude:search" content="E-learning données SAP vers la BI : extraction SAP, vues CDS, @Analytics.dataExtraction.enabled, delta par horodatage, change data capture CDC, ODP, file ODQ, ODQMON, note SAP 3255746, ODP RFC, OData, SAP Business Data Cloud, SAP Datasphere, SAP Analytics Cloud, SAP Snowflake, BDC Connect for Snowflake, partage zero-copy, produits de données, Power BI connecteur SAP HANA, vues de calcul, connecteur SAP BW, DirectQuery, Import, passerelle, Snowflake, chargement, streams, rapprochement avec SAP, contrôles, dbt tests, tableaux de bord financiers.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--card:light-dark(#ffffff,#0c3344);--soft:light-dark(#eef8fb,#0a2b39);--mut:light-dark(#3b5866,#9cc2cf);--line:light-dark(#b9dbe6,#1d4a5c);--acc:#ff2e7e;--acc-ink:#ffffff;--ok:light-dark(#0a7a55,#4fd6a2);--ko:light-dark(#c0123f,#ff7aa3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+ul{margin:0 0 12px;padding-left:20px;max-width:68ch}
+li{margin:4px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+header p{color:var(--mut);margin:12px 0 0}
+.meter{min-width:260px}
+.meter b{font:700 40px/1 "Space Grotesk",sans-serif}
+.meter small{display:block;color:var(--mut);font-size:14px;margin-bottom:8px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+main .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+nav{display:grid;gap:8px;position:sticky;top:16px}
+nav button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;padding:12px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+nav button span{font-weight:600;line-height:1.3}
+nav button em{font-style:normal;font-size:13px;color:var(--mut);grid-column:1}
+nav button strong{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;padding:3px 8px;border-radius:20px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button.on em,nav button.on strong{color:var(--bg);border-color:var(--bg)}
+nav button.ok strong{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+nav button.cert{border-style:dashed}
+article{background:var(--card);border-radius:16px;padding:clamp(20px,3.5vw,40px);border:1px solid var(--line)}
+.kicker{color:var(--mut);font-size:14px;margin-bottom:8px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 26px}
+.steps button{flex:1 1 60px;min-height:44px;border:0;background:none;padding:0;display:grid;align-content:center;gap:6px;font-size:13px;color:var(--mut);text-align:left}
+.steps button::before{content:"";height:6px;border-radius:4px;background:var(--line)}
+.steps button.seen::before{background:var(--mut)}
+.steps button.on{color:var(--ink);font-weight:600}
+.steps button.on::before{background:var(--acc)}
+.key{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0;max-width:72ch}
+.key b{display:block;margin-bottom:4px}
+.case{border:1px dashed var(--mut);border-radius:12px;padding:16px 18px;margin:18px 0;max-width:72ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:16px 0}
+.grid2>div{background:var(--soft);border-radius:12px;padding:14px 16px}
+.grid2 h4{margin:0 0 6px;font:700 17px "Space Grotesk",sans-serif}
+.flow{display:grid;gap:8px;margin:16px 0;max-width:72ch}
+.flow div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;background:var(--soft);border-radius:10px;padding:10px 14px}
+.flow b{font-family:"Space Grotesk",sans-serif;color:var(--acc)}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--ink);background:none;font-weight:600}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.q{border-top:1px solid var(--line);padding:18px 0}
+.q h3{margin:0 0 12px;font-size:18px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.opts button.good{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.opts button.bad{border-color:var(--ko);box-shadow:inset 4px 0 0 var(--ko)}
+.opts button:disabled{cursor:default}
+.ex{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:15px}
+.ex b.g{color:var(--ok)}.ex b.k{color:var(--ko)}
+.score{font:700 22px "Space Grotesk",sans-serif;margin-top:10px}
+.cert-box{border:2px solid var(--ink);border-radius:14px;padding:clamp(20px,4vw,44px);margin-top:20px;text-align:center}
+.cert-box h2{margin:10px 0}
+.cert-box .who{font:700 clamp(24px,3.4vw,36px) "Space Grotesk",sans-serif;color:var(--acc);margin:14px 0}
+.field{display:grid;gap:6px;margin:16px 0;max-width:420px}
+.field input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.tbl td,.tbl th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:14px 0;max-width:80ch;white-space:pre}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:5px}
+pre code{background:none;padding:0}
+footer{color:var(--mut);font-size:14px}
+.src{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;max-width:80ch}
+.src b{font-family:"Space Grotesk",sans-serif;font-size:15px}
+.src ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.src a{color:var(--ink);text-underline-offset:3px;font-weight:600}
+.src a:hover{color:var(--acc)}
+.src .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:var(--soft);border:1px solid var(--line);margin-left:4px}
+.src .dom{color:var(--mut);font-size:13px}
+.src.plus{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}header .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.flow div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.fig{margin:20px 0;max-width:72ch;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px}
+.fig>b{display:block;font:700 15px "Space Grotesk",sans-serif;margin:0 0 8px}
+.fig svg{display:block;width:100%;max-width:520px;margin:0 auto;height:auto;font-family:Inter,system-ui,sans-serif}
+.fig svg text{fill:var(--ink);font-size:16px}
+.fig svg .mu{fill:var(--mut);font-size:14px}
+.fig svg .tt{font-weight:700;font-size:16px}
+.fig svg .ko{fill:var(--ko)}
+.fig svg .ac{fill:var(--acc)}
+.fig svg .bx{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+.fig svg .bxa{fill:var(--soft);stroke:var(--acc);stroke-width:2}
+.fig svg .ok{fill:var(--ok)}
+.fig svg .mua{fill:var(--mut)}
+.fig svg .okb{fill:color-mix(in srgb,var(--ok) 30%,var(--soft));stroke:var(--ok);stroke-width:1.5}
+.fig svg .acb{fill:color-mix(in srgb,var(--acc) 25%,var(--soft));stroke:var(--acc);stroke-width:1.5}
+.fig svg .nob{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+.fig svg .li{fill:none;stroke:var(--mut);stroke-width:2}
+.fig svg .la{fill:none;stroke:var(--acc);stroke-width:2.5}
+.fig svg .lo{fill:none;stroke:var(--ok);stroke-width:2.5}
+.fig svg .dash{stroke-dasharray:6 5}
+.fig svg .go{stroke-dasharray:6 6;animation:go 1.2s linear infinite}
+@keyframes go{to{stroke-dashoffset:-24}}
+.fig svg [data-k],.fig svg [data-x]{transition:opacity .35s}
+.fig svg .off{opacity:0}
+.fig .cap{min-height:3.2em;margin:10px 2px 0;font-size:15px}
+.fig .cap p{margin:0}
+.fig .cap p[data-c]{display:none}
+.fig .cap p.on{display:block}
+.fig .fnav{display:flex;gap:8px;align-items:center;margin-top:10px}
+.fig .fnav span{flex:1;white-space:nowrap;text-align:center;color:var(--mut);font-size:13px}
+.fig .fnav button{font:600 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.fig .fnav button.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.fig .fnav button:disabled{opacity:.4;cursor:default}
+.fig svg .hot{cursor:pointer;outline:none}
+.fig svg .hot:hover rect,.fig svg .hot:focus-visible rect{stroke:var(--acc);stroke-width:2.5}
+.fig svg .hot.on rect{stroke:var(--acc);stroke-width:3;fill:var(--card)}
+.fig .hint{color:var(--mut);font-size:13px;margin:6px 2px 0}
+.fig .out{margin:8px 2px 0;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px;min-height:2.6em}
+.cas{margin:22px 0;max-width:72ch;border:2px solid var(--acc);border-radius:16px;padding:16px 18px;background:var(--card)}
+.cas .ck{font:700 13px "Space Grotesk",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--acc)}
+.cas h4{margin:4px 0 8px;font:700 19px "Space Grotesk",sans-serif}
+.cas .ctx{color:var(--mut);margin:0 0 12px}
+.cas .cq{font-weight:600;margin:12px 0 8px}
+.cas .co{display:grid;gap:8px}
+.cas .co button{text-align:left;font:15px/1.4 Inter,system-ui,sans-serif;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.cas .co button:disabled{cursor:default}
+.cas .co button.good{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.cas .co button.bad{border-color:var(--ko);box-shadow:inset 4px 0 0 var(--ko)}
+.cas .fb{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft)}
+.cas .fb b.g{color:var(--ok)}.cas .fb b.k{color:var(--ko)}
+.cas .cdots{display:flex;gap:6px;margin:8px 0 0}
+.cas .cdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.cas .cdots i.g{background:var(--ok)}.cas .cdots i.k{background:var(--ko)}.cas .cdots i.c{outline:2px solid var(--acc);outline-offset:1px}
+.cas .cbtn{margin-top:12px;font:600 15px Inter,system-ui,sans-serif;padding:9px 16px;border-radius:10px;border:0;background:var(--acc);color:var(--acc-ink);cursor:pointer}
+.cas .cend{font:700 20px "Space Grotesk",sans-serif;margin:6px 0}
+@media(prefers-reduced-motion:reduce){.fig svg .go{animation:none}}
+.xp{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:20px;background:var(--acc);color:#fff;font:700 13px "Space Grotesk",sans-serif;vertical-align:middle}
+.pop{position:fixed;z-index:50;pointer-events:none;font:700 18px "Space Grotesk",sans-serif;color:var(--ok);text-shadow:0 1px 0 var(--bg);animation:pop 1.1s ease-out forwards}
+.pop.k{color:var(--ko)}
+@keyframes pop{0%{opacity:0;transform:translateY(6px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.1)}100%{opacity:0;transform:translateY(-46px) scale(1)}}
+.q.nope{animation:nope .35s}
+@keyframes nope{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.q.yes .opts button.good{animation:yes .5s}
+@keyframes yes{50%{transform:scale(1.03)}}
+.win{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:51;background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:16px 22px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25);animation:winin .4s ease-out;max-width:90vw}
+.win b{display:block;font:700 22px "Space Grotesk",sans-serif}
+.win span{color:var(--mut)}
+@keyframes winin{from{opacity:0;transform:translate(-50%,-12px) scale(.9)}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:49}
+@media(prefers-reduced-motion:reduce){.pop,.q.nope,.q.yes .opts button.good,.win{animation:none}.pop{opacity:0}
+*{transition:none!important;scroll-behavior:auto!important}}
+.pre{margin:0 0 18px;max-width:72ch;border-left:4px solid var(--acc);background:var(--soft);border-radius:0 12px 12px 0;padding:12px 16px}
+.pre b{display:block;font:700 15px "Space Grotesk",sans-serif;margin-bottom:4px}
+.pre ul{margin:4px 0 0;padding-left:20px}.pre li{margin:3px 0}
+.myth{margin:18px 0;max-width:72ch;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:6px 16px}
+.myth .mi{padding:10px 0;border-bottom:1px dashed var(--line)}.myth .mi:last-child{border-bottom:0}
+.myth p{margin:2px 0}.myth .mf{color:var(--ko);font-weight:700}.myth .mv{color:var(--ok);font-weight:700}
+details.deep{margin:18px 0;max-width:72ch;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+details.deep>summary{cursor:pointer;list-style:none;padding:14px 16px;font:700 16px "Space Grotesk",sans-serif;display:flex;gap:10px;align-items:center}
+details.deep>summary::-webkit-details-marker{display:none}
+details.deep>summary::after{content:"＋";margin-left:auto;color:var(--acc);font-size:20px}
+details.deep[open]>summary::after{content:"−"}
+details.deep>summary small{display:block;font:400 13px Inter,system-ui,sans-serif;color:var(--mut)}
+details.deep>.db{padding:0 16px 14px;border-top:1px solid var(--line)}
+details.deep .src{margin-top:12px}
+.gl{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:help;text-decoration:underline dotted var(--acc) 2px;text-underline-offset:3px}
+#glp{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;width:min(560px,calc(100vw - 24px));background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+#glp h4{margin:0 30px 2px 0;font:700 18px "Space Grotesk",sans-serif}#glp .gx{color:var(--mut);font-size:14px;margin:0 0 6px}
+#glp p{margin:6px 0}#glp .ge{color:var(--mut);font-size:15px}
+#glp .gc{position:absolute;top:8px;right:10px;background:none;border:0;font-size:22px;color:var(--mut);cursor:pointer}
+.fig .wk{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:15px}
+.fig .wk.off{display:none}.fig .wk.now{border-color:var(--acc)}
+.fig .wk code,.fig .wk pre{font:14px/1.45 ui-monospace,Consolas,monospace}.fig .wk pre{margin:6px 0 0;white-space:pre-wrap;word-break:break-word}
+.fig .wk b{font-family:"Space Grotesk",sans-serif}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#dff1f7;--ink:#06222e;--card:#ffffff;--soft:#eef8fb;--mut:#3b5866;--line:#b9dbe6;--ok:#0a7a55;--ko:#c0123f}@media (prefers-color-scheme:dark){:root{--bg:#06222e;--ink:#dff1f7;--card:#0c3344;--soft:#0a2b39;--mut:#9cc2cf;--line:#1d4a5c;--ok:#4fd6a2;--ko:#ff7aa3}}:root[data-theme=light]{--bg:#dff1f7;--ink:#06222e;--card:#ffffff;--soft:#eef8fb;--mut:#3b5866;--line:#b9dbe6;--ok:#0a7a55;--ko:#c0123f}:root[data-theme=dark]{--bg:#06222e;--ink:#dff1f7;--card:#0c3344;--soft:#0a2b39;--mut:#9cc2cf;--line:#1d4a5c;--ok:#4fd6a2;--ko:#ff7aa3}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Des données SAP jusqu’au tableau de bord</h1>
+      <p>5 capsules de 14 à 17 minutes, chacune suivie d’un quiz corrigé. Dans beaucoup d’entreprises, les chiffres viennent de SAP, passent par une plateforme de données comme Snowflake, et finissent dans Power BI. Chaque étape peut fausser le résultat ou poser un problème contractuel. Ce module de niveau 2 suit ce chemin : comment SAP met ses données à disposition, ce que SAP autorise, les briques de données de SAP, les connecteurs de Power BI, et comment prouver que le tableau de bord dit la même chose que SAP. Obtenez au moins 3 bonnes réponses sur 4 à chaque quiz pour débloquer votre attestation.</p>
+    </div>
+    <div class="meter" aria-live="polite">
+      <small>Votre progression</small>
+      <b id="pct">0 %</b>
+      <div class="bar"><i id="pbar" style="width:0"></i></div>
+      <small id="pdet" style="margin-top:8px"></small>
+    </div>
+  </div>
+</header>
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <nav id="menu" aria-label="Capsules"></nav>
+    <article id="view" aria-live="polite"></article>
+  </div>
+</main>
+<footer class="band" style="padding-top:0">
+  <div class="wrap">Formation à visée pédagogique, indépendante de SAP, Snowflake et Microsoft. Les règles d’extraction des données SAP évoluent : vérifiez votre contrat et les notes SAP avec votre équipe SAP. Votre progression est gardée dans ce navigateur seulement.</div>
+</footer>
+<script>
+{
+const C=[{"t":"Sortir les données de SAP proprement","d":16,"obj":["Comprendre l’extraction par vues CDS","Choisir entre extraction complète et delta","Savoir pourquoi on n’extrait pas « les tables »"],"s":[{"h":"Les vues CDS prévues pour l’extraction","b":"<p>Dans S/4HANA, les données se lisent de préférence par des <strong>vues CDS</strong> (des vues métier définies dans le système). Une vue marquée de l’annotation <code>@Analytics.dataExtraction.enabled: true</code> devient une source d’extraction visible des outils qui passent par <strong>ODP</strong> (Operational Data Provisioning), comme SAP BW/4HANA.</p>\n<div class=\"key\"><b>Pourquoi pas les tables ?</b>Une vue CDS porte le sens métier (une ligne de facture, un article de commande) et les <button type=\"button\" class=\"gl\" data-g=\"206\">jointures</button> déjà faites ; lire les tables brutes oblige à reconstruire cette logique, avec le risque de se tromper.</div>","r":[{"t":"SAP Learning : l’extraction par vues CDS (contexte ODP)","u":"https://learning.sap.com/courses/upgrading-your-sap-bw-skills-to-sap-bw-4hana/working-with-odp-context-cds-view-based-extraction_f01df9a0-0e79-4d76-be38-d2cfac4dde42","k":"formation officielle SAP"}]},{"h":"Complète ou delta","b":"<table class=\"tbl\"><tbody>\n<tr><td>Complète (full)</td><td>tout est relu à chaque fois : simple, mais lourd sur de gros volumes</td></tr>\n<tr><td>Delta par horodatage</td><td>seules les lignes modifiées depuis la dernière date sont lues (annotations <code>delta.byElement</code>) ; c’est la méthode préférée quand un bon horodatage existe</td></tr>\n<tr><td>Delta par capture des changements (CDC)</td><td>le système enregistre les changements des tables sous-jacentes (annotations <code>delta.changeDataCapture</code>, S/4HANA récent)</td></tr></tbody></table>\n<p>Les extractions CDS passent par la file standard ODP, que l’équipe SAP surveille avec la <button type=\"button\" class=\"gl\" data-g=\"207\">transaction</button> <strong>ODQMON</strong>.</p>","r":[{"t":"SAP Learning : l’extraction par vues CDS (contexte ODP)","u":"https://learning.sap.com/courses/upgrading-your-sap-bw-skills-to-sap-bw-4hana/working-with-odp-context-cds-view-based-extraction_f01df9a0-0e79-4d76-be38-d2cfac4dde42","k":"formation officielle SAP"}]},{"h":"Côté plateforme de données","b":"<p>Une fois sorties de SAP, les données arrivent dans Snowflake par chargement en lots ou en continu. Pour ne retraiter que ce qui a changé, Snowflake propose les <strong>streams</strong>, qui suivent les modifications d’une table.</p>","r":[{"t":"Snowflake : vue d’ensemble du chargement des données","u":"https://docs.snowflake.com/en/user-guide/data-load-overview","k":"documentation officielle"},{"t":"Snowflake : les streams (suivi des changements)","u":"https://docs.snowflake.com/en/user-guide/streams-intro","k":"documentation officielle"}]}],"plus":[{"t":"SAP Learning : l’extraction par vues CDS (contexte ODP)","u":"https://learning.sap.com/courses/upgrading-your-sap-bw-skills-to-sap-bw-4hana/working-with-odp-context-cds-view-based-extraction_f01df9a0-0e79-4d76-be38-d2cfac4dde42","k":"formation officielle SAP"},{"t":"Snowflake : vue d’ensemble du chargement des données","u":"https://docs.snowflake.com/en/user-guide/data-load-overview","k":"documentation officielle"}],"q":[{"q":"Quelle annotation rend une vue CDS extractible par ODP ?","o":["@Analytics.dataExtraction.enabled","@UI.hidden","@Color.red"],"a":0,"e":"Elle rend la vue visible des outils qui passent par ODP."},{"q":"Pourquoi préférer une vue CDS aux tables brutes ?","o":["Elle porte le sens métier et les jointures","Elle est toujours plus petite","Les tables n’existent pas"],"a":0,"e":"Reconstruire la logique soi-même est risqué."},{"q":"Quelle méthode delta est préférée quand un bon horodatage existe ?","o":["Le delta par horodatage","La relecture complète quotidienne","La copie manuelle"],"a":0,"e":"Le CDC sert quand il n’y en a pas."},{"q":"Avec quelle transaction surveille-t-on la file ODP ?","o":["ODQMON","SE38","FB60"],"a":0,"e":"Les extractions CDS passent par la file standard ODP."}]},{"t":"Ce que SAP autorise","d":13,"obj":["Connaître la note SAP 3255746","Savoir vers quelles solutions SAP oriente","Poser les bonnes questions avant un projet"],"s":[{"h":"La note SAP 3255746","b":"<p>Par sa note <strong>3255746</strong>, SAP indique que l’utilisation des modules RFC d’ODP par des outils <strong>tiers</strong> pour extraire des données n’est pas permise (le terme est passé de « non supporté » à « non permis » en 2024), et SAP a annoncé des mesures techniques pour la restreindre. La note elle-même n’est lisible qu’avec un accès client SAP ; la presse spécialisée rapporte un calendrier qui court jusqu’à fin 2026.</p>\n<div class=\"key\"><b>Prudence</b>Ne vous fiez pas à un résumé (y compris celui-ci) : faites lire la version à jour de la note par l’équipe SAP et demandez à l’éditeur de votre outil d’extraction comment il s’y conforme.</div>","r":[{"t":"SAP : note 3255746 (accès client SAP requis)","u":"https://me.sap.com/notes/3255746","k":"note officielle SAP"},{"t":"SAPinsider : la note 3255746 et l’échéance de 2026","u":"https://sapinsider.org/blogs/sap-note-3255746-odp-rfc-deadline-2026/","k":"article spécialisé"}]},{"h":"Les voies que SAP met en avant","b":"<p>Selon la presse spécialisée, SAP oriente l’accès externe aux données vers <strong>SAP Business Data Cloud</strong> (architecture zero-copy) et vers <strong>OData</strong>. Des éditeurs d’outils d’extraction proposent aussi d’autres méthodes qui n’utilisent pas ODP RFC.</p>","r":[{"t":"SAPinsider : la note 3255746 et l’échéance de 2026","u":"https://sapinsider.org/blogs/sap-note-3255746-odp-rfc-deadline-2026/","k":"article spécialisé"},{"t":"SAP Learning : intégrer SAP Business Data Cloud avec Snowflake","u":"https://learning.sap.com/courses/mastering-sap-data-architecture/integrating-sap-business-data-cloud-with-snowflake_eac78c36-00a1-42a5-92ee-25d47d6dc32f","k":"formation officielle SAP"}]},{"h":"Les questions à poser avant le projet","b":"<ol><li>Notre contrat SAP couvre-t-il cet usage (lecture par un outil tiers, nombre d’utilisateurs indirects) ?</li><li>L’outil d’extraction utilise-t-il ODP RFC ? Quelle est son alternative ?</li><li>Qui est propriétaire des données une fois hors de SAP, et qui les protège ?</li><li>Quelles données personnelles sortent, et sur quelle base légale ?</li></ol>","r":[{"t":"SAP : note 3255746 (accès client SAP requis)","u":"https://me.sap.com/notes/3255746","k":"note officielle SAP"}]}],"plus":[{"t":"SAPinsider : la note 3255746 et l’échéance de 2026","u":"https://sapinsider.org/blogs/sap-note-3255746-odp-rfc-deadline-2026/","k":"article spécialisé"}],"q":[{"q":"Que dit la note SAP 3255746 ?","o":["L’usage des modules RFC d’ODP par des outils tiers n’est pas permis","Que SAP est gratuit","Que Power BI est interdit"],"a":0,"e":"SAP a annoncé des mesures techniques pour le restreindre."},{"q":"Qui peut lire la note elle-même ?","o":["Les clients avec un accès SAP","Tout le monde sans compte","Personne"],"a":0,"e":"D’où l’intérêt de passer par l’équipe SAP."},{"q":"Vers quelles voies SAP oriente-t-il l’accès externe, selon la presse ?","o":["SAP Business Data Cloud et OData","Les exports Excel manuels","Les copies d’écran"],"a":0,"e":"Des éditeurs proposent aussi d’autres méthodes."},{"q":"Quelle question poser avant un projet d’extraction ?","o":["L’outil utilise-t-il ODP RFC et quelle est son alternative ?","Quelle couleur pour le logo ?","Combien de pages dans le rapport ?"],"a":0,"e":"Avec le contrat, la propriété et les données personnelles."}]},{"t":"Les briques de données de SAP","d":14,"obj":["Situer Business Data Cloud, Datasphere et Analytics Cloud","Comprendre SAP Snowflake et BDC Connect","Savoir ce qu’est un partage zero-copy"],"s":[{"h":"La famille SAP Business Data Cloud","b":"<table class=\"tbl\"><tbody>\n<tr><td>SAP Business Data Cloud</td><td>l’offre de données de SAP, qui unifie et gouverne les données SAP et les relie aux autres</td></tr>\n<tr><td>SAP Datasphere</td><td>composant clé de Business Data Cloud : sémantique commune, produits de données, modélisation</td></tr>\n<tr><td>SAP Analytics Cloud</td><td>l’outil d’analyse et de <strong>planification</strong> de SAP (budgets, prévisions)</td></tr></tbody></table>","r":[{"t":"SAP : SAP Datasphere","u":"https://www.sap.com/products/data-cloud/datasphere.html","k":"site officiel SAP"},{"t":"SAP : SAP Analytics Cloud","u":"https://www.sap.com/products/data-cloud/cloud-analytics.html","k":"site officiel SAP"}]},{"h":"SAP et Snowflake","b":"<div class=\"grid2\"><div><h4>SAP Snowflake</h4>Snowflake fourni comme extension de Business Data Cloud, livré et supporté par SAP, commandé dans SAP for Me ; la connexion avec Business Data Cloud est automatisée par SAP.</div><div><h4>BDC Connect for Snowflake</h4>Pour une entreprise qui a déjà son propre Snowflake : il le relie à Business Data Cloud pour échanger des produits de données.</div></div>\n<p>Les deux reposent sur un partage <strong>zero-copy</strong> dans les deux sens : on accède aux produits de données SAP sans les recopier par des chaînes d’extraction (<button type=\"button\" class=\"gl\" data-g=\"213\">ETL</button>).</p>","r":[{"t":"SAP Learning : intégrer SAP Business Data Cloud avec Snowflake","u":"https://learning.sap.com/courses/mastering-sap-data-architecture/integrating-sap-business-data-cloud-with-snowflake_eac78c36-00a1-42a5-92ee-25d47d6dc32f","k":"formation officielle SAP"},{"t":"SAP : SAP Snowflake","u":"https://www.sap.com/products/data-cloud/snowflake.html","k":"site officiel SAP"}]},{"h":"Power BI ou SAP Analytics Cloud ?","b":"<p>Les deux font des tableaux de bord. SAP Analytics Cloud ajoute la planification intégrée et du contenu prêt pour les processus SAP ; Power <button type=\"button\" class=\"gl\" data-g=\"214\">BI</button> est souvent déjà déployé avec Microsoft 365 et sait lire de nombreuses sources. Beaucoup d’entreprises ont les deux : l’important est de décider quel outil porte quels indicateurs, pour éviter deux chiffres différents pour le même indicateur.</p>","r":[{"t":"SAP : SAP Analytics Cloud","u":"https://www.sap.com/products/data-cloud/cloud-analytics.html","k":"site officiel SAP"},{"t":"Microsoft Learn : les modes des modèles sémantiques","u":"https://learn.microsoft.com/en-us/power-bi/connect-data/service-dataset-modes-understand","k":"documentation officielle"}]}],"plus":[{"t":"SAP Learning : intégrer SAP Business Data Cloud avec Snowflake","u":"https://learning.sap.com/courses/mastering-sap-data-architecture/integrating-sap-business-data-cloud-with-snowflake_eac78c36-00a1-42a5-92ee-25d47d6dc32f","k":"formation officielle SAP"},{"t":"SAP : SAP Datasphere","u":"https://www.sap.com/products/data-cloud/datasphere.html","k":"site officiel SAP"},{"t":"SAP : SAP Analytics Cloud","u":"https://www.sap.com/products/data-cloud/cloud-analytics.html","k":"site officiel SAP"}],"q":[{"q":"Quel outil SAP sert à la planification (budgets, prévisions) ?","o":["SAP Analytics Cloud","SAP Datasphere","ODQMON"],"a":0,"e":"Il combine analyse et planification."},{"q":"Qu’est-ce que SAP Snowflake ?","o":["Snowflake fourni et supporté par SAP comme extension de Business Data Cloud","Un module de paie","Un connecteur Power BI"],"a":0,"e":"Commandé dans SAP for Me."},{"q":"À qui s’adresse BDC Connect for Snowflake ?","o":["Aux entreprises qui ont déjà leur Snowflake","À celles qui n’ont pas SAP","À personne"],"a":0,"e":"Il relie leur Snowflake à Business Data Cloud."},{"q":"Que signifie « zero-copy » ?","o":["Accéder aux données sans les recopier","Supprimer les données","Copier deux fois"],"a":0,"e":"Sans chaînes d’extraction (ETL)."}]},{"t":"Power BI sur des données SAP","d":14,"obj":["Connaître les connecteurs SAP HANA et SAP BW","Choisir Import ou DirectQuery","Passer par Snowflake plutôt qu’en direct"],"s":[{"h":"Les connecteurs SAP de Power BI","b":"<table class=\"tbl\"><tbody>\n<tr><td>SAP HANA</td><td>Import ou DirectQuery ; lit les modèles d’information comme les vues analytiques et les vues de calcul ; requête <button type=\"button\" class=\"gl\" data-g=\"205\">SQL</button> native possible</td></tr>\n<tr><td>SAP BW</td><td>Import ou DirectQuery ; les nouvelles connexions utilisent l’implémentation 2.0 ; options comme la langue ou une requête MDX</td></tr></tbody></table>\n<p>Pour un SAP installé dans l’entreprise, le service Power <button type=\"button\" class=\"gl\" data-g=\"214\">BI</button> passe par la <strong>passerelle de données locale</strong>.</p>","r":[{"t":"Microsoft Learn : connecteur SAP HANA (Power Query)","u":"https://learn.microsoft.com/en-us/power-query/connectors/sap-hana/overview","k":"documentation officielle"},{"t":"Microsoft Learn : connecteur SAP BW Application Server","u":"https://learn.microsoft.com/en-us/power-query/connectors/sap-bw/application-setup-and-connect","k":"documentation officielle"},{"t":"Microsoft Learn : la passerelle de données locale","u":"https://learn.microsoft.com/en-us/data-integration/gateway/service-gateway-onprem","k":"documentation officielle"}]},{"h":"En direct ou par Snowflake","b":"<div class=\"grid2\"><div><h4>Power BI branché sur SAP</h4>Peu d’étapes et les chiffres de SAP, mais chaque rapport sollicite le système de production, et chaque outil refait ses propres règles de calcul.</div><div><h4>Power BI branché sur Snowflake</h4>Les données SAP sont déjà préparées, croisées avec d’autres sources et documentées ; Power <button type=\"button\" class=\"gl\" data-g=\"214\">BI</button> lit des tables propres. Il faut alors maîtriser le chargement et le coût des entrepôts Snowflake.</div></div>","r":[{"t":"Microsoft Learn : connecteur Snowflake (Power Query)","u":"https://learn.microsoft.com/en-us/power-query/connectors/snowflake","k":"documentation officielle"},{"t":"Microsoft Learn : les modes des modèles sémantiques","u":"https://learn.microsoft.com/en-us/power-bi/connect-data/service-dataset-modes-understand","k":"documentation officielle"}]},{"h":"Modéliser pour la finance","b":"<p>Les données SAP se rangent bien en <strong>étoile</strong> : écritures ou lignes de facture en faits, plan de comptes, centres de coûts, sociétés, clients, articles et dates en dimensions. Gardez les codes SAP (société, compte, centre de coûts) à côté des libellés : ce sont eux qui permettent de rapprocher les chiffres.</p>","r":[{"t":"Microsoft Learn : comprendre le schéma en étoile","u":"https://learn.microsoft.com/en-us/power-bi/guidance/star-schema","k":"documentation officielle"}]}],"plus":[{"t":"Microsoft Learn : connecteur SAP HANA (Power Query)","u":"https://learn.microsoft.com/en-us/power-query/connectors/sap-hana/overview","k":"documentation officielle"},{"t":"Microsoft Learn : connecteur SAP BW Application Server","u":"https://learn.microsoft.com/en-us/power-query/connectors/sap-bw/application-setup-and-connect","k":"documentation officielle"},{"t":"Microsoft Learn : connecteur Snowflake (Power Query)","u":"https://learn.microsoft.com/en-us/power-query/connectors/snowflake","k":"documentation officielle"}],"q":[{"q":"Que lit le connecteur SAP HANA ?","o":["Les vues analytiques et vues de calcul","Uniquement des fichiers PDF","Les courriels"],"a":0,"e":"En Import ou DirectQuery."},{"q":"Quelle implémentation utilisent les nouvelles connexions SAP BW ?","o":["La 2.0","La 0.1","Aucune"],"a":0,"e":"La version 1.0 est dépréciée."},{"q":"Inconvénient de brancher chaque rapport directement sur SAP ?","o":["Chaque rapport sollicite la production et refait ses calculs","Aucun","C’est impossible"],"a":0,"e":"Passer par Snowflake centralise la préparation."},{"q":"Pourquoi garder les codes SAP à côté des libellés ?","o":["Pour rapprocher les chiffres avec SAP","Pour la couleur","Pour réduire la licence"],"a":0,"e":"Société, compte, centre de coûts…"}]},{"t":"Prouver que le tableau de bord dit vrai","d":14,"obj":["Rapprocher les chiffres avec SAP","Automatiser les contrôles","Documenter les règles de calcul"],"s":[{"h":"Le rapprochement","b":"<p>Avant la mise en service, et ensuite régulièrement, on compare les totaux du tableau de bord à ceux d’un état SAP de référence choisi avec les utilisateurs (par exemple une balance ou un chiffre d’affaires par société et par mois). Un écart se cherche dans l’ordre : <button type=\"button\" class=\"gl\" data-g=\"223\">périmètre</button> (sociétés, dates), données manquantes (delta raté), règles de calcul (devise, signe, annulations).</p>\n<div class=\"key\"><b>Classique</b>Les écritures d’annulation et les conversions de devises expliquent une bonne partie des écarts. Écrivez noir sur blanc comment elles sont traitées.</div>","r":[{"t":"SAP Learning : l’extraction par vues CDS (contexte ODP)","u":"https://learning.sap.com/courses/upgrading-your-sap-bw-skills-to-sap-bw-4hana/working-with-odp-context-cds-view-based-extraction_f01df9a0-0e79-4d76-be38-d2cfac4dde42","k":"formation officielle SAP"}]},{"h":"Automatiser les contrôles","b":"<ul><li>Nombre de lignes chargées par jour comparé à la veille.</li><li>Clés obligatoires jamais vides, valeurs uniques là où il le faut : les <strong>tests de données</strong> de dbt les écrivent en quelques lignes.</li><li>Un total de référence vérifié après chaque chargement, avec une alerte en cas d’écart.</li></ul>","r":[{"t":"dbt : les tests de données","u":"https://docs.getdbt.com/docs/build/data-tests","k":"documentation officielle"},{"t":"Snowflake : les streams (suivi des changements)","u":"https://docs.snowflake.com/en/user-guide/streams-intro","k":"documentation officielle"}]},{"h":"Documenter","b":"<p>Pour chaque indicateur : sa définition métier, sa source SAP (vue CDS, <button type=\"button\" class=\"gl\" data-g=\"207\">transaction</button> de référence), ses règles de calcul, son propriétaire côté métier et sa fréquence de mise à jour. Sans cette fiche, deux équipes finissent par publier deux « chiffres d’affaires » différents.</p>","r":[{"t":"Microsoft Learn : comprendre le schéma en étoile","u":"https://learn.microsoft.com/en-us/power-bi/guidance/star-schema","k":"documentation officielle"}]}],"plus":[{"t":"dbt : les tests de données","u":"https://docs.getdbt.com/docs/build/data-tests","k":"documentation officielle"}],"q":[{"q":"Avec quoi rapproche-t-on le tableau de bord ?","o":["Un état SAP de référence choisi avec les utilisateurs","Une estimation au jugé","Un autre tableau de bord non vérifié"],"a":0,"e":"Par exemple une balance par société et par mois."},{"q":"Qu’explique souvent un écart ?","o":["Annulations, devises ou périmètre","La police de caractères","La couleur du graphique"],"a":0,"e":"À documenter noir sur blanc."},{"q":"Que permettent les tests de données de dbt ?","o":["Vérifier clés non vides et valeurs uniques","Dessiner des graphiques","Gérer les licences SAP"],"a":0,"e":"Quelques lignes par contrôle."},{"q":"Que doit contenir la fiche d’un indicateur ?","o":["Définition, source SAP, règles, propriétaire, fréquence","Seulement son nom","Rien"],"a":0,"e":"Sinon deux chiffres circulent."}]}];
+const GL={"205":{"n":"SQL","l":"Structured Query Language","d":"Langage standard pour interroger et modifier une base de données relationnelle.","e":"SELECT nom FROM clients WHERE ville = 'Lyon';"},"206":{"n":"Jointure","l":"JOIN","d":"Opération SQL qui combine des lignes de deux tables à partir de leurs clés.","e":"Afficher chaque facture avec le nom de son client."},"207":{"n":"Transaction","l":"","d":"Groupe d’opérations qui réussissent toutes ou sont toutes annulées.","e":"Débiter un compte et en créditer un autre : jamais l’un sans l’autre."},"213":{"n":"ETL / ELT","l":"","d":"Extraire les données des sources, les transformer (nettoyer, harmoniser) et les charger dans l’entrepôt ; en ELT, on charge avant de transformer.","e":"Chaque nuit, les tickets du jour sont copiés, nettoyés et chargés dans l’entrepôt."},"214":{"n":"BI","l":"Business Intelligence","d":"Outils et méthodes pour transformer les données en tableaux de bord et analyses qui aident à décider.","e":"Un tableau Power BI du nombre de tickets par client et par mois."},"223":{"n":"Périmètre","l":"scope","d":"Ce que le projet doit livrer, et ce qu’il ne livre pas.","e":"« Hors périmètre : migration des archives antérieures à 2020. »"}};
+const NAME="Des données SAP jusqu’au tableau de bord";
+const KEY="elearning-sap-bi-v1";
+const SHIFT=null;
+let st={cur:0,step:{},ans:{},cas:{},name:""};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")st={...st,...s}}catch(e){}
+if(SHIFT&&(st.v||1)<SHIFT.v){const mv=o=>{const r={};for(const k in o){const[x,y]=String(k).split("-");const n=+x>=SHIFT.from?+x+SHIFT.by:+x;r[y===undefined?n:n+"-"+y]=o[k]}return r};st.ans=mv(st.ans||{});st.step=mv(st.step||{});if(st.cur>=SHIFT.from)st.cur+=SHIFT.by}
+if(SHIFT)st.v=SHIFT.v;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const score=i=>C[i].q.reduce((n,q,j)=>n+(st.ans[i+"-"+j]===q.a?1:0),0);
+const answered=i=>C[i].q.every((q,j)=>st.ans[i+"-"+j]!==undefined);
+const passed=i=>answered(i)&&score(i)>=3;
+const CERT=C.length;
+// Game layer: XP, combos, confetti. Same XP rule as the mobile app.
+const xpOf=()=>{let x=0;C.forEach((c,i)=>{x+=10*score(i);if(passed(i))x+=50});if(C.every((c,i)=>passed(i)))x+=200;return x+casXp()};
+const calm=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return true}})();
+function pop(el,txt,bad){if(!el)return;const r=el.getBoundingClientRect(),d=document.createElement("div");d.className="pop"+(bad?" k":"");d.textContent=txt;d.style.left=Math.min(innerWidth-140,r.right-110)+"px";d.style.top=(r.top-6)+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}
+function win(title,sub){const d=document.createElement("div");d.className="win";d.setAttribute("role","status");d.innerHTML="<b>"+esc(title)+"</b><span>"+esc(sub)+"</span>";document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function confetti(big){if(calm)return;const c=document.createElement("canvas");c.id="confetti";document.body.appendChild(c);const x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight;const cols=["#ff2e7e","#4fd6a2","#ffd23f","#3fa9ff","#ffffff"];
+const P=Array.from({length:big?220:120},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:Math.random()*7+4,r:Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+let t0=performance.now();const step=t=>{const k=(t-t0)/1000;x.clearRect(0,0,W,H);for(const p of P){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-k/2.2);x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}k<2.2?requestAnimationFrame(step):c.remove()};requestAnimationFrame(step)}
+function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+function afterAnswer(i,j,k,was){const ok=C[i].q[j].a===k;st.combo=ok?(st.combo||0)+1:0;save();
+const q=document.getElementById("q"+i+"-"+j+"-"+k),box=q&&q.closest(".q");
+if(ok){pop(q,st.combo>=2?"+10 XP · "+st.combo+" d’affilée":"+10 XP");box&&box.classList.add("yes");buzz(25)}else{pop(q,"Raté !",true);box&&box.classList.add("nope");buzz([40,40,40])}
+if(!was&&passed(i)){const perfect=score(i)===4,all=C.every((c,n)=>passed(n));setTimeout(()=>{confetti(all);buzz([60,40,120]);win(all?"Parcours terminé !":perfect?"Sans faute !":"Capsule validée !",all?"+50 XP et +200 XP de fin de parcours. Votre attestation est prête.":"+50 XP"+(perfect?" · 4 bonnes réponses sur 4":""))},350)}}
+const menu=document.getElementById("menu"),view=document.getElementById("view");
+// Diagrams (step by step, or tap a part to read about it) and practical cases (5 XP per good choice, best run kept).
+function casXp(){return Object.values(st.cas||{}).reduce((n,v)=>n+(+v||0),0)*5}
+function figSet(f,k){const n=+f.dataset.n;k=Math.max(0,Math.min(n-1,k));f.dataset.at=k;
+f.querySelectorAll(".wk[data-k]").forEach(e=>{e.classList.toggle("off",+e.dataset.k>k);e.classList.toggle("now",+e.dataset.k===k)});f.querySelectorAll("svg [data-k],svg [data-x]").forEach(e=>e.classList.toggle("off",(e.dataset.k!==undefined&&+e.dataset.k>k)||(e.dataset.x!==undefined&&k>=+e.dataset.x)));
+f.querySelectorAll(".cap p[data-c]").forEach(p=>p.classList.toggle("on",+p.dataset.c===k));
+const pv=f.querySelector("[data-f='-1']"),nx=f.querySelector("[data-f='1']"),sp=f.querySelector(".fnav span");
+if(pv)pv.disabled=k===0;if(nx)nx.disabled=k===n-1;if(sp)sp.textContent=(k+1)+" / "+n}
+function figs(){view.querySelectorAll(".fig[data-n]").forEach(f=>{if(!f.querySelector(".fnav"))f.insertAdjacentHTML("beforeend",'<div class="fnav"><button type="button" data-f="-1">◀ Retour</button><span></span><button type="button" class="main" data-f="1">Suite ▶</button></div>');figSet(f,0)});
+view.querySelectorAll(".fig .hot").forEach(h=>{h.setAttribute("tabindex","0");h.setAttribute("role","button");if(h.dataset.h)h.setAttribute("aria-label",h.dataset.h)})}
+function hot(h){const f=h.closest(".fig");f.querySelectorAll(".hot.on").forEach(x=>x.classList.remove("on"));h.classList.add("on");const o=f.querySelector(".out"),hh=h.dataset.h||"",tt=h.dataset.t||"";if(o)o.innerHTML=tt.toLowerCase().startsWith(hh.toLowerCase().slice(0,8))?esc(tt):"<b>"+esc(hh)+"</b> "+esc(tt)}
+function glShow(id){const x=GL[id];if(!x)return;let p=document.getElementById("glp");if(!p){p=document.createElement("div");p.id="glp";p.setAttribute("role","dialog");p.setAttribute("aria-live","polite");document.body.appendChild(p);p.addEventListener("click",e=>{if(e.target.closest(".gc"))p.hidden=true})}
+p.innerHTML=`<button class="gc" type="button" aria-label="Fermer">×</button><h4>📖 ${esc(x.n)}</h4>${x.l?`<p class="gx">${esc(x.l)}</p>`:""}<p>${esc(x.d)}</p>${x.e?`<p class="ge"><b>Exemple :</b> ${esc(x.e)}</p>`:""}`;p.hidden=false;p.querySelector(".gc").focus()}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const p=document.getElementById("glp");if(p)p.hidden=true}});
+let PLAY=null;
+function casDraw(){const box=document.getElementById("cas");if(!box||!C[st.cur])return;const i=st.cur,s=Math.min(st.step[i]||0,C[i].s.length),x=C[i].s[s]&&C[i].s[s].x;if(!x)return;const key=i+"-"+s,N=x.e.length;
+if(!PLAY||PLAY.key!==key)PLAY={key,k:0,p:[]};
+let h='<div class="ck">🎮 Cas pratique · à vous de jouer</div><h4>'+x.t+'</h4><p class="ctx">'+x.c+'</p>';
+h+='<div class="cdots" aria-hidden="true">'+x.e.map((e,j)=>'<i class="'+(PLAY.p[j]===undefined?"":e.o[PLAY.p[j]].ok?"g":"k")+(j===PLAY.k?" c":"")+'"></i>').join("")+'</div>';
+if(PLAY.k<N){const e=x.e[PLAY.k],a=PLAY.p[PLAY.k];
+h+='<p class="cq">'+(PLAY.k+1)+'/'+N+' · '+e.q+'</p><div class="co">'+e.o.map((o,k)=>'<button type="button" data-co="'+k+'" '+(a!==undefined?"disabled":"")+' class="'+(a!==undefined&&o.ok?"good":"")+(a===k&&!o.ok?" bad":"")+'">'+o.t+'</button>').join("")+'</div>';
+if(a!==undefined)h+='<div class="fb" role="status">'+(x.e[PLAY.k].o[a].ok?'<b class="g">Bon réflexe.</b> ':'<b class="k">Pas idéal.</b> ')+e.o[a].f+'</div><button type="button" class="cbtn" data-cn="1">'+(PLAY.k<N-1?"Suite de l’histoire ▶":"Voir le bilan")+'</button>';
+}else{const g=PLAY.p.filter((a,j)=>x.e[j].o[a].ok).length,best=(st.cas||{})[key]||0;
+h+='<div class="cend">'+g+' bon'+(g>1?"s":"")+' choix sur '+N+'</div><p>'+(g===N?x.w:"Relisez les explications, puis rejouez pour viser le sans-faute.")+'</p>'+(PLAY.gain?'<p><span class="xp" style="margin:0">+'+PLAY.gain+' XP</span></p>':best===N?'':'<p style="color:var(--mut)">Meilleur score gardé : '+best+'/'+N+'. Chaque bon choix de plus rapporte 5 XP.</p>')+'<button type="button" class="cbtn" data-cr="1">Rejouer</button>';}
+box.innerHTML=h}
+function casClick(b){const i=st.cur,s=Math.min(st.step[i]||0,C[i].s.length),x=C[i].s[s].x;
+if(b.dataset.co!==undefined){const k=+b.dataset.co;PLAY.p[PLAY.k]=k;casDraw();const ok=x.e[PLAY.k].o[k].ok,el=document.querySelector('#cas [data-co="'+k+'"]');ok?(pop(el,"Bien vu"),buzz(25)):(pop(el,"Aïe",true),buzz([40,40,40]));return}
+if(b.dataset.cn!==undefined){PLAY.k++;if(PLAY.k>=x.e.length){const g=PLAY.p.filter((a,j)=>x.e[j].o[a].ok).length,best=(st.cas||{})[PLAY.key]||0;PLAY.gain=0;if(g>best){st.cas={...(st.cas||{}),[PLAY.key]:g};PLAY.gain=(g-best)*5;save();progress()}if(g===x.e.length){confetti(false);buzz([60,40,120])}}casDraw();document.getElementById("cas").scrollIntoView({block:"nearest",behavior:calm?"auto":"smooth"});return}
+if(b.dataset.cr!==undefined){PLAY={key:PLAY.key,k:0,p:[]};casDraw()}}
+
+function progress(){
+  const n=C.filter((c,i)=>passed(i)).length;
+  const pct=Math.round(n/C.length*100);
+  document.getElementById("pct").textContent=pct+" %";
+  document.getElementById("pbar").style.width=pct+"%";
+  document.getElementById("pdet").innerHTML=esc(n+(n>1?" capsules validées":" capsule validée")+" sur "+C.length)+'<span class="xp">'+xpOf()+' XP</span>';
+  return n;
+}
+function drawMenu(){
+  menu.innerHTML=C.map((c,i)=>{
+    const lab=passed(i)?"validée":answered(i)?score(i)+"/4":c.d+" min";
+    return `<button id="m${i}" data-i="${i}" class="${st.cur===i?"on":""} ${passed(i)?"ok":""}"><span>${i+1}. ${c.t}</span><em>${c.obj[0]}</em><strong>${lab}</strong></button>`}).join("")
+   +`<button id="m${CERT}" data-i="${CERT}" class="cert ${st.cur===CERT?"on":""} ${progress()===C.length?"ok":""}"><span>Attestation</span><em>Après les ${C.length} quiz</em><strong>${progress()===C.length?"prête":"verrouillée"}</strong></button>`;
+}
+const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}};
+const refs=(l,title,cls)=>l&&l.length?`<div class="${cls}"><b>${title}</b><ul>${l.map(x=>`<li><a href="${x.u}" target="_blank" rel="noopener noreferrer">${x.t}</a> <span class="tag">${x.k}</span> <span class="dom">${dom(x.u)}</span></li>`).join("")}</ul></div>`:"";
+function drawCapsule(i){
+  const c=C[i],n=c.s.length,s=Math.min(st.step[i]||0,n);
+  const tabs=[...c.s.map(x=>x.h),"Quiz"];
+  let body;
+  if(s<n){
+    body=(s===0?`<div class="key"><b>Objectifs de la capsule</b>${c.obj.join(" · ")}</div>`+(c.pre&&c.pre.length?`<div class="pre"><b>📌 Ce qu’il faut savoir avant</b><ul>${c.pre.map(p=>"<li>"+p+"</li>").join("")}</ul></div>`:""):"")+`<h3 style="font-size:22px;margin-top:0">${c.s[s].h}</h3>`+c.s[s].b+(c.s[s].m?`<div class="myth">${c.s[s].m.map(x=>`<div class="mi"><p><span class="mf">❌ On croit souvent :</span> ${x[0]}</p><p><span class="mv">✅ En réalité :</span> ${x[1]}</p></div>`).join("")}</div>`:"")+(c.s[s].d||[]).map(d=>`<details class="deep"><summary><span>🔍</span><span>En détail : ${d.t}<small>${d.s||"Pour comprendre plus finement. Facultatif."}</small></span></summary><div class="db">${d.b}${refs(d.r,"Sources du détail","src")}</div></details>`).join("")+(c.s[s].x?`<div class="cas" id="cas"></div>`:"")+refs(c.s[s].r,"Sources de cet écran","src")+(s===n-1?refs(c.plus,"Pour aller plus loin : vidéos, podcasts, cours","src plus"):"");
+  }else{
+    body=`<h3 style="font-size:22px;margin-top:0">Quiz : ${c.t.toLowerCase()}</h3><p>Une seule réponse par question. La correction s’affiche tout de suite. Il faut 3 bonnes réponses sur 4 pour valider.</p>`+
+    c.q.map((q,j)=>{
+      const a=st.ans[i+"-"+j],done=a!==undefined;
+      return `<div class="q"><h3>${j+1}. ${q.q}</h3><div class="opts">${q.o.map((o,k)=>`<button id="q${i}-${j}-${k}" data-q="${j}" data-k="${k}" ${done?"disabled":""} class="${done&&k===q.a?"good":""} ${done&&k===a&&a!==q.a?"bad":""}">${o}</button>`).join("")}</div>${done?`<div class="ex"><b class="${a===q.a?"g":"k"}">${a===q.a?"Bonne réponse.":"Pas tout à fait."}</b> ${q.e}</div>`:""}</div>`}).join("")+
+    (answered(i)?`<div class="score">${score(i)}/4 · ${passed(i)?"capsule validée":"pas encore validée"}</div>${passed(i)?"":`<button class="btn" id="retry" style="margin-top:10px">Recommencer le quiz</button>`}`:"");
+  }
+  view.innerHTML=`<div class="kicker">Capsule ${i+1} sur ${C.length} · environ ${c.d} minutes</div><h2>${c.t}</h2>
+  <div class="steps" role="tablist">${tabs.map((t,k)=>`<button id="s${k}" data-s="${k}" role="tab" aria-selected="${k===s}" class="${k===s?"on":""} ${k<s?"seen":""}">${t}</button>`).join("")}</div>
+  ${body}
+  <div class="nav2"><button class="btn" id="prev" ${i===0&&s===0?"disabled":""}>Précédent</button>
+  <button class="btn main" id="next">${s<n-1?"Suivant":s===n-1?"Passer au quiz":i<C.length-1?"Capsule suivante":"Voir l’attestation"}</button></div>`;
+}
+function drawCert(){
+  const ok=progress()===C.length;
+  const d=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+  const tot=C.reduce((n,c,i)=>n+score(i),0);
+  view.innerHTML=`<div class="kicker">Fin du parcours</div><h2>Attestation de suivi</h2>`+(ok?
+  `<p>Bravo, les ${C.length} capsules sont validées. Saisissez votre nom pour compléter l’attestation.</p>
+  <div class="field"><label for="nm">Nom et prénom</label><input id="nm" value="${esc(st.name)}" autocomplete="name"></div>
+  <div class="cert-box"><div class="kicker">Attestation de suivi</div><h2>${NAME}</h2><div class="who" id="who">${esc(st.name)||"Votre nom"}</div>
+  <p style="margin:0 auto 8px">a suivi les ${C.length} capsules de la formation et réussi les quiz avec <strong>${tot} bonnes réponses sur ${C.length*4}</strong>.</p><p style="margin:0 auto;color:var(--mut)">Le ${d}</p></div>
+  <div class="nav2"><button class="btn" id="reset">Recommencer le parcours</button><button class="btn main" id="copy">Copier l’attestation</button></div><p id="cmsg" style="margin-top:10px;color:var(--mut)"></p>`
+  :`<p>L’attestation se débloque quand chaque quiz est réussi avec au moins 3 bonnes réponses sur 4.</p><table class="tbl"><thead><tr><th>Capsule</th><th>Résultat</th></tr></thead><tbody>${C.map((c,i)=>`<tr><td>${i+1}. ${c.t}</td><td>${passed(i)?"validée ("+score(i)+"/4)":answered(i)?score(i)+"/4, à refaire":"à faire"}</td></tr>`).join("")}</tbody></table>
+  <div class="nav2"><button class="btn main" id="first">Reprendre là où il reste à faire</button></div>`);
+}
+function draw(){
+  drawMenu();const gp=document.getElementById("glp");if(gp)gp.hidden=true;
+  st.cur===CERT?drawCert():(drawCapsule(st.cur),figs(),casDraw());
+  const h=st.cur===CERT?"attestation":"capsule-"+(st.cur+1);
+  if(location.hash!=="#"+h)history.replaceState(null,"","#"+h);
+  save();
+}
+function go(i,step){st.cur=i;if(step!==undefined&&i<CERT)st.step[i]=step;draw();view.scrollIntoView({block:"start",behavior:"smooth"})}
+function fromHash(){
+  const h=location.hash.slice(1);
+  if(h==="attestation")st.cur=CERT;
+  else{const m=h.match(/^capsule-(\d)$/);if(m&&+m[1]>=1&&+m[1]<=C.length)st.cur=+m[1]-1}
+}
+menu.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)go(+b.dataset.i)});
+view.addEventListener("click",e=>{
+  const g=e.target.closest(".gl");if(g){glShow(g.dataset.g);return}
+  const hs=e.target.closest(".fig .hot");if(hs){hot(hs);return}
+  const b=e.target.closest("button");if(!b)return;
+  const i=st.cur;
+  if(b.dataset.f!==undefined){const f=b.closest(".fig");figSet(f,+f.dataset.at+ +b.dataset.f);return}
+  if(b.closest("#cas")){casClick(b);return}
+  if(b.dataset.s!==undefined){st.step[i]=+b.dataset.s;draw();return}
+  if(b.dataset.q!==undefined){const was=passed(i),j=+b.dataset.q,k=+b.dataset.k;st.ans[i+"-"+j]=k;draw();try{afterAnswer(i,j,k,was)}catch(e){}return}
+  if(b.id==="retry"){C[i].q.forEach((q,j)=>delete st.ans[i+"-"+j]);draw();return}
+  if(b.id==="next"){const n=C[i].s.length,s=st.step[i]||0;s<n?go(i,s+1):go(i+1,0);return}
+  if(b.id==="prev"){const s=st.step[i]||0;s>0?go(i,s-1):i===CERT?go(C.length-1,C[C.length-1].s.length):go(i-1,C[i-1].s.length);return}
+  if(b.id==="first"){const k=C.findIndex((c,j)=>!passed(j));go(k<0?CERT:k);return}
+  if(b.id==="reset"){st={cur:0,step:{},ans:{},cas:{},name:st.name};PLAY=null;draw();return}
+  if(b.id==="copy"){
+    const tot=C.reduce((n,c,j)=>n+score(j),0);
+    const txt=`Attestation de suivi : ${NAME}\n${st.name||"(nom)"} a suivi les ${C.length} capsules et réussi les quiz (${tot}/${C.length*4}).\nLe ${new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}.`;
+    const m=document.getElementById("cmsg");
+    navigator.clipboard.writeText(txt).then(()=>m.textContent="Attestation copiée.",()=>m.textContent="La copie a été refusée par le navigateur.");
+  }
+});
+view.addEventListener("input",e=>{if(e.target.id==="nm"){st.name=e.target.value;document.getElementById("who").textContent=st.name||"Votre nom";save()}});
+view.addEventListener("keydown",e=>{const h=e.target.closest&&e.target.closest(".fig .hot");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();hot(h)}});
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input"))return;
+  if(e.key==="ArrowRight")document.getElementById("next")?.click();
+  if(e.key==="ArrowLeft")document.getElementById("prev")?.click();
+});
+window.addEventListener("hashchange",()=>{fromHash();draw()});
+window.claude?.hot?.snapshot?.(()=>st);
+const start=d=>{if(d&&d.ans)st={...st,...d};fromHash();draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
