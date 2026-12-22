@@ -11,8 +11,11 @@ jobs:
         with: { node-version: 20 }
       - run: |
           curl -fsSL https://ollama.com/install.sh | sh
+          # Some GitHub machines do not start the service by themselves.
+          for i in 1 2 3 4 5; do curl -sf http://127.0.0.1:11434/ >/dev/null && break; sleep 1; done
+          curl -sf http://127.0.0.1:11434/ >/dev/null || (nohup ollama serve > /tmp/ollama.log 2>&1 &)
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:11434/ >/dev/null && break; sleep 1; done
           ollama pull gemma3:4b
           node scripts/mots.mjs
           node -e 'const d=require("./actus.json");console.log(JSON.stringify(d.lex,null,1));console.log("REFUS",(d.lexNon||[]).join(" ; "));console.log("OCTETS",JSON.stringify(d.lex).length)'
-        env: { MOTS_MINUTES: 5 }
+        env: { MOTS_MINUTES: 4 }
