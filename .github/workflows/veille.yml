@@ -53,6 +53,21 @@ jobs:
         env:
           FORCER: ${{ inputs.forcer }}
           DOSSIER_MODELE: modele-tri
+      # French title and summary of each new article, by a small free AI model (Gemma 3 4B with Ollama).
+      # Never blocks the rest: whatever is not done waits for the next run.
+      - name: Compter les articles à résumer en français
+        id: fr
+        run: node scripts/resumes.mjs --compter
+      - name: Écrire les résumés en français
+        if: steps.fr.outputs.a_faire != '0'
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama pull gemma3:4b
+          node scripts/resumes.mjs
+        env:
+          RESUME_MINUTES: 15
       - name: Envoyer les notifications push
         if: env.PUSH_ON == 'true'
         run: node scripts/push.mjs

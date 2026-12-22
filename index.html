@@ -137,6 +137,7 @@ body.inmod .frame{padding-bottom:0}
 .ncats{margin:6px 0 10px}.ncats>b{display:block}.ncats>small{display:block;color:var(--mut);font-size:12px;margin-bottom:4px}
 .art h3{font-size:16px;line-height:1.35;margin:6px 0}.art h3 a{color:var(--ink);text-decoration:none}
 .art .sum{margin:0;color:var(--mut);font-size:14px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.art .orig{margin:6px 0 0;font-size:12.5px;color:var(--mut)}.art .orig summary{cursor:pointer}.art .orig p{margin:6px 0 0;font-size:13px}
 .aact{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .aact button,.aact a{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:600 13px Inter,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
 .aact button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
@@ -687,10 +688,10 @@ return VD.items.filter(x=>{const s=vSrc(x.s);
 if(sel==="suivies"&&v.off.includes(x.s))return false;if(sel==="ia"&&!s.ia)return false;if(sel==="gen"&&s.ia)return false;if(sel.startsWith("s:")&&x.s!==sel.slice(2))return false;
 if(vFilter==="nouveaux"&&!vNew.has(x.id))return false;if(vFilter==="favoris"&&!v.saved.includes(x.id))return false;
 if(vFilter==="mots"&&!VR.match(x,Object.assign({},p,{off:[],only:true})))return false;
-return !q||VR.fold(x.t+" "+x.r+" "+s.nom).includes(q)})}
+return !q||VR.fold(x.t+" "+x.r+" "+(x.tf||"")+" "+(x.rf||"")+" "+s.nom).includes(q)})}
 function vCard(x){const v=loadV(),s=vSrc(x.s),sv=v.saved.includes(x.id);
 return '<article class="art'+(vNew.has(x.id)?' new':'')+'"><div class="acats">'+vCats(x).map((c,i)=>{const k=vCatOf(c);return '<button type="button" class="acat'+(i?' sec2':'')+'" data-vc="'+k.id+'" title="'+esc(k.d)+'">'+k.ico+' '+esc(k.nom)+'</button>'}).join("")+'</div><div class="ameta"><span class="src'+(s.ia?' ia':'')+'">'+esc(s.nom)+'</span><span>publié le '+esc(frDay(x.d))+'</span>'+(vNew.has(x.id)?'<span class="nw">Nouveau</span>':'')+'</div>'
-+'<h3><a href="'+esc(x.u)+'" target="_blank" rel="noopener" data-read="'+x.id+'">'+esc(x.t)+'</a></h3>'+(x.r?'<p class="sum">'+esc(x.r)+'</p>':'')
++'<h3><a href="'+esc(x.u)+'" target="_blank" rel="noopener" data-read="'+x.id+'">'+esc(x.tf||x.t)+'</a></h3>'+(x.tf?(x.rf?'<p class="sum">'+esc(x.rf)+'</p>':'')+'<details class="orig"><summary>🇫🇷 Traduit et résumé par une IA : des erreurs sont possibles. Voir le texte original</summary><p lang="en"><b>'+esc(x.t)+'</b>'+(x.r?'<br>'+esc(x.r):'')+'</p></details>':(x.r?'<p class="sum" lang="en">'+esc(x.r)+'</p>':''))
 +'<div class="aact"><button type="button" data-save="'+x.id+'" aria-pressed="'+sv+'">'+(sv?'★ À lire plus tard':'☆ À lire plus tard')+'</button>'+(navigator.share||AND?'<button type="button" data-share="'+x.id+'">Partager</button>':'')+'<a href="'+esc(x.u)+'" target="_blank" rel="noopener" data-read="'+x.id+'">Lire l’article ↗</a></div></article>'}
 function vRenderCats(){const el=document.getElementById("vcats");if(!el||!VD)return;const v=loadV(),base=vBase(),n={};
 for(const x of base)for(const c of vCats(x))n[c]=(n[c]||0)+1;
@@ -763,13 +764,13 @@ actus.innerHTML='<div class="wrap"><h2 class="sec" style="margin-top:20px">Veill
 +'<details class="vbox" id="vset"><summary>🔔 Notifications</summary><div id="vsetbody"></div></details>'
 +'<div id="vlist"></div>'
 +'<details class="vbox"><summary>📚 Revues suivies ('+(VD?VD.sources.length-v.off.length:15)+')</summary><ul class="vsrcs">'+vSources()+'</ul></details>'
-+'<p class="note">Comment ça marche : un robot (GitHub Actions) lit chaque matin les flux RSS officiels de ces revues. Il garde tous les articles des revues consacrées à l’IA, et seulement ceux qui parlent d’IA dans les revues généralistes (Science, PNAS, The Lancet Digital Health…). Une petite IA qui tourne dans le robot range ensuite chaque article dans une ou deux catégories, d’après le sens du titre et du résumé (un article qui applique l’IA à la médecine va dans « Santé », pas dans « Modèles ») : le classement peut parfois se tromper. Titres et résumés sont dans la langue des revues (l’anglais) ; chaque article ouvert rapporte 5 XP (6 par jour au plus). Certains articles sont payants sur le site de la revue.</p></div>';
++'<p class="note">Comment ça marche : un robot (GitHub Actions) lit chaque matin les flux RSS officiels de ces revues. Il garde tous les articles des revues consacrées à l’IA, et seulement ceux qui parlent d’IA dans les revues généralistes (Science, PNAS, The Lancet Digital Health…). Une petite IA qui tourne dans le robot range ensuite chaque article dans une ou deux catégories, d’après le sens du titre et du résumé (un article qui applique l’IA à la médecine va dans « Santé », pas dans « Modèles ») : le classement peut parfois se tromper. Une petite IA gratuite qui tourne aussi dans le robot (Gemma 3) traduit chaque titre et écrit un résumé de deux phrases en français : il peut contenir des erreurs, et le texte original reste visible sous chaque article (les articles tout juste arrivés peuvent rester en anglais quelques heures) ; chaque article ouvert rapporte 5 XP (6 par jour au plus). Certains articles sont payants sur le site de la revue.</p></div>';
 document.getElementById("vq").value=prevQ;document.getElementById("vsrc").value=prevS;vRenderSettings();vRenderList()}
 actus.addEventListener("click",async e=>{const t=e.target.closest("[data-vc],[data-vf],[data-save],[data-share],[data-read],#vmore,#nperm,#ntest,#npushon,#npushoff,#ncopy");if(!t)return;
 if(t.dataset.vc){const v=loadV();v.vcat=v.vcat===t.dataset.vc&&t.classList.contains("acat")?"tout":t.dataset.vc;saveV(v);vShow=40;vRenderList();if(t.classList.contains("acat"))document.getElementById("vcats")?.scrollIntoView({behavior:"smooth",block:"center"});return}
 if(t.dataset.vf){vFilter=t.dataset.vf;vShow=40;actus.querySelectorAll("[data-vf]").forEach(b=>b.setAttribute("aria-pressed",b===t));vRenderList();return}
 if(t.dataset.save){const v=loadV(),i=v.saved.indexOf(t.dataset.save);if(i<0)v.saved.push(t.dataset.save);else v.saved.splice(i,1);saveV(v);const on=i<0;t.setAttribute("aria-pressed",on);t.textContent=on?"★ À lire plus tard":"☆ À lire plus tard";const c=actus.querySelector('[data-vf="favoris"]');if(c)c.textContent="★ À lire ("+v.saved.length+")";if(vFilter==="favoris")vRenderList();return}
-if(t.dataset.share){const x=VD.items.find(i=>i.id===t.dataset.share);if(AND&&!navigator.share){AND.share(x.t+" ("+vSrc(x.s).nom+")",x.u);return}try{await navigator.share({title:x.t,text:x.t+" ("+vSrc(x.s).nom+")",url:x.u})}catch(err){}return}
+if(t.dataset.share){const x=VD.items.find(i=>i.id===t.dataset.share);if(AND&&!navigator.share){AND.share((x.tf||x.t)+" ("+vSrc(x.s).nom+")",x.u);return}try{await navigator.share({title:x.tf||x.t,text:(x.tf||x.t)+" ("+vSrc(x.s).nom+")",url:x.u})}catch(err){}return}
 if(t.dataset.read){vRead(t.dataset.read);return}
 if(t.id==="vmore"){vShow+=40;vRenderList();return}
 if(t.id==="nperm"){if(AND){AND.ask();return}try{await Notification.requestPermission()}catch(err){}vRenderSettings();return}

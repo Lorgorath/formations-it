@@ -140,7 +140,9 @@ export async function run({ file = "actus.json", force = false, now = new Date()
         const id = createHash("sha1").update(x.u).digest("hex").slice(0, 12);
         if (known.has(id)) continue;
         if (n >= (firstTime ? FIRST_RUN_PER_SOURCE : PER_RUN_PER_SOURCE)) break;
-        known.set(id, { id, s: src.id, t: cut(x.t, 260), r: cut(cleanSummary(x.r), 340), u: x.u, d: x.d || today, vu: today });
+        const full = cleanSummary(x.r), short = cut(full, 340);
+        // rx: longer abstract kept only until scripts/resumes.mjs has written the French summary from it.
+        known.set(id, { id, s: src.id, t: cut(x.t, 260), r: short, ...(full.length > short.length ? { rx: cut(full, 1500) } : {}), u: x.u, d: x.d || today, vu: today });
         n++;
       }
       added += n;

@@ -23,7 +23,7 @@ var VR = (function () {
     if (cats.length && item.c && item.c.length && !item.c.some(function (c) { return cats.indexOf(c) >= 0; })) return false;
     var ks = keywords(p);
     if (!p.only || !ks.length) return true;
-    var text = " " + fold(item.t + " " + item.r).replace(/[^a-z0-9]+/g, " ") + " ";
+    var text = " " + fold(item.t + " " + item.r + " " + (item.tf || "") + " " + (item.rf || "")).replace(/[^a-z0-9]+/g, " ") + " ";
     return ks.some(function (k) { return text.indexOf(" " + k.replace(/[^a-z0-9]+/g, " ").trim()) >= 0; });
   }
   // Local time in the person's time zone: { day: "2026-12-14", min: minutes since midnight, wd: 0 = Sunday }.
@@ -59,7 +59,7 @@ var VR = (function () {
     var n = list.length;
     return {
       title: n === 1 ? "Veille IA : 1 nouvel article" : "Veille IA : " + n + " nouveaux articles",
-      body: list.slice(0, 3).map(function (x) { return "• " + x.t + (name(x.s) ? " (" + name(x.s) + ")" : ""); }).join("\n") + (n > 3 ? "\n… et " + (n - 3) + " autre" + (n > 4 ? "s" : "") : ""),
+      body: list.slice(0, 3).map(function (x) { return "• " + (x.tf || x.t) + (name(x.s) ? " (" + name(x.s) + ")" : ""); }).join("\n") + (n > 3 ? "\n… et " + (n - 3) + " autre" + (n > 4 ? "s" : "") : ""),
       url: "./#actus",
       n: n,
     };
